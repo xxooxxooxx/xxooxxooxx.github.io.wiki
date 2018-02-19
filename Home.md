@@ -1,7 +1,7 @@
 **实现原理：**
 
-配置环境为OpenWrt正能量域名使用IPS提供的DNS服务器，其它使用ss-tunnel。  
-修改/etc/init.d/shadowsocks为如下
+环境为 OpenWrt ，正能量域名使用 IPS 提供的 DNS 服务器，其它则使用 ss-tunnel 。  
+修改 /etc/init.d/shadowsocks 为如下
 ````
 #!/bin/sh /etc/rc.common
 # Copyright (C) 2006-2011 OpenWrt.org
@@ -22,4 +22,4 @@ stop() {
     service_stop /usr/bin/ss-tunnel
 }
 ````
-其中5353为DNS
+其中 5353 为 DNS 转发端口，路由 53 端口为默认的 dnsmasq 所使用。
