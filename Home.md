@@ -1,7 +1,7 @@
 **实现原理：**
 
-正能量域名使用IPS提供的DNS服务器，其它走ss-tunnel方式。  
-修改默认的/etc/init.d/shadowsocks
+配置环境为OpenWrt正能量域名使用IPS提供的DNS服务器，其它使用ss-tunnel。  
+修改/etc/init.d/shadowsocks为如下
 ````
 #!/bin/sh /etc/rc.common
 # Copyright (C) 2006-2011 OpenWrt.org
@@ -22,3 +22,4 @@ stop() {
     service_stop /usr/bin/ss-tunnel
 }
 ````
+其中5353为DNS
