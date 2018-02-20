@@ -1,4 +1,4 @@
-**grep 系列命令有三个，分别是 grep egrep fgrep**
+**系列命令有三个，分别是 grep egrep fgrep**
 
 grep [options] PATTERN [FILE...]  
 -i 忽略大小写  
@@ -12,7 +12,7 @@ grep [options] PATTERN [FILE...]
 + . 匹配任意单个字符  
 `grep 'r..t' file.txt`
 
-+ \[\ ] 匹配指定范围内的任意单个字符  
++ [  ] 匹配指定范围内的任意单个字符  
 
 + [^ ] 匹配指定范围外的任意单个字符  
 
