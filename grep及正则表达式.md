@@ -27,10 +27,8 @@ grep [options] PATTERN [FILE...]
 
 **匹配次数:**  
 + \* 匹配其前面的字符任意次  
-`grep 'a*b' file.txt`
-
-+ .\* 任意长度的任意字符  
-`grep 'a.*b' file.txt`
+`grep 'a*b' file.txt`  
+`grep 'a.*b' file.txt` 任意长度的任意字符
 
 + \\? 匹配其前面的字符 1 次或 0 次（在基本表达式中,某些特定字符需要转义字符\\）  
 `grep 'a\?b' file.txt`
