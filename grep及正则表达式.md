@@ -54,7 +54,9 @@ grep [options] PATTERN [FILE...]
 
 **分组及后向引用：**   
 + \\( \\)  
-`grep '\(ab\)\{1,\}' file`  匹配ab最少出现1次
+`grep '\(ab\)\{1,\}' file`  匹配ab最少出现1次  
+
++ \\1 \\2 \\3 ...  
 
 **列子：**  
 + `grep "[[:digit:]]$" file.txt` 匹配以数字结尾的行  
