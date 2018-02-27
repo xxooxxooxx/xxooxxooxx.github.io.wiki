@@ -6,7 +6,7 @@ grep [options] PATTERN [FILE...]
 -v 显示没有被模式匹配到的行  
 -o 只显示被模式匹配到的字符串，默认是显示被模式匹配到的行  
 
-正则表达式：REGular EXPression, REGEXP 
+**基本正则表达式：REGular EXPression, REGEXP**  
 
 **单个字符：**  
 + . 匹配任意单个字符  
