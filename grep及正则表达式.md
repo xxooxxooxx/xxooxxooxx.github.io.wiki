@@ -8,7 +8,7 @@ grep [options] PATTERN [FILE...]
 
 正则表达式：REGular EXPression, REGEXP 
 
-**元字符：**  
+**单个字符：**  
 + . 匹配任意单个字符  
 `grep 'r..t' file.txt`
 
@@ -45,6 +45,16 @@ grep [options] PATTERN [FILE...]
 + $ 锚定行尾，此字符前面的任意内容必须出现在行尾  
 `grep 'sh$' /etc/passwd`  
 `grep '^$' /etc/config/fstab  | wc -l` 统计文件里空白行的行数
+
++ \\< 或者 \\b 锚定词首，其后面的任意字符必须做为单词首部出现  
+\\> 或者 \\b 锚定词尾，其前面的任意字符必须做为单词尾部出现  
+`grep '\<root' /etc/passwd`   
+`grep 'root\>' /etc/passwd`  
+`grep '\broot\b' /etc/passwd` 或者 `grep '\<root\>' /etc/passwd`
+
+**分组及后向引用：**   
++ \\( \\)  
+`grep '\(ab\)\{1,\}' file`  匹配ab最少出现1次
 
 **列子：**  
 + `grep "[[:digit:]]$" file.txt` 匹配以数字结尾的行  
