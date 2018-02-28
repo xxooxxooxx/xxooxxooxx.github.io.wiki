@@ -8,7 +8,7 @@ grep [options] PATTERN [FILE...]
 -e 指定一个或多个搜索模式，并且忽略以字符 - 开头的搜索模式，以避免被错误的解释为命令选项。  
 -E 扩展正则表达式，等价于 egrep ，在 GNU grep 中功能与基本正则表达式没有差别，只是模式中的元字符不在需要反斜线 \ 
 
-**基本正则表达式：REGular EXPression, REGEXP**  
+**基本正则表达式以及元字符：REGular EXPression, REGEXP**  
 
 **单个字符：**  
 + . 匹配任意单个字符  
