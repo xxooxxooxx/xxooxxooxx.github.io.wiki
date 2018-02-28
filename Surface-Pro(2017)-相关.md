@@ -8,4 +8,4 @@
 使用[rufus](https://rufus.akeo.ie/)制作一个UEFI启动U盘，正常安装以后在安装相应的
 [drivers and firmware](https://support.microsoft.com/en-us/help/4023482/surface-download-drivers-and-firmware-for-surface)  
 
-+
++ What is Trusted Platform Module (TPM)?
