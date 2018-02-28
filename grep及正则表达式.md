@@ -31,7 +31,10 @@ grep [options] PATTERN [FILE...]
 `grep 'a.*b' file.txt` 任意长度的任意字符
 
 + \\? 匹配其前面的字符 0 次或 1 次（基本正则表达式元字符 ?、+、 {、|、 ( 和 ) 已经失去了它们原来的意义，要使用的话用反斜线的版本 \\?、\\+、\\{、\\|、\\( 和 \\) 来代替。）  
-`grep 'a\?b' file.txt`
+`grep 'a\?b' file.txt`  
+
++ \\+ 匹配其前面的字符最少1 次  
+`grep 'a\+b' file.txt`  
 
 + \\{m,n\\} 匹配前面的字符至少 m 次，至多 n 次。  
 `grep 'a\{2\}b' file.txt` 匹配 a 2 次  
@@ -48,9 +51,13 @@ grep [options] PATTERN [FILE...]
 
 + \\< 或者 \\b 锚定词首，其后面的任意字符必须做为单词首部出现  
 \\> 或者 \\b 锚定词尾，其前面的任意字符必须做为单词尾部出现  
+也可理解为匹配单词首尾的空格等特殊字符  
 `grep '\<root' /etc/passwd`   
 `grep 'root\>' /etc/passwd`  
-`grep '\broot\b' /etc/passwd` 或者 `grep '\<root\>' /etc/passwd`
+`grep '\broot\b' /etc/passwd` 或者 `grep '\<root\>' /etc/passwd`  
+
++ \\B 匹配非单词边界  
+123\B 能匹配 0123456 中的 123，但不能匹配 0123 中的 123 
 
 **分组及后向引用：**   
 + \\( \\)  分组，可以嵌套  
