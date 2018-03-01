@@ -85,7 +85,7 @@ rgrep 支持递归。
 grep "[[:digit:]]$" file.txt
 ```
 
-+ 自动更新 TLSA records 的脚本，配合letsencrypt证书
++ 自动更新 TLSA records 的脚本，配合letsencrypt证书  
 ```
 sudo apt-get update && sudo apt-get install hash-slinger -y
 ```
@@ -99,3 +99,7 @@ CF="/etc/letsencrypt/live/$DN/fullchain.pem"
 S=`tlsa --create --selector 1 --certificate $CF $DN 2>/dev/null | grep -o '\b[[:alnum:]]\{64\}$'`
 [ ! $? -ne 0 ] && sed "/.*\bTLSA\b.*/{s/\b[[:alnum:]]\{64\}$/$S/}" $FP ||  (echo error!;exit 99)
 ```
++ 获取系统所有绑定ip列表  
+···
+ip addr show | grep '\binet\b.*\/[[:digit:]]\{1,2\}.*\bscope[[:space:]]global\b.*' | awk '{print $2}' | cut -d "/" -f 1 >iplist
+···
