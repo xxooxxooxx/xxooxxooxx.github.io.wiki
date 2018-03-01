@@ -90,6 +90,7 @@ sudo apt-get update && sudo apt-get install hash-slinger -y
 ``` 
 #!/bin/sh
 #
+source /etc/profile
 DN="www.xyz"
 FP="/etc/bind/db.$DN"
 CF="/etc/letsencrypt/live/$DN/fullchain.pem"
