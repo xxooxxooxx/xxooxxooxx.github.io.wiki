@@ -6,7 +6,9 @@ grep [options] PATTERN [FILE...]
 -v 显示没有被模式匹配到的行  
 -o 只显示被模式匹配到的字符串，默认是显示被模式匹配到的行  
 -e 指定一个或多个搜索模式，并且忽略以字符 - 开头的搜索模式，以避免被错误的解释为命令选项。  
--E 扩展正则表达式，等价于 egrep ，在 GNU grep 中功能与基本正则表达式没有差别，只是模式中的元字符不在需要反斜线 \ 
+-E 扩展正则表达式，等价于 egrep ，在 GNU grep 中功能与基本正则表达式没有差别，只是模式中的元字符不在需要反斜线 \   
+fgrep 不支持正则表达式，适合嵌入式设备，占用cpu时钟少。  
+rgrep 支持递归。
 
 **基本正则表达式以及元字符：REGular EXPression, REGEXP**  
 
@@ -76,11 +78,14 @@ grep [options] PATTERN [FILE...]
 + 逻辑或\\|  
 
 **列子：**  
-+ `grep "[[:digit:]]$" file.txt` 匹配以数字结尾的行  
++ 匹配以数字结尾的行
+```
+grep "[[:digit:]]$" file.txt
+```
 
 + 自动更新 TLSA records 的脚本，配合letsencrypt证书
 ```
-sudo apt-get update && sudo apt-get install hash-slinger -y  
+sudo apt-get update && sudo apt-get install hash-slinger -y
 ```
 ``` 
 #!/bin/sh
