@@ -77,3 +77,17 @@ grep [options] PATTERN [FILE...]
 
 **列子：**  
 + `grep "[[:digit:]]$" file.txt` 匹配以数字结尾的行  
+
++ 自动更新 TLSA records 的脚本，配合letsencrypt证书
+```
+sudo apt-get update && sudo apt-get install hash-slinger -y  
+```
+``` 
+#!/bin/sh
+#
+DN="www.xyz"
+FP="/etc/bind/db.$DN"
+CF="/etc/letsencrypt/live/$DN/fullchain.pem"
+S=`tlsa --create --selector 1 --certificate $CF $DN 2>/dev/null | grep -o '\b[[:alnum:]]\{64\}$'`
+[ ! $? -ne 0 ] && sed "/.*\bTLSA\b.*/{s/\b[[:alnum:]]\{64\}$/$S/}" $FP ||  (echo error!;exit 99)
+```
