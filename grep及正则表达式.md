@@ -111,3 +111,4 @@ CF="/etc/letsencrypt/live/$DN/fullchain.pem"
 S=`tlsa --create --selector 1 --certificate $CF $DN 2>/dev/null | grep -o '\b[[:alnum:]]\{64\}$'`
 [ ! $? -ne 0 ] && sed -i "/.*\bTLSA\b.*/{s/\b[[:alnum:]]\{64\}$/$S/}" $FP ||  (echo error!;exit 99)
 ```
++ 匹配一个合法的IP地址  
