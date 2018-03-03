@@ -11,7 +11,7 @@
 + 如何重新分区磁盘  
 请看 [UEFI/GPT-based hard drive partitions](https://docs.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions#relatedsamplefiles)  
 
-+ 备用  
++ 备用  [DiskPart 命令](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc766465(v=ws.10))  
 ```   
 rem == CreatePartitions-UEFI.txt ==
 rem == These commands are used with DiskPart to
@@ -53,7 +53,6 @@ exit
 ```   
 DiskPart /s F:\CreatePartitions-UEFI.txt
 ```   
-[DiskPart 命令](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc766465(v=ws.10))  
 
 + 如何使用 BitLocker 加密 C盘  
 1.确保 TPM 设备在 UEFI 里没有被关闭。  
