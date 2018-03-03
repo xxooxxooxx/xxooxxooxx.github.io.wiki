@@ -62,3 +62,6 @@ DiskPart /s F:\CreatePartitions-UEFI.txt
 
 + TF卡设备盘符随机弹出  
 设备管理器->通用串行总线: USB3.0 cardReader->右键更新驱动程序->手动选择驱动程序->USB大容量储存设备。  
+
++ 安装 Bash  
+[Windows Subsystem for Linux Documentation](https://docs.microsoft.com/zh-cn/windows/wsl/about)  
