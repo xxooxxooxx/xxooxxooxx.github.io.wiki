@@ -11,7 +11,8 @@
 + 如何重新分区磁盘  
 请看 [UEFI/GPT-based hard drive partitions](https://docs.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions#relatedsamplefiles)  
 
-+ 备用  [DiskPart 命令](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc766465(v=ws.10))  
++ 备用  
+[DiskPart 命令](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc766465(v=ws.10)) Windows 10启动盘，安装界面按 **SHIFT + F10** 可以打开一个 CMD.  
 ```   
 rem == CreatePartitions-UEFI.txt ==
 rem == These commands are used with DiskPart to
