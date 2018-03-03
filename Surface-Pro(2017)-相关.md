@@ -10,8 +10,9 @@
 
 + 如何重新分区磁盘  
 请看这里 [UEFI/GPT-based hard drive partitions](https://docs.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions#relatedsamplefiles)  
+
 备用  
-```
+```   
 rem == CreatePartitions-UEFI.txt ==
 rem == These commands are used with DiskPart to
 rem    create four partitions
@@ -48,9 +49,9 @@ set id="de94bba4-06d1-4d40-a16a-bfd50179d6ac"
 gpt attributes=0x8000000000000001
 list volume
 exit
-```
-```
+```   
+```   
 DiskPart /s F:\CreatePartitions-UEFI.txt
-```
+```   
 
 + 什么是TPM?
