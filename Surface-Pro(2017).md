@@ -58,7 +58,7 @@ DiskPart /s F:\CreatePartitions-UEFI.txt
 
 + 如何使用 BitLocker 加密 C盘  
 1.确保 TPM 设备在 UEFI 里没有被关闭。  
-2.确认 Recovery tools partition 分区能正常工作，如果磁盘不存在 Recovery tools partition 分区，那么在启用 BitLocker 时会自动的在磁盘末尾生成。如果在启用 BitLocker 前已经存在 Recovery tools partition 分区，但因为某种原因分区工作不正常，那么启用 BitLocker 会失败。   
+2.如果磁盘不存在 Recovery tools partition 分区，那么在启用 BitLocker 时会自动的在磁盘末尾生成。如果在启用 BitLocker 前已经存在 Recovery tools partition 分区，但因为某种原因分区工作不正常，那么启用 BitLocker 会失败。   
 
 + 随机关机故障  
 系统以及驱动更新到最新版。  
