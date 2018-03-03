@@ -12,7 +12,7 @@
 请看 [UEFI/GPT-based hard drive partitions](https://docs.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions#relatedsamplefiles)  
 
 + 备用  
-Windows 10启动盘，安装界面按 **SHIFT + F10** 可以打开一个 CMD.  
+Windows 10启动盘，安装界面按 **SHIFT + F10** 可以打开一个 CMD 窗口 
 [DiskPart 命令参考](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc766465(v=ws.10))     
 ```   
 rem == CreatePartitions-UEFI.txt ==
