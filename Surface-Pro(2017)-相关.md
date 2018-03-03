@@ -6,6 +6,51 @@
 
 + Surface Pro 能不能使用windows 10 企业版或者教育版光盘镜像?   
 使用[rufus](https://rufus.akeo.ie/)制作一个UEFI启动U盘，正常安装以后在安装相应的
-[drivers and firmware](https://support.microsoft.com/en-us/help/4023482/surface-download-drivers-and-firmware-for-surface)  
+[drivers and firmware](https://support.microsoft.com/en-us/help/4023482/surface-download-drivers-and-firmware-for-surface)
 
-+ What is Trusted Platform Module (TPM)?
++ 如何重新分区磁盘  
+请看这里 [UEFI/GPT-based hard drive partitions](https://docs.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions#relatedsamplefiles)  
+备用  
+```
+rem == CreatePartitions-UEFI.txt ==
+rem == These commands are used with DiskPart to
+rem    create four partitions
+rem    for a UEFI/GPT-based PC.
+rem    Adjust the partition sizes to fill the drive
+rem    as necessary. ==
+select disk 0
+clean
+convert gpt
+rem == 1. System partition =========================
+create partition efi size=100
+rem    ** NOTE: For Advanced Format 4Kn drives,
+rem               change this value to size = 260 ** 
+format quick fs=fat32 label="System"
+assign letter="S"
+rem == 2. Microsoft Reserved (MSR) partition =======
+create partition msr size=16
+rem == 3. Windows partition ========================
+rem ==    a. Create the Windows partition ==========
+create partition primary 
+rem ==    b. Create space for the recovery tools ===
+shrink minimum=500
+rem       ** NOTE: Update this size to match the
+rem                size of the recovery tools 
+rem                (winre.wim) plus free space                   **
+rem ==    c. Prepare the Windows partition ========= 
+format quick fs=ntfs label="Windows"
+assign letter="W"
+rem === 4. Recovery tools partition ================
+create partition primary
+format quick fs=ntfs label="Recovery tools"
+assign letter="R"
+set id="de94bba4-06d1-4d40-a16a-bfd50179d6ac"
+gpt attributes=0x8000000000000001
+list volume
+exit
+```
+```
+DiskPart /s F:\CreatePartitions-UEFI.txt
+```
+
++ 什么是TPM?
