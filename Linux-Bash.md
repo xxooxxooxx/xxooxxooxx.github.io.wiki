@@ -4,7 +4,7 @@ Linux Bash 下 0 为 true 非 0 为 false（和c语言是相反的），[ 0 ] �
 while true   
 while false
 ```
-当然也可以使用[]，来返回假
+当然也可以使用[ ]，来返回假
 ```
 while [  ]
 while [ "" ]
@@ -17,5 +17,17 @@ root@debian:~# echo $?
 root@debian:~# [ "" ]
 root@debian:~# echo $?
 1
+root@debian:~# true
+root@debian:~# echo $?
+0
+root@debian:~# false
+root@debian:~# echo $?
+1
+root@debian:~# test
+root@debian:~# echo $?
+1
+root@debian:~# test 0
+root@debian:~# echo $?
+0
 ```
 [Unix Boolean Operators ( &&, -a, ||, -o )](https://stackoverflow.com/questions/20449680/unix-boolean-operators-a-o)
