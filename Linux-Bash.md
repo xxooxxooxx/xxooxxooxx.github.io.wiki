@@ -6,7 +6,7 @@ while false
 ```
 当然也可以使用[]，来返回假
 ```
-while [ ]
+while [  ]
 while [ "" ]
 ```
 验证一下
