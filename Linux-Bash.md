@@ -1,5 +1,5 @@
-### while [  0  ] 为什么返回真
-Linux Bash 下 0 为 true 非 0 为 false（和c语言是相反的），while [ 0 ] 或者 while [ 1 ] 他们的返回结果都为真，因为[ 0 ] 中的的 0 是一个字符，[ ] 等价于 test 命令，test 0 含义是测试字符 0 是否为空，不为空返回 true 。test 0 的执行结果返回为 0，而 0 为 true。 正确的写法应该使用 true false 命令
+### while [  1  ] 为什么返回真
+Linux Bash 环境中 0 为 true 非 0 为 false（这和c语言是相反的），while [ 1 ] 或者 while [ 0 ] 他们的返回结果都为真，因为[ 1 ] 中的的 1 是一个字符，[ ] 等价于 test 命令，test 1 含义是测试字符 1 是否为空，不为空返回 true 。test 1 的执行结果返回为 0，而 0 为 true。 正确的写法应该使用 true false 命令
 ```
 while true   
 while false
