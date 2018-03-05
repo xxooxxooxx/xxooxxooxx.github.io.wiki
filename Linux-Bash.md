@@ -44,7 +44,6 @@ root@debian:~# echo $?
 test 测试命令测试类型   
 
 + 整数测试   
-
 | 整数测试 | 描述 |
 |:--------|:---|
 | -eq | = |
@@ -54,5 +53,10 @@ test 测试命令测试类型
 | -ge | >= |
 | -le | <= |
 
++ 逻辑测试
+| 逻辑测试 | 描述 |
+|:--------|:---|
+| -a | and |
+| -o | or |
 
 [Unix Boolean Operators ( &&, -a, ||, -o )](https://stackoverflow.com/questions/20449680/unix-boolean-operators-a-o)
