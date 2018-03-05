@@ -17,7 +17,7 @@ while false
 ```
 while [  ]
 while [ "" ]
-test
+while test
 ```
 验证一下
 ```
