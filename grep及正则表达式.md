@@ -1,4 +1,4 @@
-**系列命令有四个，分别是 grep egrep fgrep rgrep**
+### 系列命令有四个，分别是 grep egrep fgrep rgrep
 
 grep [options] PATTERN [FILE...]  
 -i 忽略大小写  
