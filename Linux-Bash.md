@@ -49,5 +49,10 @@ test 测试命令测试类型
 |:--------|:---|
 | -eq | = |
 | -ne | != |
+| -gt | > |
+| -lt | < |
+| -ge | >= |
+| -le | <= |
+
 
 [Unix Boolean Operators ( &&, -a, ||, -o )](https://stackoverflow.com/questions/20449680/unix-boolean-operators-a-o)
