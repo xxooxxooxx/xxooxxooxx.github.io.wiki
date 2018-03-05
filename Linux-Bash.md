@@ -40,5 +40,5 @@ root@debian:~# test 0
 root@debian:~# echo $?
 0
 ```
-结论就是Bash环境下，除非是算术表达式中的整数，其余默认都为字符串。  
+结论就是Bash环境下，除非是算术表达式中的整数，否则默认均为字符串。  
 [Unix Boolean Operators ( &&, -a, ||, -o )](https://stackoverflow.com/questions/20449680/unix-boolean-operators-a-o)
