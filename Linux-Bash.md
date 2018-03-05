@@ -61,4 +61,13 @@ test 测试命令测试类型
 | -a | and |
 | -o | or |
 
++ 字符测试
+
+| 字符测试 | 描述 |
+|:--------|:---|
+|-n | nonzero |
+|-z | zero |
+| = | = |
+| != | = |
+
 [Unix Boolean Operators ( &&, -a, ||, -o )](https://stackoverflow.com/questions/20449680/unix-boolean-operators-a-o)
