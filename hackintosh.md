@@ -4,6 +4,7 @@
 [nVidia Web Driver](https://www.tonymacx86.com/nvidia-drivers/)  
 [Kext Utility](http://cvad-mac.narod.ru/index/0-4)  
 [Clover Audio Script](https://github.com/toleda/audio_CloverALC)  
+[Lilu](https://github.com/vit9696/Lilu)
 
 ### Terminal command to create boot USB
 ```
