@@ -1,3 +1,9 @@
+Terminal command to create boot USB
+===================================
+
+```
+sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstallmedia --volume /Volumes/Untitled --applicationpath /Applications/Install\ macOS\ High\ Sierra.app --nointeraction
+```
 Existing Lilu plugins
 =====================
 
