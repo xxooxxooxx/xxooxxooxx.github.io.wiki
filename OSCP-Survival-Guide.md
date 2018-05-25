@@ -2541,5 +2541,3 @@ I found that using spoolsv.exe as the PROCESSINJECT yielded results on OSCP boxe
         cp -p /usr/lib/gcc/i686-w64-mingw32/5.3-win32/libgcc_s_sjlj-1.dll .  
         cp -p /usr/lib/gcc/i686-w64-mingw32/5.3-win32/libstdc++-6.dll .  
         wine hyperion.exe ../backdoor.exe ../crypted.exe`
-
-		44332211
