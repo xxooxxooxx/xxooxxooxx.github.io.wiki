@@ -27,3 +27,11 @@ cd geoip
 mkdir -p /usr/share/xt_geoip/
 cp -r {BE,LE} /usr/share/xt_geoip/
 ```
++ Using Iptables
+```
+iptables -m geoip --src-cc country[,country...] --dst-cc country[,country...]
+
+iptables -I INPUT -m geoip --src-cc CN,RU -j DROP
+iptables -I INPUT -m geoip ! --src-cc US -j DROP
+iptables -A OUTPUT -m geoip --dst-cc IN -j DROP
+```
