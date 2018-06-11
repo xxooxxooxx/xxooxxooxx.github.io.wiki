@@ -27,11 +27,16 @@ cd geoip
 mkdir -p /usr/share/xt_geoip/
 cp -r {BE,LE} /usr/share/xt_geoip/
 ```
-+ Using Iptables
++ Using
 ```
 iptables -m geoip --src-cc country[,country...] --dst-cc country[,country...]
 
 iptables -I INPUT -m geoip --src-cc CN,RU -j DROP
 iptables -I INPUT -m geoip ! --src-cc US -j DROP
 iptables -A OUTPUT -m geoip --dst-cc IN -j DROP
+```
++ Allow SeLinux from loading modules (RedHat based System)
+```
+chcon -vR --user=system_u /lib/modules/$(uname -r)/extra/*.ko
+chcon -vR --type=lib_t /lib64/xtables/*.so
 ```
