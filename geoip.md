@@ -19,4 +19,11 @@ cd xtables-addons-2.14
 make
 make install
 ```
-
++ Install GeoIP Database
+```
+cd geoip
+./xt_geoip_dl
+./xt_geoip_build GeoIPCountryWhois.csv
+mkdir -p /usr/share/xt_geoip/
+cp -r {BE,LE} /usr/share/xt_geoip/
+```
