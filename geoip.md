@@ -28,6 +28,8 @@ mkdir -p /usr/share/xt_geoip/
 cp -r {BE,LE} /usr/share/xt_geoip/
 ```
 + Using
+
+[two-letter ISO3166 code ](https://en.wikipedia.org/wiki/ISO_3166-1)
 ```
 iptables -m geoip --src-cc country[,country...] --dst-cc country[,country...]
 
