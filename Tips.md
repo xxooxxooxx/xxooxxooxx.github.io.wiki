@@ -21,12 +21,13 @@ UP='/etc/network/if-pre-up.d'
 >$DOWN/iptables
 >$UP/iptables
 cat > $DOWN/iptables<<-EOF
- #!/bin/sh
- iptables-save > /etc/iptables.rules
+	#!/bin/sh
+	iptables-save > /etc/iptables.rules
 EOF
 cat > $UP/iptables<<-EOF
- #!/bin/sh
- iptables-restore < /etc/iptables.rules
+	#!/bin/sh
+	iptables-restore < /etc/iptables.rules
 EOF
 chmod +x $DOWN/iptables $UP/iptables
+
 ```
