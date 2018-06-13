@@ -1,7 +1,7 @@
 ```
 C:
 
-echo '50 lan' >> /etc/iproute2/rt_tables
+echo -e '50/tlan' >> /etc/iproute2/rt_tables
 ip rule add from 10.0.7.0/24 table lan
 ip route add default via 10.0.7.1 dev vpn table lan
 
