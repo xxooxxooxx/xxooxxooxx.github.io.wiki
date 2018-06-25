@@ -1,5 +1,6 @@
 ### installing ###
 
+```
 apt-get install ethtool build-essential libpcap-dev libpcre3-dev libdumbnet-dev bison flex zlib1g-dev liblzma-dev openssl libssl-dev libnetfilter-queue-dev
 
 vi /etc/network/interfaces
@@ -225,3 +226,4 @@ systemctl daemon-reload
 systemctl enable guardian
 systemctl start guardian
 systemctl status guardian
+```
