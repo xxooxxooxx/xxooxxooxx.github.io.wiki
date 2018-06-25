@@ -1,6 +1,8 @@
 ### installing ###
-```
-apt-get install build-essential libpcap-dev libpcre3-dev libdumbnet-dev bison flex zlib1g-dev liblzma-dev openssl libssl-dev libnetfilter-queue-dev
+
+apt-get install ethtool build-essential libpcap-dev libpcre3-dev libdumbnet-dev bison flex zlib1g-dev liblzma-dev openssl libssl-dev libnetfilter-queue-dev
+
+vi /etc/network/interfaces
 
 post-up ethtool -K eth0 gro off
 post-up ethtool -K eth0 lro off
@@ -14,16 +16,6 @@ cd daq-2.0.6
 ./configure
 make
 make install
-
-after the ./configure option, you will see the DAQ modules that are enabled. You must have NFQ enabled here, as seen below:
-
-Build AFPacket DAQ module.. : yes
-Build Dump DAQ module...... : yes
-Build IPFW DAQ module...... : yes
-Build IPQ DAQ module....... : no
-Build NFQ DAQ module....... : yes  <<<<< MUST BE YES
-Build PCAP DAQ module...... : yes
-Build netmap DAQ module.... : no
 
 
 cd ~/snort_src
@@ -209,6 +201,27 @@ WantedBy=multi-user.target
 
 
 systemctl daemon-reload
+systemctl enable snort
 systemctl start snort
 systemctl status snort
-```
+
+
+vi /lib/systemd/system/guardian.service
+
+[Unit]
+Description=Guardian Daemon
+Requires=snort.service
+After=syslog.target network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/perl /usr/local/bin/guardian.pl -c /etc/snort/guardian.conf
+
+[Install]
+WantedBy=multi-user.target
+
+
+systemctl daemon-reload
+systemctl enable guardian
+systemctl start guardian
+systemctl status guardian
