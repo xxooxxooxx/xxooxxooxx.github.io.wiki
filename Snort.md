@@ -1,5 +1,7 @@
 ### installing ###
 
+Debian 8+
+
 ```
 apt-get install ethtool build-essential libpcap-dev libpcre3-dev libdumbnet-dev bison flex zlib1g-dev liblzma-dev openssl libssl-dev libnetfilter-queue-dev
 
