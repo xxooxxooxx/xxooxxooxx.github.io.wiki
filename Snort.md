@@ -27,10 +27,9 @@ tar -xvzf snort-2.9.11.1.tar.gz
 cd snort-2.9.11.1
 ./configure --enable-sourcefire
 make
-sudo make install
+make install
 
 ldconfig
-
 ln -s /usr/local/bin/snort /usr/sbin/snort
 
 snort -V
@@ -38,7 +37,6 @@ snort --daq-list
 
 groupadd snort
 useradd snort -r -s /sbin/nologin -c SNORT_IDS -g snort
-
 
 mkdir /etc/snort
 mkdir /etc/snort/rules
@@ -61,7 +59,6 @@ chown -R snort:snort /etc/snort
 chown -R snort:snort /var/log/snort
 chown -R snort:snort /usr/local/lib/snort_dynamicrules
 
-
 cd ~/snort_src/snort-2.9.11.1/etc
 cp *.conf* /etc/snort
 cp *.map /etc/snort
@@ -69,11 +66,9 @@ cp *.dtd /etc/snort
 
 cd  ~/snort_src/snort-2.9.11.1/src/dynamic-preprocessors/build/usr/local/lib/snort_dynamicpreprocessor/
 cp * /usr/local/lib/snort_dynamicpreprocessor/
-
 sed -i 's/include \$RULE\_PATH/#include \$RULE\_PATH/' /etc/snort/snort.conf
 
 vi /etc/snort/snort.conf
-
 
 var RULE_PATH /etc/snort/rules                      # line 104
 var SO_RULE_PATH /etc/snort/so_rules                # line 105
@@ -82,12 +77,10 @@ var PREPROC_RULE_PATH /etc/snort/preproc_rules      # line 106
 var WHITE_LIST_PATH /etc/snort/rules/iplists        # line 113
 var BLACK_LIST_PATH /etc/snort/rules/iplists        # line 114
 
-
 include $RULE_PATH/local.rules
 
 //测试内模式
 snort -A console -Q --daq nfq --daq-mode inline --daq-var device=eth0 --daq-var queue=4 -c /etc/snort/snort.conf  
-
 
 //也可以写到配置文件中（不推荐)
 config daq: nfq
@@ -105,13 +98,7 @@ wget https://www.snort.org/rules/community -O ~/community.tar.gz
 tar -xvf ~/community.tar.gz -C ~/
 cp ~/community-rules/* /etc/snort/rules
 
-
-https://www.upcloud.com/support/installing-snort-on-debian/
-http://sublimerobots.com/2017/06/snort-ips-with-nfq-routing-on-ubuntu/
-
-classtype: network-scan;
-
-端口扫描
+探测端口扫描，并自动封锁ip
 
 snort -A fast  -u snort -g snort -c /etc/snort/snort.conf
 
@@ -126,7 +113,9 @@ vi /etc/snort/preproc_rules/preprocessor.rules
 
 alert ( msg: "Portscan"; sid: 11000000; gid: 122; rev: 1; classtype: network-scan;)
 
-
+```
+### installing guardian ###
+```
 apt-get install libperl4-corelibs-perl
 
 wget http://www.chaotic.org/guardian/guardian-1.7.tar.gz
