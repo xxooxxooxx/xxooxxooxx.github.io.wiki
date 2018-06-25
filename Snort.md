@@ -1,4 +1,4 @@
-### installing ###
+### Installing Snort###
 
 Debian 8+
 
