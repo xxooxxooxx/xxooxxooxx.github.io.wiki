@@ -206,7 +206,7 @@ Requires=snort.service
 After=syslog.target network.target
 
 [Service]
-Type=simple
+Type=forking
 ExecStart=/usr/bin/perl /usr/local/bin/guardian.pl -c /etc/snort/guardian.conf
 
 [Install]
