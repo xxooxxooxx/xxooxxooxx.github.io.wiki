@@ -1,5 +1,4 @@
-apt-get install libcap2-bin
-
+apt-get install libcap2-bin  
 vi /lib/systemd/system/shadowsocks.service
 
 ```
@@ -22,7 +21,7 @@ WantedBy=multi-user.target
 
 ```
 
-systemctl daemon-reload 
-systemctl enable shadowsocks 
-systemctl start shadowsocks 
-systemctl status shadowsocks 
+systemctl daemon-reload  
+systemctl enable shadowsocks  
+systemctl start shadowsocks  
+systemctl status shadowsocks  
