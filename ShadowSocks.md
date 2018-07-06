@@ -3,7 +3,6 @@ apt-get install libcap2-bin
 vi /lib/systemd/system/shadowsocks.service
 
 ```
-
 [Unit]
 Description=Shadowsocks Daemon
 After=syslog.target network.target
@@ -23,7 +22,7 @@ WantedBy=multi-user.target
 
 ```
 
-systemctl daemon-reload
-systemctl enable shadowsocks
-systemctl start shadowsocks
-systemctl status shadowsocks
+systemctl daemon-reload 
+systemctl enable shadowsocks 
+systemctl start shadowsocks 
+systemctl status shadowsocks 
