@@ -25,3 +25,20 @@ systemctl daemon-reload
 systemctl enable shadowsocks  
 systemctl start shadowsocks  
 systemctl status shadowsocks  
+
+apt-get install fail2ban  
+vi /etc/fail2ban/filter.d/shadowsocks.conf  
+```
+[INCLUDES]
+
+before = common.conf
+
+[Definition]
+
+_daemon = ss-server
+failregex = ^%(__prefix_line)s.*ERROR: failed to handshake with <HOST>: (:?authentication error$|malicious fragmentation$)
+
+ignoreregex =
+```
+
+
