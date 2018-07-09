@@ -41,4 +41,13 @@ failregex = ^%(__prefix_line)s.*ERROR: failed to handshake with <HOST>: (:?authe
 ignoreregex =
 ```
 
-
+vi /etc/fail2ban/jail.local  
+```
+[shadowsocks]
+enabled = true
+port    = 8080
+logpath  = /var/log/syslog
+maxretry = 10
+bantime = 360
+findtime = 360
+```
