@@ -19,7 +19,7 @@ git submodule update --init --recursive
 ./autogen.sh && ./configure && make  
 make install  
 
-cat /etc/shadowsocks/config.json<<'EOF'  
+cat >/etc/shadowsocks/config.json<<'EOF'  
 {  
 "server":"1.1.1.1",  
 "server_port":"8080",  
@@ -29,6 +29,10 @@ cat /etc/shadowsocks/config.json<<'EOF'
 "method":"xchacha20-ietf-poly1305"  
 }  
 EOF  
+
+vi /etc/sysctl.conf  
+net.ipv4.tcp_fastopen = 3  
+sysctl -p  
 
 //update  
 cd shadowsocks-libev  
