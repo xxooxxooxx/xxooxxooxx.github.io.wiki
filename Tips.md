@@ -24,6 +24,9 @@ chmod +x vpn/tinc-*
 
 tincd -n vpn -K 4096  
 
+//复制服务端公钥master到本机  
+//复制本客户端公钥xx2到服务端  
+
 sed -i '1 i Subnet = 10.0.7.10' /etc/tinc/vpn/hosts/xx2  
 
 systemctl enable tinc@vpn  
@@ -38,9 +41,9 @@ ifconfig
     │   ├── master-down	->连接后执行的脚本（前缀对应连接名字）
     │   ├── master-up	->断开后执行的脚本
     │   └── xx2		->客户端公钥
-    ├── rsa_key.priv		->客户端私钥（权限600)
-    ├── tinc.conf		->配置文件
-    ├── tinc-down		->服务停止后执行的脚本
+    ├── rsa_key.priv	->客户端私钥（权限600)
+    ├── tinc.conf	->配置文件
+    ├── tinc-down	->服务停止后执行的脚本
     └── tinc-up		->服务启动后执行的脚本
 ```
 ```
