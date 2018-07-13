@@ -19,7 +19,7 @@ git submodule update --init --recursive
 ./autogen.sh && ./configure && make  
 make install  
 
-+ update
++ update  
 cd shadowsocks-libev  
 git pull  
 make clean  
