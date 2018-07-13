@@ -1,3 +1,26 @@
+### Debian 8+ ###
+
+apt-get update  
+apt-get install --no-install-recommends gettext build-essential autoconf libtool libpcre3-dev asciidoc xmlto libev-dev libudns-dev automake libmbedtls-dev libc-ares-dev haveged  
+systemctl enable haveged  
+systemctl start haveged  
+
+```
+git clone https://github.com/jedisct1/libsodium
+cd libsodium
+./autogen.sh
+./configure
+make && make check
+make install
+ldconfig
+
+git clone https://github.com/shadowsocks/shadowsocks-libev.git
+cd shadowsocks-libev
+git submodule update --init --recursive
+./autogen.sh && ./configure && make
+make install
+```
+
 apt-get install libcap2-bin  
 vi /lib/systemd/system/shadowsocks.service
 
