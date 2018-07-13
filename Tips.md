@@ -1,3 +1,48 @@
+apt update && apt install tinc  
+
+//netname=vpn  
+cd /etc/tinc && mkdir -p vpn/hosts  
+
+//服务端不需要ConnectTo字段  
+cat >vpn/tinc.conf<<'EOF'  
+Name = xx2  
+ConnectTo = master  
+EOF  
+
+cat >vpn/tinc-up<<'EOF'  
+#!/bin/sh  
+ip link set $INTERFACE up  
+ip addr add  10.0.7.10/24 dev $INTERFACE  
+EOF  
+
+cat >vpn/tinc-down<<'EOF'  
+#!/bin/sh  
+ip link set $INTERFACE down  
+EOF  
+
+chmod +x vpn/tinc-*  
+
+tincd -n vpn -K 4096  
+
+sed -i '1 i Subnet = 10.0.7.10' /etc/tinc/vpn/hosts/xx2  
+
+systemctl enable tinc@vpn  
+systemctl start tinc@vpn  
+ifconfig  
+
+```
+├── nets.boot		->systmed下不起作用
+└── vpn			->连接网络名（netname＝vpn)
+    ├── hosts		->存放多个公钥的目录	
+    │   ├── master	->服务端公钥
+    │   ├── master-down	->连接后执行的脚本（前缀对应连接名字）
+    │   ├── master-up	->断开后执行的脚本
+    │   └── xx2		->客户端公钥
+    ├── rsa_key.priv		->客户端私钥（权限600)
+    ├── tinc.conf		->配置文件
+    ├── tinc-down		->服务停止后执行的脚本
+    └── tinc-up		->服务启动后执行的脚本
+```
 ```
 C:
 
