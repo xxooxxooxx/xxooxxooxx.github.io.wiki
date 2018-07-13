@@ -19,6 +19,8 @@ git submodule update --init --recursive
 ./autogen.sh && ./configure && make  
 make install  
 
++update
+
 apt-get install libcap2-bin  
 vi /lib/systemd/system/shadowsocks.service
 
