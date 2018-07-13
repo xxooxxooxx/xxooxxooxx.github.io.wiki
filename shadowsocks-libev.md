@@ -44,7 +44,7 @@ WantedBy=multi-user.target
 
 systemctl daemon-reload  
 systemctl enable shadowsocks  
-systemctl start shadowsocks  
+systemctl restart shadowsocks  
 systemctl status shadowsocks  
 
 apt-get install fail2ban  
@@ -73,3 +73,4 @@ maxretry = 10
 bantime = 360
 findtime = 360
 ```
+systemctl restart fail2ban
