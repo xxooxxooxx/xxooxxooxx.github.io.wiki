@@ -19,16 +19,16 @@ git submodule update --init --recursive
 ./autogen.sh && ./configure && make  
 make install  
 
-cat /etc/shadowsocks/config.json<<'EOF'
-{
-"server":"1.1.1.1",
-"server_port":"8080",
-"local_port":1080,
-"password":"pssswd",
-"timeout":600,
-"method":"xchacha20-ietf-poly1305"
-}
-EOF
+cat /etc/shadowsocks/config.json<<'EOF'  
+{  
+"server":"1.1.1.1",  
+"server_port":"8080",  
+"local_port":1080,  
+"password":"pssswd",  
+"timeout":600,  
+"method":"xchacha20-ietf-poly1305"  
+}  
+EOF  
 
 //update  
 cd shadowsocks-libev  
