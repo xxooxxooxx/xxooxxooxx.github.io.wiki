@@ -31,12 +31,7 @@ tincd -n vpn -K 4096
 ```
 sed -i '1 i Address = public_IP' /etc/tinc/vpn/hosts/master
 sed -i '1 i Subnet = 10.0.7.10' /etc/tinc/vpn/hosts/xx2
-
-systemctl enable tinc@vpn
-systemctl start tinc@vpn
-ifconfig
 ```
-
 ```
 ├── nets.boot		->systmed下不起作用
 └── vpn			->连接网络名（netname＝vpn)
@@ -67,6 +62,9 @@ ip rule del from 10.0.7.0/24 table lan
 EOF
 
 chmod +x /etc/tinc/vpn/hosts/master-*
+systemctl enable tinc@vpn
+systemctl start tinc@vpn
+ifconfig
 ```
 //server
 ```
