@@ -69,7 +69,7 @@ chmod +x /etc/tinc/vpn/hosts/master-*
 ```
 //server
 ```
-iptables -t nat -A PREROUTING -p tcp -d P_IP -m tcp --dport 443 -j DNAT --to 10.0.7.10:443
+iptables -t nat -A PREROUTING -p tcp -d public_IP -m tcp --dport 443 -j DNAT --to 10.0.7.10:443
 iptables -t nat -A POSTROUTING -m iprange --src-range 10.0.7.2-10.0.7.20 -j SNAT --to-source public_IP
 ```
 
