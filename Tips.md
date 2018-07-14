@@ -48,6 +48,7 @@ ifconfig
 ```
 
 apt install iproute2  
+
 echo -e '50\tlan' >> /etc/iproute2/rt_tables  
 
 cat >/etc/tinc/vpn/hosts/master-up<<'EOF'  
@@ -62,11 +63,11 @@ ip route del default via 10.0.7.1 dev vpn table lan
 ip rule del from 10.0.7.0/24 table lan  
 EOF  
 
-
+//server
+```
 iptables -t nat -A PREROUTING -p tcp -d P_IP -m tcp --dport 443 -j DNAT --to 10.0.7.10:443
 iptables -t nat -A POSTROUTING -m iprange --src-range 10.0.7.2-10.0.7.20 -j SNAT --to-source public_IP  
-
-
+```
 
 ```
 #!/bin/sh
