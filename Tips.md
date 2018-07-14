@@ -26,7 +26,7 @@ tincd -n vpn -K 4096
 
 //复制服务端公钥master到本机  
 //复制本客户端公钥xx2到服务端  
-
+sed -i '1 i Address = public_IP' /etc/tinc/vpn/hosts/master  
 sed -i '1 i Subnet = 10.0.7.10' /etc/tinc/vpn/hosts/xx2  
 
 systemctl enable tinc@vpn  
@@ -38,27 +38,34 @@ ifconfig
 └── vpn			->连接网络名（netname＝vpn)
     ├── hosts		->存放多个公钥的目录	
     │   ├── master	->服务端公钥
-    │   ├── master-down	->连接后执行的脚本（前缀对应连接名字）
-    │   ├── master-up	->断开后执行的脚本
+    │   ├── master-down	->断开后执行的脚本
+    │   ├── master-up	->连接后执行的脚本（前缀对应连接名字）
     │   └── xx2		->客户端公钥
     ├── rsa_key.priv	->客户端私钥（权限600)
     ├── tinc.conf	->配置文件
     ├── tinc-down	->服务停止后执行的脚本
     └── tinc-up		->服务启动后执行的脚本
 ```
-```
-C:
 
-echo -e '50\tlan' >> /etc/iproute2/rt_tables
-ip rule add from 10.0.7.0/24 table lan
-ip route add default via 10.0.7.1 dev vpn table lan
+apt install iproute2  
+echo -e '50\tlan' >> /etc/iproute2/rt_tables  
 
-S:
+cat >/etc/tinc/vpn/hosts/master-up<<'EOF'  
+#!/bin/sh  
+ip rule add from 10.0.7.0/24 table lan  
+ip route add default via 10.0.7.1 dev vpn table lan  
+EOF  
 
-systemctl enable tinc@netname
-iptables -t nat -A PREROUTING -p tcp -d P_IP -m tcp --dport 28065 -j DNAT --to 10.0.7.10:28065
-iptables -t nat -A POSTROUTING -m iprange --src-range 10.0.7.2-10.0.7.20 -j SNAT --to-source P_IP
-```
+cat >/etc/tinc/vpn/hosts/master-down<<'EOF'  
+#!/bin/sh  
+ip route del default via 10.0.7.1 dev vpn table lan  
+ip rule del from 10.0.7.0/24 table lan  
+EOF  
+
+
+iptables -t nat -A PREROUTING -p tcp -d P_IP -m tcp --dport 443 -j DNAT --to 10.0.7.10:443
+iptables -t nat -A POSTROUTING -m iprange --src-range 10.0.7.2-10.0.7.20 -j SNAT --to-source public_IP  
+
 
 
 ```
