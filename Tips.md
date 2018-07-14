@@ -1,39 +1,39 @@
 //netname=vpn 
 ``` 
-apt update && apt install tinc  
-cd /etc/tinc && mkdir -p vpn/hosts  
+apt update && apt install tinc
+cd /etc/tinc && mkdir -p vpn/hosts
 ```
 //服务端不需要ConnectTo字段  
 ```
-cat >vpn/tinc.conf<<'EOF'  
-Name = xx2  
-ConnectTo = master  
-EOF  
+cat >vpn/tinc.conf<<'EOF'
+Name = xx2
+ConnectTo = master
+EOF
 
-cat >vpn/tinc-up<<'EOF'  
-#!/bin/sh  
-ip link set $INTERFACE up  
-ip addr add  10.0.7.10/24 dev $INTERFACE  
-EOF  
+cat >vpn/tinc-up<<'EOF'
+#!/bin/sh
+ip link set $INTERFACE up
+ip addr add  10.0.7.10/24 dev $INTERFACE
+EOF
 
-cat >vpn/tinc-down<<'EOF'  
-#!/bin/sh  
-ip link set $INTERFACE down  
-EOF  
+cat >vpn/tinc-down<<'EOF'
+#!/bin/sh
+ip link set $INTERFACE down
+EOF
 
-chmod +x vpn/tinc-*  
+chmod +x vpn/tinc-*
 
-tincd -n vpn -K 4096  
+tincd -n vpn -K 4096
 ```
 //复制服务端公钥master到本机  
 //复制本客户端公钥xx2到服务端  
 ```
-sed -i '1 i Address = public_IP' /etc/tinc/vpn/hosts/master  
-sed -i '1 i Subnet = 10.0.7.10' /etc/tinc/vpn/hosts/xx2  
+sed -i '1 i Address = public_IP' /etc/tinc/vpn/hosts/master
+sed -i '1 i Subnet = 10.0.7.10' /etc/tinc/vpn/hosts/xx2
 
-systemctl enable tinc@vpn  
-systemctl start tinc@vpn  
-ifconfig  
+systemctl enable tinc@vpn
+systemctl start tinc@vpn
+ifconfig
 ```
 
 ```
@@ -50,25 +50,27 @@ ifconfig
     └── tinc-up		->服务启动后执行的脚本
 ```
 ```
-apt install iproute2  
-echo -e '50\tlan' >> /etc/iproute2/rt_tables  
+apt install iproute2
+echo -e '50\tlan' >> /etc/iproute2/rt_tables
 
-cat >/etc/tinc/vpn/hosts/master-up<<'EOF'  
+cat >/etc/tinc/vpn/hosts/master-up<<'EOF'
 #!/bin/sh  
-ip rule add from 10.0.7.0/24 table lan  
-ip route add default via 10.0.7.1 dev vpn table lan  
-EOF  
+ip rule add from 10.0.7.0/24 table lan
+ip route add default via 10.0.7.1 dev vpn table lan
+EOF
 
-cat >/etc/tinc/vpn/hosts/master-down<<'EOF'  
+cat >/etc/tinc/vpn/hosts/master-down<<'EOF'
 #!/bin/sh  
-ip route del default via 10.0.7.1 dev vpn table lan  
-ip rule del from 10.0.7.0/24 table lan  
-EOF  
+ip route del default via 10.0.7.1 dev vpn table lan
+ip rule del from 10.0.7.0/24 table lan
+EOF
+
+chmod +x /etc/tinc/vpn/hosts/master-*
 ```
 //server
 ```
 iptables -t nat -A PREROUTING -p tcp -d P_IP -m tcp --dport 443 -j DNAT --to 10.0.7.10:443
-iptables -t nat -A POSTROUTING -m iprange --src-range 10.0.7.2-10.0.7.20 -j SNAT --to-source public_IP  
+iptables -t nat -A POSTROUTING -m iprange --src-range 10.0.7.2-10.0.7.20 -j SNAT --to-source public_IP
 ```
 
 ```
