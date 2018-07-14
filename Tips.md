@@ -1,3 +1,4 @@
+![](https://github.com/xxooxxooxx/xxooxxooxx.github.io/blob/master/images/pexels-photo.jpg)
 //netname=vpn 
 ``` 
 apt update && apt install tinc
@@ -91,4 +92,3 @@ EOF
 chmod +x $DOWN/iptables $UP/iptables
 
 ```
-![](https://github.com/xxooxxooxx/xxooxxooxx.github.io/blob/master/images/pexels-photo.jpg)
