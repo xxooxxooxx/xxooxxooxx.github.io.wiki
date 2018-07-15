@@ -89,5 +89,5 @@ EOF
 chmod +x $DOWN/iptables $UP/iptables
 
 ```
-[redirecting the default gateway to a host on the VPN](https://www.tinc-vpn.org/examples/redirect-gateway/)
+[redirecting the default gateway to a host on the VPN](https://www.tinc-vpn.org/examples/redirect-gateway/)  
 [Scripts](https://www.tinc-vpn.org/documentation/Scripts.html#Scripts)
