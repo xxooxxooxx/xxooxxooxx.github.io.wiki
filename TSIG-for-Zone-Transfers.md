@@ -37,6 +37,14 @@ include "/etc/bind/named.conf.tsigkeys";
 .
 .
 .
+zone "xxxxxx.xxx" IN {
+     type slave;
+     file "/etc/bind/slave/db.xxxxxx.xxx";
+     masters { <master_ipaddr>; };
+     masterfile-format text;
+     allow-transfer { none; };
+     allow-update { none; };
+ };
 server <master_ipaddr> {
      keys { master-slave; };
  };
