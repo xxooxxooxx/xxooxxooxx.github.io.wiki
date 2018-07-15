@@ -52,3 +52,8 @@ server <master_ipaddr> {
 .
 .
 ```
+Testing:  
+```
+dig @<master_ipaddr> xxxxxx.xxx axfr
+dig @<master_ipaddr> xxxxxx.xxx axfr -k /etc/bind/named.conf.tsigkeys
+```
