@@ -91,3 +91,19 @@ chmod +x $DOWN/iptables $UP/iptables
 ```
 [redirecting the default gateway to a host on the VPN](https://www.tinc-vpn.org/examples/redirect-gateway/)  
 [Scripts](https://www.tinc-vpn.org/documentation/Scripts.html#Scripts)
+
+default route (windows)
+
+master-up.bat
+```
+route add %REMOTEADDRESS% mask 255.255.255.255 192.168.0.1
+route add 0.0.0.0 mask 128.0.0.0 10.0.7.1
+route add 128.0.0.0 mask 128.0.0.0 10.0.7.1
+```
+
+master-down.bat
+```
+route delete %REMOTEADDRESS% mask 255.255.255.255 192.168.0.1
+route delete 0.0.0.0 mask 128.0.0.0 10.0.7.1
+route delete 128.0.0.0 mask 128.0.0.0 10.0.7.1
+```
