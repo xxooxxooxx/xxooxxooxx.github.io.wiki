@@ -2,7 +2,7 @@ certbot
 
 ```
 wget https://dl.eff.org/certbot-auto
-chmod a+x certbot-auto
+chmod +x certbot-auto
 ./certbot-auto --server https://acme-v02.api.letsencrypt.org/directory -d *.example.com -d example.com --manual --preferred-challenges dns-01 certonly --rsa-key-size 4096
 ```
 dns
