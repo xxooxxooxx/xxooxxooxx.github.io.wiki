@@ -1,9 +1,13 @@
+ vi /etc/apt/sources.list
+
+```
+deb http://ftp.debian.org/debian stretch-backports main
+```
 certbot
 
 ```
-wget https://dl.eff.org/certbot-auto
-chmod +x certbot-auto
-./certbot-auto --server https://acme-v02.api.letsencrypt.org/directory -d *.example.com -d example.com --manual --preferred-challenges dns-01 certonly --rsa-key-size 4096
+apt-get install certbot -t stretch-backports
+certbot --server https://acme-v02.api.letsencrypt.org/directory -d *.example.com -d example.com --manual --preferred-challenges dns-01 certonly --rsa-key-size 4096
 ```
 dns
 
