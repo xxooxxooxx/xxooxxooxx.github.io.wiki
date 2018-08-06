@@ -23,6 +23,7 @@ stream {
 
         ssl_certificate /etc/letsencrypt/live/xxxxxx.xxx/fullchain.pem;
         ssl_certificate_key /etc/letsencrypt/live/xxxxxx.xxx/privkey.pem;
+        ssl_dhparam /etc/letsencrypt/live/xxxxxx.xxx/dhparam.pem;
 
         ssl_protocols         TLSv1.2;
         ssl_ciphers           ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
