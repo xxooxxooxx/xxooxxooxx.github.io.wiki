@@ -1,4 +1,6 @@
- vi /etc/apt/sources.list
+ debian 9+
+
+vi /etc/apt/sources.list
 
 ```
 deb http://ftp.debian.org/debian stretch-backports main
