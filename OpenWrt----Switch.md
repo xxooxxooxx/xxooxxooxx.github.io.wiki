@@ -1,5 +1,5 @@
 [![](https://raw.githubusercontent.com/xxooxxooxx/xxooxxooxx.github.io/master/images/Switch001.png)](https://raw.githubusercontent.com/xxooxxooxx/xxooxxooxx.github.io/master/images/Switch001.png)
-这是默认的交换机设置，每一行代表一个VLAN分组，这里表明有两个LAN，分别对应机器的LAN,WAN。  
+这是默认的交换机设置，每一行代表一个VLAN分组，这里表明有两个VLAN，分别对应机器的LAN,WAN。  
 Port对应为机器上网线插口，CPU对应为系统内网卡（通常是eth0)    
 端口或者CPU又可以设置为: 关(off) 不关联(untagged) 关联(tagged)  
 off - 此分组中不使用这个接口  
