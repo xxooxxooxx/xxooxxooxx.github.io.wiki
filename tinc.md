@@ -100,7 +100,7 @@ TAP-Win32 drivers(9.0.0.9)
 
 IF interface  
 ```
-route print
+route print（netsh int ipv4 show interfaces）
 C:\Users\users>route print
 ===========================================================================
 接口列表
