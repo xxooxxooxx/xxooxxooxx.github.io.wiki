@@ -92,18 +92,35 @@ chmod +x $DOWN/iptables $UP/iptables
 [redirecting the default gateway to a host on the VPN](https://www.tinc-vpn.org/examples/redirect-gateway/)  
 [Scripts](https://www.tinc-vpn.org/documentation/Scripts.html#Scripts)
 
-default route (windows)
+default route (windows)  
+
+TAP-Win32 drivers(9.0.0.9)  
+[openvpn-install-2.3.2-I006-x86_64.exe](https://build.openvpn.net/downloads/releases/openvpn-install-2.3.2-I006-x86_64.exe)  
+[openvpn-install-2.3.2-I006-x86_64.exe.asc](https://build.openvpn.net/downloads/releases/openvpn-install-2.3.2-I006-x86_64.exe.asc)  
+
+IF interface  
+```
+route print
+C:\Users\users>route print
+===========================================================================
+接口列表
+ 41...00 ee ef 66 1c 08 ......TAP-Windows Adapter V9
+.  
+.  
+.  
+```
+
 
 master-up.bat
 ```
 route add %REMOTEADDRESS% mask 255.255.255.255 192.168.0.1
-route add 0.0.0.0 mask 128.0.0.0 10.0.7.1
-route add 128.0.0.0 mask 128.0.0.0 10.0.7.1
+route add 0.0.0.0 mask 128.0.0.0 10.0.7.1 if 41
+route add 128.0.0.0 mask 128.0.0.0 10.0.7.1 if 41
 ```
 
 master-down.bat
 ```
 route delete %REMOTEADDRESS% mask 255.255.255.255 192.168.0.1
-route delete 0.0.0.0 mask 128.0.0.0 10.0.7.1
-route delete 128.0.0.0 mask 128.0.0.0 10.0.7.1
+route delete 0.0.0.0 mask 128.0.0.0 10.0.7.1 if 41
+route delete 128.0.0.0 mask 128.0.0.0 10.0.7.1 if 41
 ```
