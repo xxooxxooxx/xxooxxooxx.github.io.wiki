@@ -26,11 +26,19 @@ chmod +x vpn/tinc-*
 tincd -n vpn -K 4096
 ```
 //复制服务端公钥master到本机  
-//复制本客户端公钥xx2到服务端  
+//复制本客户端公钥xx2到服务端 
+
+//on client 
 ```
 sed -i '1 i Address = public_IP' /etc/tinc/vpn/hosts/master
 sed -i '1 i Subnet = 10.0.7.10/32' /etc/tinc/vpn/hosts/xx2
 ```
+
+// on server 
+```
+sed -i '1 i Subnet = 0.0.0.0/0' /etc/tinc/vpn/hosts/master
+```
+
 ```
 ├── nets.boot		->systmed下不起作用
 └── vpn			->连接网络名（netname＝vpn)
