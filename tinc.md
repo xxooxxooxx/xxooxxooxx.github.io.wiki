@@ -111,7 +111,7 @@ master-up
 #!/bin/sh
 
 VPN_GATEWAY=10.0.7.1
-ORIGINAL_GATEWAY=`ip route show | grep ^default | cut -d ' ' -f 3`
+ORIGINAL_GATEWAY=`ip route show | grep ^default | egrep -o '\<([1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])\>\.(\<([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\>\.){2}\<([1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-4])\>'`
 
 ip route add $REMOTEADDRESS via $ORIGINAL_GATEWAY
 ip route add 0.0.0.0/1 via $VPN_GATEWAY dev $INTERFACE
@@ -122,7 +122,7 @@ master-down
 ```
 #!/bin/sh
 
-ORIGINAL_GATEWAY=`ip route show | grep ^default | cut -d ' ' -f 3`
+ORIGINAL_GATEWAY=`ip route show | grep ^default | egrep -o '\<([1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])\>\.(\<([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\>\.){2}\<([1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-4])\>'`
 
 ip route del $REMOTEADDRESS via $ORIGINAL_GATEWAY
 ip route del 0.0.0.0/1 dev $INTERFACE
