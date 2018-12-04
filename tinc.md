@@ -59,12 +59,12 @@ echo -e '50\tlan' >> /etc/iproute2/rt_tables
 cat >/etc/tinc/vpn/hosts/master-up<<'EOF'
 #!/bin/sh  
 ip rule add from 10.0.7.0/24 table lan
-ip route add default via 10.0.7.1 dev vpn table lan
+ip route add default dev vpn table lan
 EOF
 
 cat >/etc/tinc/vpn/hosts/master-down<<'EOF'
 #!/bin/sh  
-ip route del default via 10.0.7.1 dev vpn table lan
+ip route del default dev vpn table lan
 ip rule del from 10.0.7.0/24 table lan
 EOF
 
