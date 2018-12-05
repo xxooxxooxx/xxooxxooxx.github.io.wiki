@@ -104,18 +104,17 @@ chmod +x $DOWN/iptables $UP/iptables
 [redirecting the default gateway to a host on the VPN](https://www.tinc-vpn.org/examples/redirect-gateway/)  
 [Scripts](https://www.tinc-vpn.org/documentation/Scripts.html#Scripts)
 
-default route (linux)  
+### route (linux) ###
 
 master-up
 ```
 #!/bin/sh
 
-VPN_GATEWAY=10.0.7.1
 ORIGINAL_GATEWAY=`ip route show | grep ^default | egrep -o '\<([1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])\>\.(\<([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\>\.){2}\<([1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-4])\>'`
 
 ip route add $REMOTEADDRESS via $ORIGINAL_GATEWAY
-ip route add 0.0.0.0/1 via $VPN_GATEWAY dev $INTERFACE
-ip route add 128.0.0.0/1 via $VPN_GATEWAY dev $INTERFACE
+ip route add 0.0.0.0/1 dev $INTERFACE
+ip route add 128.0.0.0/1 dev $INTERFACE
 ```
 
 master-down
