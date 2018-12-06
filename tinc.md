@@ -1,3 +1,4 @@
+### create vlan ###
 //netname=vpn 
 ``` 
 apt update && apt install tinc
@@ -97,14 +98,48 @@ EOF
 chmod +x $DOWN/iptables $UP/iptables
 
 ```
+### 3proxy & tinc ###
 
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++   
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+```
+apt-get update && apt-get -y upgrade
+apt-get install -y build-essential git
+git clone https://github.com/z3APA3A/3proxy
+cd 3proxy
+ln -s Makefile.Linux Makefile
+make
+make install
+```
+//Add to master-up & master-down
+
+```
+ip rule add to 8.8.8.8 table lan
+ip rule add to 8.8.4.4 table lan
+```
+
+```
+ip rule del to 8.8.8.8 table lan
+ip rule del to 8.8.4.4 table lan
+```
+// /usr/local/3proxy/conf/3proxy.cfg 
+
+```
+nscache 65536
+nserver 8.8.8.8
+nserver 8.8.4.4
+config /conf/3proxy.cfg
+monitor /conf/3proxy.cfg
+deny * * 127.0.0.1
+allow *
+dnspr
+internal 192.168.0.206
+external 10.0.7.10
+socks -a -p8888
+```
+
+### route (linux) ###
 
 [redirecting the default gateway to a host on the VPN](https://www.tinc-vpn.org/examples/redirect-gateway/)  
 [Scripts](https://www.tinc-vpn.org/documentation/Scripts.html#Scripts)
-
-### route (linux) ###
 
 master-up
 ```
