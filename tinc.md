@@ -109,7 +109,7 @@ ln -s Makefile.Linux Makefile
 make
 make install
 ```
-//Add to master-up & master-down
+//Add to master-*
 
 ```
 ip rule add to 8.8.8.8 table lan
@@ -161,10 +161,14 @@ ip route del $REMOTEADDRESS via $ORIGINAL_GATEWAY
 ip route del 0.0.0.0/1 dev $INTERFACE
 ip route del 128.0.0.0/1 dev $INTERFACE
 ```
-//forward
+//Add to master-* (forward)
 
 ```
 iptables -t nat -A POSTROUTING -o vpn -j SNAT --to-source 10.0.7.10
+```
+
+```
+iptables -t nat -D POSTROUTING -o vpn -j SNAT --to-source 10.0.7.10
 ```
 
 ### route (windows) ###
