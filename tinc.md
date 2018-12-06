@@ -113,12 +113,16 @@ make install
 
 ```
 ip rule add to 8.8.8.8 table lan
+ip rule add from 8.8.8.8 table lan
 ip rule add to 8.8.4.4 table lan
+ip rule add from 8.8.4.4 table lan
 ```
 
 ```
 ip rule del to 8.8.8.8 table lan
+ip rule del from 8.8.8.8 table lan
 ip rule del to 8.8.4.4 table lan
+ip rule del from 8.8.4.4 table lan
 ```
 // /usr/local/3proxy/conf/3proxy.cfg 
 
