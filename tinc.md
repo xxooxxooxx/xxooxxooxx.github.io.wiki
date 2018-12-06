@@ -130,7 +130,6 @@ config /conf/3proxy.cfg
 monitor /conf/3proxy.cfg
 deny * * 127.0.0.1
 allow *
-dnspr
 internal 192.168.0.206
 external 10.0.7.10
 socks -a -p8888
