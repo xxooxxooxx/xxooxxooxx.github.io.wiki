@@ -161,3 +161,8 @@ ip route del $REMOTEADDRESS via $ORIGINAL_GATEWAY
 ip route del 0.0.0.0/1 dev $INTERFACE
 ip route del 128.0.0.0/1 dev $INTERFACE
 ```
+//forward
+
+```
+iptables -t nat -A POSTROUTING -o vpn -j SNAT --to-source 10.0.7.10
+```
