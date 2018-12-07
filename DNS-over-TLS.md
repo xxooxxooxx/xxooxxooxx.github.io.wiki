@@ -36,6 +36,10 @@ stream {
 + Test Servers  
 [https://getdnsapi.net/query/](https://getdnsapi.net/query/)
 
+```
+apt-get install knot-dnsutils
+kdig -d @x.x.x.x +tls-ca +tls-host=xxxxxx.xxx  example.com
+```
 + Client
 
 Unbound  
