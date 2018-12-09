@@ -201,8 +201,7 @@ config tinc-net vpn
         option Interface tun0
         option PrivateKeyFile /etc/tinc/vpn/rsa_key.priv
 
-#config tinc-host opewrt
-#        option enabled 0
-#
-#        option net vpn
+config tinc-host openwrt
+        option enabled 1
+        option net vpn
 ```
