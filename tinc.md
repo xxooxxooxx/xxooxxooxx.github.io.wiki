@@ -113,16 +113,12 @@ make install
 
 ```
 ip rule add to 8.8.8.8 table lan
-ip rule add from 8.8.8.8 table lan
 ip rule add to 8.8.4.4 table lan
-ip rule add from 8.8.4.4 table lan
 ```
 
 ```
 ip rule del to 8.8.8.8 table lan
-ip rule del from 8.8.8.8 table lan
 ip rule del to 8.8.4.4 table lan
-ip rule del from 8.8.4.4 table lan
 ```
 // /usr/local/3proxy/conf/3proxy.cfg 
 
@@ -178,6 +174,25 @@ iptables -t nat -D POSTROUTING -o vpn -j SNAT --to-source 10.0.7.10
 ### route (windows) ###
 
 ```
+***
+```
+### Opwnwet ###
 
+/etc/tinc/tinc.conf-->/etc/config/tinc  
 
+//example  
+```
+config tinc-net vpn
+        option enabled 1
+        option generate_keys 1
+        option key_size 4096
+        list ConnectTo master
+        option Name openwrt
+        option Interface tun0
+        option PrivateKeyFile /etc/tinc/vpn/rsa_key.priv
+
+#config tinc-host opewrt
+#        option enabled 0
+#
+#        option net vpn
 ```
