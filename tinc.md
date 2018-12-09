@@ -176,11 +176,21 @@ iptables -t nat -D POSTROUTING -o vpn -j SNAT --to-source 10.0.7.10
 ```
 ***
 ```
-### Opwnwet ###
+### OpenWrt ###
 
-/etc/tinc/tinc.conf-->/etc/config/tinc  
+/etc/tinc/_netname_/tinc.conf->/etc/config/tinc  
 
-//example  
+**example**  
+/etc/config/network  
+```
+config interface 'vpn'
+        option proto 'none'
+        option ifname 'tun0'
+        option auto '1'
+        option delegate '0'
+```
+
+/etc/config/tinc  
 ```
 config tinc-net vpn
         option enabled 1
