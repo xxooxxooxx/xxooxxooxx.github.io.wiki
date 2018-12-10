@@ -123,7 +123,6 @@ ip rule del to 8.8.4.4 table lan
 // /usr/local/3proxy/conf/3proxy.cfg 
 
 ```
-nscache 65536
 nserver 8.8.8.8
 nserver 8.8.4.4
 config /conf/3proxy.cfg
