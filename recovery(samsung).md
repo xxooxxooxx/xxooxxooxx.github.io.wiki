@@ -45,6 +45,8 @@ major minor  #blocks  name
  254        0      30292 dm-0
  254        1      38648 dm-1
  254        2      21936 dm-2
+
+
 shell@trltechnzh:/ $ ls -al /dev/block/platform/msm_sdcc.1/by-name
 ls -al /dev/block/platform/msm_sdcc.1/by-name
 lrwxrwxrwx root     root              2014-04-24 12:11 aboot -> /dev/block/mmcblk0p7
