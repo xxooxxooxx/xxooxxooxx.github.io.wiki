@@ -26,7 +26,9 @@ cat >/etc/shadowsocks/config.json<<'EOF'
 "server_port":"8080",  
 "local_port":1080,  
 "password":"pssswd",  
-"timeout":600,  
+"timeout":60,  
+"mode":"tcp_and_udp",  
+"fast_open":true,  
 "method":"xchacha20-ietf-poly1305"  
 }  
 EOF  
@@ -57,7 +59,7 @@ User=nobody
 Group=nogroup
 Type=simple
 ExecStartPre=+/sbin/setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/ss-server
-ExecStart=/usr/local/bin/ss-server -c /etc/shadowsocks/config.json -u --fast-open
+ExecStart=/usr/local/bin/ss-server -c /etc/shadowsocks/config.json
 ExecStopPost=+/sbin/setcap -r /usr/local/bin/ss-server
 Restart=on-failure
 
