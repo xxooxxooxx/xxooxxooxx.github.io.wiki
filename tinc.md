@@ -126,6 +126,7 @@ ip rule del to 8.8.4.4 table lan
 nserver 8.8.8.8
 nserver 8.8.4.4
 config /conf/3proxy.cfg
+maxconn 10000
 deny * * 127.0.0.1
 allow *
 internal 192.168.0.206
