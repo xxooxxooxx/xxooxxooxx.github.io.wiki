@@ -102,10 +102,11 @@ chmod +x $DOWN/iptables $UP/iptables
 
 ```
 apt-get update && apt-get -y upgrade
-apt-get install -y build-essential git
+apt-get install -y build-essential git sed
 git clone https://github.com/z3APA3A/3proxy
 cd 3proxy
 ln -s Makefile.Linux Makefile
+sed -i 's/-DWITHSPLICE//' Makefile
 make
 make install
 ```
