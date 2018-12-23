@@ -29,13 +29,13 @@ tincd -n vpn -K 4096
 //复制服务端公钥master到本机  
 //复制本客户端公钥xx2到服务端 
 
-//on client 
+//client 
 ```
 sed -i '1 i Address = public_IP' /etc/tinc/vpn/hosts/master
 sed -i '1 i Subnet = 10.0.7.10/32' /etc/tinc/vpn/hosts/xx2
 ```
 
-// on server 
+//server 
 ```
 sed -i '1 i Subnet = 0.0.0.0/0' /etc/tinc/vpn/hosts/master
 ```
@@ -110,7 +110,7 @@ sed -i 's/ -DWITHSPLICE//' Makefile
 make
 make install
 ```
-//Add to master-*
+//added to master-*
 
 ```
 ip rule add to 8.8.8.8 table lan
