@@ -13,10 +13,12 @@ qm importdisk 102 vm-102-disk-1.qcow2 local-lvm
 [http://www.system-rescue-cd.org/Download/](http://www.system-rescue-cd.org/Download/)  
 编辑磁盘为需要的大小  
 使用iso启动OpenWrt VM    
-fdisk /dev/sda  记录sda2中start信息  
-删除/dev/sda2 分区，并重新建立，start输入上一步记录的
 ```
-fsck -f /dev/sda2
-resize2fs /dev/sda2
-fsck -f /dev/sda2
+parted /dev/sdX
+unit s 
+print free
+resizepart 2 End
+quit
+e2fsck -f /dev/sdXX
+resize2fs /dev/sdXX
 ```
