@@ -24,6 +24,7 @@ cat >/etc/shadowsocks/config.json<<'EOF'
 {  
 "server":"1.1.1.1",  
 "server_port":"8080",  
+"local_address":"0.0.0.0",  
 "local_port":1080,  
 "password":"pssswd",  
 "timeout":60,  
