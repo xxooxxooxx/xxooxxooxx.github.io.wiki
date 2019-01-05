@@ -101,3 +101,20 @@ bantime = 360
 findtime = 360
 ```
 systemctl restart fail2ban
+
+### simple-obfs ###  
+[simple-obfs](https://github.com/shadowsocks/simple-obfs)
+
+* server
+
+```
+"plugin":"obfs-server",
+"plugin_opts":"obfs=http;t=60;fast-open"
+```
+
+* client
+
+```
+"plugin":"obfs-local",
+"plugin_opts":"obfs=http;t=60;fast-open;obfs-host=www.cloudflare.com"
+```
