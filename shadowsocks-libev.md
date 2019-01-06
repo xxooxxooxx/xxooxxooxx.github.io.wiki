@@ -2,7 +2,7 @@
 [enable bbr?](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/bbr)
 
 apt-get update  
-apt-get install --no-install-recommends gettext build-essential autoconf libtool libpcre3-dev asciidoc xmlto libev-dev libudns-dev automake libmbedtls-dev libc-ares-dev haveged  
+apt-get install --no-install-recommends gettext build-essential autoconf libtool libpcre3-dev asciidoc xmlto libev-dev automake libmbedtls-dev libc-ares-dev haveged  
 systemctl enable haveged  
 systemctl start haveged  
 
@@ -40,7 +40,7 @@ sysctl -p
 
 //update  
 cd shadowsocks-libev  
-git pull  
+git pull origin master
 make clean  
 ./configure && make  
 make install  
