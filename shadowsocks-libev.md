@@ -40,7 +40,7 @@ sysctl -p
 
 //update  
 cd shadowsocks-libev  
-git pull origin master
+git pull origin master  
 make clean  
 ./configure && make  
 make install  
