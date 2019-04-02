@@ -26,3 +26,20 @@ test
 dig  -t txt _acme-challenge.example.com @8.8.8.8
 ```
 
+ECC
+```
+mkdir -p /etc/letsencrypt/live/example.com/ecc
+cd /etc/letsencrypt/live/example.com/ecc
+openssl ecparam -genkey -name secp384r1 >e_privkey.pem
+openssl req -new -sha384 -key e_privkey.pem -subj "/CN=*.example.com" -reqexts SAN -config <(cat /etc/ssl/openssl.cnf <(printf "[SAN]\nsubjectAltName=DNS:example.com,DNS:*.example.com")) -outform der -out ec-der.csr
+certbot -d example.com -d *.example.com --manual --preferred-challenges dns-01 --server https://acme-v02.api.letsencrypt.org/directory certonly --csr ec-der.csr
+```
+
+```
+0000_cert.pem   = cert.pem
+0000_chain.pem  = chain.pem
+0001_chain.pem  = fullchain.pem
+
+ssl_trusted_certificate
+0000_chain.pem == chain.pem
+```
