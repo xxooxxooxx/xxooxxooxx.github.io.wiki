@@ -38,7 +38,7 @@ stream {
 
 ```
 apt-get install knot-dnsutils
-kdig -d @x.x.x.x +tls-ca +tls-host=xxxxxx.xxx  example.com
+kdig -d @xx.xx.xx.xx +tls-ca +tls-host=xxxxxx.xxx www.google.com
 ```
 + Client
 
