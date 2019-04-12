@@ -98,3 +98,36 @@ IPV6的私网地址，就像IPV4中的私网保留地址一样
 所有路由的组播地址- ff01::2
                   ff02::2
 ```
+
+
+```
+auto lo
+iface lo inet loopback
+
+allow-hotplug ens3
+iface ens3 inet manual
+```
+
+```
+auto lo
+iface lo inet loopback
+
+allow-hotplug ens3
+iface ens3 inet manual
+
+auto br0
+#    iface br0 inet dhcp
+    iface br0 inet static
+    address 45.32.68.7
+    netmask 255.255.254.0
+    gateway 45.32.68.1
+    dns-nameserver 8.8.8.8
+    dns-nameserver 8.8.4.4
+    bridge_ports ens3 vpn
+    bridge_maxwait 1
+    bridge_fd 2.5
+    up ip addr add 10.0.8.1/24 dev br0
+    down ip addr del 10.0.8.1/24 dev br0
+
+iface br0 inet6 auto
+```
