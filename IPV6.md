@@ -99,7 +99,15 @@ IPV6的私网地址，就像IPV4中的私网保留地址一样
                   ff02::2
 ```
 
-
+### vultr ###  
+vultr 分配的IPV6地址块不会路由整个子网，如果用AnyIP方式绑定整个分配的块，是不会正常工作的。  
+```
+ip route add local 2001:19f0:6001:40e3::/64 dev lo
+```
+tunnelbroker.net就和上面的有所不同，甚至可以分配可路由的/48地址块。  
+vultr使用了一个特殊的网络(邻居发现协议)，IPV6为无状态自动配置。  
+邻居发现协议非常的复杂，简单一点理解ens3为原生接口，只有这个接口上的链路本地才能合法注册IPV6地址并被路由。  
+默认的/etc/network/interfaces
 ```
 auto lo
 iface lo inet loopback
@@ -108,7 +116,17 @@ allow-hotplug ens3
 iface ens3 inet dhcp
 iface ens3 inet6 auto
 ```
-|  
+修改为
+```
+.
+.
+iface ens3 inet6 auto
+up ip addr add 2001:19f0:6001:40e3::10/80 dev ens3
+down ip addr del 2001:19f0:6001:40e3::10/80 dev ens3
+``` 
+这时两个IPV6(一个无状态自动分配，一个手工添加)都是可以被外部ping通的。
+
+
 ```
 auto lo
 iface lo inet loopback
