@@ -105,9 +105,10 @@ auto lo
 iface lo inet loopback
 
 allow-hotplug ens3
-iface ens3 inet manual
+iface ens3 inet dhcp
+iface ens3 inet6 auto
 ```
-
+|  
 ```
 auto lo
 iface lo inet loopback
