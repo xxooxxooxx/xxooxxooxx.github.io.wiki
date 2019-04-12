@@ -124,7 +124,7 @@ iface ens3 inet6 auto
 up ip addr add 2001:19f0:6001:40e3::10/80 dev ens3
 down ip addr del 2001:19f0:6001:40e3::10/80 dev ens3
 ``` 
-这时两个IPV6(一个无状态自动分配，一个手工添加)都是可以被外部ping通的。
+这时两个IPV6(一个无状态自动分配，一个手动)都是可以被外部ping通的。
 
 
 ```
