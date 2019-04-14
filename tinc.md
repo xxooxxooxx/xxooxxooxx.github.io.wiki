@@ -53,9 +53,10 @@ sed -i '1 i Subnet = 0.0.0.0/0' /etc/tinc/vpn/hosts/master
     ├── tinc-down	->服务停止后执行的脚本
     └── tinc-up		->服务启动后执行的脚本
 ```
+switch模式必须使用via标明出口ip
 ```
 apt install iproute2
-echo -e '50\tlan' >> /etc/iproute2/rt_tables
+echo -e '50\tlan' >> /etc/iproute2/rt_tables  
 
 cat >/etc/tinc/vpn/hosts/master-up<<'EOF'
 #!/bin/sh  
