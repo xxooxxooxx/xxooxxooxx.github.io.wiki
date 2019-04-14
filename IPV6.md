@@ -121,12 +121,15 @@ iface ens3 inet6 auto
 .
 .
 iface ens3 inet6 auto
-up ip addr add 2001:19f0:6001:40e3::10/80 dev ens3
-down ip addr del 2001:19f0:6001:40e3::10/80 dev ens3
+up ip addr add 2001:19f0:6001:40e3::10/64 dev ens3
+down ip addr del 2001:19f0:6001:40e3::10/64 dev ens3
 ``` 
 这时两个IPV6(一个无状态自动分配，一个手动)都是可以被外部ping通的。
 
-
+### bridge ###  
+```
+apt-get install bridge-utils ebtables
+```
 ```
 auto lo
 iface lo inet loopback
@@ -135,7 +138,24 @@ allow-hotplug ens3
 iface ens3 inet manual
 
 auto br0
-#    iface br0 inet dhcp
+    iface br0 inet dhcp
+    bridge_ports ens3 vpn
+    bridge_maxwait 1
+    bridge_fd 0
+    up ip addr add 10.0.8.1/24 dev br0
+    down ip addr del 10.0.8.1/24 dev br0
+
+iface br0 inet6 auto
+```
+vpn 为tinc的虚拟网卡，10.0.8.1/24为tinc LAN，如果dhcp有问题，可改为下面的static方式
+```
+auto lo
+iface lo inet loopback
+
+allow-hotplug ens3
+iface ens3 inet manual
+
+auto br0
     iface br0 inet static
     address 45.32.68.7
     netmask 255.255.254.0
@@ -149,4 +169,118 @@ auto br0
     down ip addr del 10.0.8.1/24 dev br0
 
 iface br0 inet6 auto
+```
+
+### routing ###  
+```
+apt-get install ndppd radvd
+```
+/etc/network/interfaces  
+```
+auto lo
+iface lo inet loopback
+
+allow-hotplug ens3
+iface ens3 inet dhcp
+iface ens3 inet6 auto
+
+auto br0
+    iface br0 inet static
+    address 10.0.8.1
+    netmask 255.255.255.0
+    bridge_ports vpn
+    bridge_maxwait 1
+    bridge_fd 2.5
+    up ip addr add 2001:19f0:6001:40e3::10/80 dev br0
+    down ip addr del 2001:19f0:6001:40e3::10/80 dev br0
+```
+上级分配的地址段为2001:19f0:6001:40e3::/64,继续往下分就不能使用64,只能比64大，否则会造成接入机器的路由表混乱。  
+/etc/ndppd.conf  
+```
+route-ttl 30000
+proxy ens3 {
+    router yes
+    timeout 500
+    ttl 30000
+    rule 2001:19f0:6001:40e3::/80 {
+        static
+    }
+}
+```
+/etc/radvd.conf
+```
+interface br0
+{
+        AdvManagedFlag on;
+        AdvSendAdvert on;
+        AdvLinkMTU 1480;
+        MaxRtrAdvInterval 300;
+        MinRtrAdvInterval 60;
+
+        prefix 2001:19f0:6001:40e3::10/80
+        {
+            AdvRouterAddr on;
+            AdvOnLink on;
+            AdvAutonomous off;
+            AdvPreferredLifetime 600;
+            AdvValidLifetime 3600;
+         };
+         route ::/0 {
+         };
+         RDNSS 2001:4860:4860::8888 2001:4860:4860::8844 {
+         };
+};
+```
+由于使用了非标准的80地址块，radvd无状态地址配置不会正常工作，需要安装isc dhcp server  
+```
+apt-get install isc-dhcp-server
+```
+/etc/sysctl.conf  
+```
+.
+net.ipv6.conf.all.forwarding=1
+```
+/etc/default/isc-dhcp-server
+```
+# Defaults for isc-dhcp-server (sourced by /etc/init.d/isc-dhcp-server)
+
+# Path to dhcpd's config file (default: /etc/dhcp/dhcpd.conf).
+#DHCPDv4_CONF=/etc/dhcp/dhcpd.conf
+DHCPDv6_CONF=/etc/dhcp/dhcpd6.conf
+
+# Path to dhcpd's PID file (default: /var/run/dhcpd.pid).
+#DHCPDv4_PID=/var/run/dhcpd.pid
+DHCPDv6_PID=/var/run/dhcpd6.pid
+
+# Additional options to start dhcpd with.
+#       Don't use options -cf or -pf here; use DHCPD_CONF/ DHCPD_PID instead
+#OPTIONS=""
+
+# On what interfaces should the DHCP server (dhcpd) serve DHCP requests?
+#       Separate multiple interfaces with spaces, e.g. "eth0 eth1".
+INTERFACESv4=""
+INTERFACESv6="br0"
+```
+/etc/dhcp/dhcpd6.conf
+```
+.
+subnet6 2001:19f0:6001:40e3::/80 {
+    range6 2001:19f0:6001:40e3::20 2001:19f0:6001:40e3::100;
+}
+```
+特别说明 accept_ra   
+即使开着转发也接受路由通告：0不接受，1非转发时接收，2总接受  
+man interfaces->INET6 ADDRESS FAMILY  
+
+如果不使用ndppd代理应答邻居响应，可以也是手动配置方式  
+```
+sysctl -w net.ipv6.conf.all.forwarding=1
+sysctl -w net.ipv6.conf.ens3.proxy_ndp=1
+ip -6 neigh add proxy 2001:19f0:6001:40e3::e3 dev ens3
+ip -6 neigh show proxy
+```
+
+无状态配置dns需安装
+```
+apt-get install rdnssd
 ```
