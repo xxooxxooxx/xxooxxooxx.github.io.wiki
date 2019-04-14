@@ -272,7 +272,7 @@ subnet6 2001:19f0:6001:40e3::/80 {
 即使开着转发也接受路由通告：0不接受，1非转发时接收，2总接受  
 man interfaces->INET6 ADDRESS FAMILY  
 
-如果不使用ndppd代理应答邻居响应，可以也是手动配置方式  
+如果不使用ndppd代理应答邻居响应，也可以是手动配置  
 ```
 sysctl -w net.ipv6.conf.all.forwarding=1
 sysctl -w net.ipv6.conf.ens3.proxy_ndp=1
@@ -280,7 +280,7 @@ ip -6 neigh add proxy 2001:19f0:6001:40e3::e3 dev ens3
 ip -6 neigh show proxy
 ```
 
-无状态配置dns需安装
+无状态配置dns需安装  
 ```
 apt-get install rdnssd
 ```
