@@ -59,4 +59,5 @@ echo -1 > /proc/net/ipt_CLUSTERIP/10.1.96.222 # server1
 echo +1 > /proc/net/ipt_CLUSTERIP/10.1.96.222 # server2
 ssh test_IP -p 6666
 ```
+[ClusterIP and Virtualization](https://pve.proxmox.com/wiki/Multicast_notes)  
 [strongswan HA](https://wiki.strongswan.org/projects/strongswan/wiki/HighAvailability)
