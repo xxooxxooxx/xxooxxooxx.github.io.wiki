@@ -22,3 +22,15 @@ quit
 e2fsck -f /dev/sdXX
 resize2fs /dev/sdXX
 ```
+
+### Remove Notice ###
+
+* 5.1 
+```
+sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/pve-manager/js/pvemanagerlib.js && systemctl restart pveproxy.service
+```
+
+* 5.3 5.4 
+```
+sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
+```
