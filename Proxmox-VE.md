@@ -41,7 +41,7 @@ sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-wi
 
 ### Proxmox/KVM GPU Passthrough ###
 
-* /etc/default/grub 
+* /etc/default/grub (AMD amd_iommu=on or amd_iommu=pt)
 ```
 GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 ```
