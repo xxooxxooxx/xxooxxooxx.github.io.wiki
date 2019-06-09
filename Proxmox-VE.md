@@ -38,3 +38,58 @@ sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-wi
 ### Physical_disk_to_kvm ###
 
 [Physical disk to kvm](https://pve.proxmox.com/wiki/Physical_disk_to_kvm)
+
+### Proxmox/KVM GPU Passthrough ###
+
+* /etc/default/grub 
+```
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+```
+```
+GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=pt video=efifb:off"
+or
+GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on video=efifb:off"
+```
+```
+update-grub
+```
+
+* /etc/modules 
+```
+echo vfio >> /etc/modules
+echo vfio_iommu_type1 >> /etc/modules
+echo vfio_pci >> /etc/modules
+echo vfio_virqfd >> /etc/modules
+```
+```
+lspci |grep VGA
+00:02.0 VGA compatible controller: Intel Corporation Device 3e91
+```
+
+```
+lspci -nks 00:02.0
+00:02.0 0300: 8086:3e91
+        Subsystem: 1849:3e91
+        Kernel driver in use: vfio-pci
+        Kernel modules: i915
+```
+
+* /etc/modprobe.d/blacklist.conf 
+```
+echo "blacklist i915" >> /etc/modprobe.d/blacklist.conf
+```
+
+```
+update-initramfs -u
+```
+
+* /etc/modprobe.d/vfio.conf 
+```
+echo "options vfio-pci ids=8086:3e91 disable_vga=1" > /etc/modprobe.d/vfio.conf
+```
+
+* /etc/pve/qemu-server/104.conf 
+```
+echo machine: q35 >> /etc/pve/qemu-server/104.conf
+echo hostpci0: 00:02,x-vga=1,pcie=1 >> /etc/pve/qemu-server/104.conf
+```
