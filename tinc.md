@@ -235,3 +235,10 @@ config tinc-host openwrt
         option enabled 1
         option net vpn
 ```
+
+### Only TCP ###
+
+**client**
+```
+iptables -A OUTPUT -p udp -d <server_ip> --dport 655 -j DROP
+```
