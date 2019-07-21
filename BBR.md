@@ -27,10 +27,10 @@ sysctl net.ipv4.tcp_congestion_control
 执行 lsmod | grep bbr, 看到有 tcp_bbr 模块即说明 bbr 已启动
 
 
-ulimit -n 1048576 #用户单进程的最大文件数 当前会话生效
+ulimit -n 1048576 #用户单进程的最大文件数 当前会话生效  
 ```
-echo 'root soft nofile 1048576' >> /etc/security/limits.conf 
-echo 'root hard nofile 1048576' >> /etc/security/limits.conf 
+echo 'root soft nofile 1048576' >> /etc/security/limits.conf
+echo 'root hard nofile 1048576' >> /etc/security/limits.conf
 
 echo "net.ipv4.ip_local_port_range = 1024 65000" >>/etc/sysctl.conf
 echo "net.ipv4.tcp_tw_recycle = 1" >>/etc/sysctl.conf
@@ -38,10 +38,10 @@ echo "net.ipv4.tcp_tw_reuse = 1" >>/etc/sysctl.conf
 echo "net.ipv4.tcp_syncookies = 1" >>/etc/sysctl.conf
 echo "net.core.somaxconn = 512" >>/etc/sysctl.conf
 ```
-#允许系统打开的端口范围。
-#启用 timewait 快速回收。
-#开启重用。允许将 TIME-WAIT sockets 重新用于新的 TCP 连接。
-#开启 SYN Cookies，当出现 SYN 等待队列溢出时，启用 cookies 来处理。
-#应用中 listen 函数的 backlog 默认会给我们内核参数的 net.core.somaxconn 限制到128
+#允许系统打开的端口范围。  
+#启用 timewait 快速回收。  
+#开启重用。允许将 TIME-WAIT sockets 重新用于新的 TCP 连接。  
+#开启 SYN Cookies，当出现 SYN 等待队列溢出时，启用 cookies 来处理。  
+#应用中 listen 函数的 backlog 默认会给我们内核参数的 net.core.somaxconn 限制到128  
 
 
