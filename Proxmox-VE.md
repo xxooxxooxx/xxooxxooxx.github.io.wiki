@@ -93,3 +93,18 @@ echo "options vfio-pci ids=8086:3e91 disable_vga=1" > /etc/modprobe.d/vfio.conf
 echo machine: q35 >> /etc/pve/qemu-server/104.conf
 echo hostpci0: 00:02,x-vga=1,pcie=1 >> /etc/pve/qemu-server/104.conf
 ```
+### clone  ###
+* source
+```
+lvs --units b | grep vm-110
+vm-110-disk-0         pve Vwi-aotz-- 214748364800B data                       50.26 
+```
+* destination
+```
+lvcreate -V 214748364800b -T pve/data -n vm-110-disk-0
+```
+* source
+```
+scp /etc/pve/qemu-server/110.conf root@192.168.0.222:/etc/pve/qemu-server/
+dd if=/dev/pve/vm-110-disk-0 |ssh 192.168.0.222 -p 22 dd of=/dev/pve/vm-110-disk-0
+```
