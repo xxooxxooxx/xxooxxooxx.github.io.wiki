@@ -52,3 +52,10 @@ iptables -A OUTPUT -m geoip --dst-cc IN -j DROP
 chcon -vR --user=system_u /lib/modules/$(uname -r)/extra/*.ko
 chcon -vR --type=lib_t /lib64/xtables/*.so
 ```
++ Error
+
+xtables-addons-1.47.1/extensions/compat_xtables.c: In function 'xtnu_ipv6_find_hdr':
+```
+vi /usr/src/kernels/2.6.32-504.12.2.el6.x86_64/include/linux/autoconf.h
+```
+/\*#define CONFIG_IP6_NF_IPTABLES_MODULE 1\*/
