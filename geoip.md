@@ -1,12 +1,12 @@
 + Debian
 ```
 apt-get update 
-apt-get install iptables-dev xtables-addons-common libtext-csv-xs-perl pkg-config 
+apt-get install iptables-dev xtables-addons-common libtext-csv-xs-perl pkg-config libnetaddr-ip-perl
 ```
 + CentOS, RHEL, Fedora
 ```
 yum update 
-yum install gcc-c++ make automake kernel-devel-`uname -r` wget unzip iptables-devel perl-Text-CSV_XS 
+yum install xz gcc-c++ make automake kernel-devel-`uname -r` wget unzip iptables-devel perl-Text-CSV_XS 
 ```
 + Installing Xtables-addons  
 
@@ -20,12 +20,22 @@ make
 make install
 ```
 + Install GeoIP Database
+
+~~cd geoip~~  
+~~./xt_geoip_dl~~  
+~~./xt_geoip_build GeoIPCountryWhois.csv~~  
+~~mkdir -p /usr/share/xt_geoip/~~  
+~~cp -r {BE,LE} /usr/share/xt_geoip/~~  
 ```
-cd geoip
-./xt_geoip_dl
-./xt_geoip_build GeoIPCountryWhois.csv
-mkdir -p /usr/share/xt_geoip/
-cp -r {BE,LE} /usr/share/xt_geoip/
+cd xtables-addons-2.14
+git clone https://github.com/mschmitt/GeoLite2xtables
+cd GeoLite2xtables
+./00_download_geolite2
+./10_download_countryinfo
+cat /tmp/GeoLite2-Country-Blocks-IPv{4,6}.csv |
+	./20_convert_geolite2 /tmp/CountryInfo.txt > /usr/share/xt_geoip/GeoIP-legacy.csv
+cd ..
+./xt_geoip_build -D /usr/share/xt_geoip /usr/share/xt_geoip/GeoIP-legacy.csv
 ```
 + Using
 
