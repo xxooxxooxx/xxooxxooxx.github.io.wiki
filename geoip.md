@@ -24,7 +24,7 @@ cd xtables-addons-2.14
 make
 make install
 ```
-+ Install GeoIP Database
++ Install GeoIP Database  
 Only Debian
 ~~cd geoip~~  
 ~~./xt_geoip_dl~~  
