@@ -25,7 +25,7 @@ make
 make install
 ```
 + Install GeoIP Database  
-Only Debian
+Only Debian   
 ~~cd geoip~~  
 ~~./xt_geoip_dl~~  
 ~~./xt_geoip_build GeoIPCountryWhois.csv~~  
