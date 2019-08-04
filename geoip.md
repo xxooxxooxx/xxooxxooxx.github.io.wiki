@@ -8,7 +8,7 @@ apt-get install linux-headers-`uname -r` iptables-dev libxtables-dev libtext-csv
 + CentOS, RHEL, Fedora
 ```
 yum update 
-yum install xz gcc-c++ make automake kernel-devel-`uname -r` wget unzip iptables-devel perl-Text-CSV_XS perl-NetAddr-IP
+yum install xz gcc-c++ make automake kernel-devel-`uname -r` wget unzip iptables-devel perl-Text-CSV_XS
 ```
 + Installing Xtables-addons  
 
@@ -25,7 +25,7 @@ make
 make install
 ```
 + Install GeoIP Database
-
+Only Debian
 ~~cd geoip~~  
 ~~./xt_geoip_dl~~  
 ~~./xt_geoip_build GeoIPCountryWhois.csv~~  
@@ -61,6 +61,9 @@ chcon -vR --type=lib_t /lib64/xtables/*.so
 
 xtables-addons-1.47.1/extensions/compat_xtables.c: In function 'xtnu_ipv6_find_hdr':
 ```
-vi /usr/src/kernels/2.6.32-504.12.2.el6.x86_64/include/linux/autoconf.h
+    624         //return ipv6_skip_exthdr(skb, start, nexthdrp);
+                return ipv6_skip_exthdr_fragoff(skb, start, nexthdrp, fragoffp);
+
+    633         //return ipv6_find_hdr(skb, offset, target, fragoff);
+                return ipv6_find_hdr(skb, offset, target, fragoff, fragflg);
 ```
-/\*#define CONFIG_IP6_NF_IPTABLES_MODULE 1\*/
