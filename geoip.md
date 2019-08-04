@@ -13,6 +13,9 @@ yum install xz gcc-c++ make automake kernel-devel-`uname -r` wget unzip iptables
 + Installing Xtables-addons  
 
 [official xtables-addons project site](https://sourceforge.net/projects/xtables-addons/files/) 
+>=4.15 3.x
+>=3.7 2.14
+>=2.6.32 1.47.1
 ```
 wget http://downloads.sourceforge.net/project/xtables-addons/Xtables-addons/xtables-addons-2.14.tar.xz
 tar xf xtables-addons-2.14.tar.xz
