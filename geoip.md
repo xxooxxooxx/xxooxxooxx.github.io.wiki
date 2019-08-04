@@ -1,7 +1,9 @@
 + Debian
 ```
 apt-get update 
-apt-get install iptables-dev xtables-addons-common libtext-csv-xs-perl pkg-config libnetaddr-ip-perl
+apt-get install linux-headers-`uname -r` iptables-dev xtables-addons-common libtext-csv-xs-perl pkg-config libnetaddr-ip-perl 
+#debian 10
+apt-get install linux-headers-`uname -r` iptables-dev libxtables-dev libtext-csv-xs-perl pkg-config libnetaddr-ip-perl 
 ```
 + CentOS, RHEL, Fedora
 ```
