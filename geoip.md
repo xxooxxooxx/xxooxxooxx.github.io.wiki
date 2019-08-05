@@ -7,7 +7,8 @@ apt-get install linux-headers-`uname -r` libxtables-dev libtext-csv-xs-perl pkg-
 ```
 + CentOS, RHEL, Fedora
 ```
-yum update 
+yum update
+yum -y install epel-release 
 yum install xz gcc-c++ make automake kernel-devel-`uname -r` wget unzip iptables-devel perl-Text-CSV_XS
 ```
 + Installing Xtables-addons  
