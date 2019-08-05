@@ -68,3 +68,9 @@ xtables-addons-1.47.1/extensions/compat_xtables.c: In function 'xtnu_ipv6_find_h
     633         //return ipv6_find_hdr(skb, offset, target, fragoff);
                 return ipv6_find_hdr(skb, offset, target, fragoff, fragflg);
 ```
+
+
+Can't locate Net/CIDR/Lite.pm in @INC (you may need to install the Net::CIDR::Lite module) (@INC contains                                        : /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.24.1 /usr/local/share/perl/5.24.1 /usr/lib/x86_64-linu                                        x-gnu/perl5/5.24 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.24 /usr/share/perl/5.24 /usr/local/lib                                        /site_perl /usr/lib/x86_64-linux-gnu/perl-base) at ./xt_geoip_build line 8.
+BEGIN failed--compilation aborted at ./xt_geoip_build line 8.
+
+apt-get install libnet-cidr-lite-perl
