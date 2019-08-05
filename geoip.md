@@ -43,6 +43,11 @@ cat /tmp/GeoLite2-Country-Blocks-IPv{4,6}.csv |
 cd ..
 ./xt_geoip_build -D /usr/share/xt_geoip /usr/share/xt_geoip/GeoIP-legacy.csv
 ```
+
+```
+git clone https://github.com/xxooxxooxx/ip /usr/share/xt_geoip
+```
+
 + Using
 
 [two-letter ISO3166 code ](https://en.wikipedia.org/wiki/ISO_3166-1)
