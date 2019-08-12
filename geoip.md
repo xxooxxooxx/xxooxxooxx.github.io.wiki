@@ -67,14 +67,28 @@ chcon -vR --type=lib_t /lib64/xtables/*.so
 
 xtables-addons-1.47.1/extensions/compat_xtables.c: In function 'xtnu_ipv6_find_hdr':
 ```
-    624         //return ipv6_skip_exthdr(skb, start, nexthdrp);
+624             //return ipv6_skip_exthdr(skb, start, nexthdrp);
                 return ipv6_skip_exthdr_fragoff(skb, start, nexthdrp, fragoffp);
 
-    633         //return ipv6_find_hdr(skb, offset, target, fragoff);
+633             //return ipv6_find_hdr(skb, offset, target, fragoff);
                 return ipv6_find_hdr(skb, offset, target, fragoff, fragflg);
 ```
 
+xtables-addons-2.14/extensions/xt_TARPIT.c:295:3: error: too few arguments to function ‘NF_HOOK’  
+   skb_dst(nskb)->dev, dst_output);  
+xtables-addons-2.14/extensions/xt_TARPIT.c:418:10: error: too few arguments to function ‘NF_HOOK’  
+          skb_dst(nskb)->dev, dst_output);  
+```
+294		//NF_HOOK(NFPROTO_IPV4, NF_INET_LOCAL_OUT, nskb, NULL,
+		//skb_dst(nskb)->dev, dst_output);
+		NF_HOOK(NFPROTO_IPV4, NF_INET_LOCAL_OUT, nskb->sk, nskb, NULL,
+		skb_dst(nskb)->dev, dst_output_sk);
 
+417		//NF_HOOK(NFPROTO_IPV6, NF_INET_LOCAL_OUT, nskb, NULL,
+		//skb_dst(nskb)->dev, dst_output);
+		NF_HOOK(NFPROTO_IPV6, NF_INET_LOCAL_OUT, nskb->sk, nskb, NULL,
+		skb_dst(nskb)->dev, dst_output_sk);
+```
 Can't locate Net/CIDR/Lite.pm in @INC (you may need to install the Net::CIDR::Lite module) (@INC contains                                        : /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.24.1 /usr/local/share/perl/5.24.1 /usr/lib/x86_64-linu                                        x-gnu/perl5/5.24 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.24 /usr/share/perl/5.24 /usr/local/lib                                        /site_perl /usr/lib/x86_64-linux-gnu/perl-base) at ./xt_geoip_build line 8.
 BEGIN failed--compilation aborted at ./xt_geoip_build line 8.
 
