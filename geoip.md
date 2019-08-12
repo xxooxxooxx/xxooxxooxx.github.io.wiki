@@ -76,6 +76,7 @@ xtables-addons-1.47.1/extensions/compat_xtables.c: In function 'xtnu_ipv6_find_h
 
 xtables-addons-2.14/extensions/xt_TARPIT.c:295:3: error: too few arguments to function ‘NF_HOOK’  
    skb_dst(nskb)->dev, dst_output);  
+
 xtables-addons-2.14/extensions/xt_TARPIT.c:418:10: error: too few arguments to function ‘NF_HOOK’  
           skb_dst(nskb)->dev, dst_output);  
 ```
