@@ -159,7 +159,7 @@ install grub i386(BIOS)
 ```
 apt-get install grub-pc-bin
 ```
-system-rescue-cd
+system-rescue-cd  
 [systemrescuecd5.3.0](https://sourceforge.net/projects/systemrescuecd/files/sysresccd-x86/5.3.0/)
 ```
 mount /dev/sda3 /mnt
