@@ -108,3 +108,66 @@ lvcreate -V 214748364800b -T pve/data -n vm-110-disk-0
 scp /etc/pve/qemu-server/110.conf root@192.168.0.222:/etc/pve/qemu-server/
 dd if=/dev/pve/vm-110-disk-0 |ssh 192.168.0.222 -p 22 dd of=/dev/pve/vm-110-disk-0
 ```
+### BIOS/GPT boot ###
+[BIOS/GPT boot](https://en.wikipedia.org/wiki/BIOS_boot_partition)
+```
+fdisk -l
+```
+```
+Disk /dev/sda: 32 GiB, 34359738368 bytes, 67108864 sectors
+Disk model: QEMU HARDDISK
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 73705A89-B939-1D47-B90F-C3A60C4B0F67
+
+Device        Start      End  Sectors  Size Type
+/dev/sda1      2048     4095     2048    1M BIOS boot
+/dev/sda2      4096  1052671  1048576  512M EFI System
+/dev/sda3   1052672 62914559 61861888 29.5G Linux filesystem
+/dev/sda4  62914560 67108830  4194271    2G Linux swap
+
+
+Disk /dev/sdb: 4 MiB, 4194304 bytes, 8192 sectors
+Disk model: QEMU HARDDISK
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+```
+
+```
+cat /etc/fstab
+```
+```
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda3 during installation
+UUID=e8357846-ece3-47ee-a24f-dfabb9348b7e /               ext4    errors=remount-ro 0       1
+# /boot/efi was on /dev/sda2 during installation
+UUID=1F67-AA6B  /boot/efi       vfat    umask=0077      0       1
+# swap was on /dev/sda4 during installation
+UUID=6e4de408-d0eb-44c8-82bd-c7122128539d none            swap    sw              0       0
+```
+
+install grub i386(BIOS)
+```
+apt-get install grub-pc-bin
+```
+system-rescue-cd
+```
+mount /dev/sda3 /mnt
+for i in /sys /proc /run /dev; do  mount --bind "$i" "/mnt$i"; done
+chroot /mnt /bin/bash
+
+grub-install --target=i386-pc /dev/sda
+grub-mkconfig -o /boot/grub/grub.cfg
+
+exit
+poweroff
+```
