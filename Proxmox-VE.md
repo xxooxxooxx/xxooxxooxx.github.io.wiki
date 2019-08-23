@@ -158,14 +158,18 @@ UUID=6e4de408-d0eb-44c8-82bd-c7122128539d none            swap    sw            
 install grub i386(BIOS)
 ```
 apt-get install grub-pc-bin
+grub-install --target=i386-pc /dev/sda
+grub-mkconfig -o /boot/grub/grub.cfg
 ```
-system-rescue-cd  
+reinstall grub
 [systemrescuecd5.3.0](https://sourceforge.net/projects/systemrescuecd/files/sysresccd-x86/5.3.0/)
 ```
 mount /dev/sda3 /mnt
+mount /dev/sda2 /mnt/boot/efi
 for i in /sys /proc /run /dev; do  mount --bind "$i" "/mnt$i"; done
 chroot /mnt /bin/bash
 
+grub-install --target=x86_64-efi --efi-directory=/boot/efi
 grub-install --target=i386-pc /dev/sda
 grub-mkconfig -o /boot/grub/grub.cfg
 
