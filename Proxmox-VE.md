@@ -127,13 +127,6 @@ Device        Start      End  Sectors  Size Type
 /dev/sda2      4096  1052671  1048576  512M EFI System
 /dev/sda3   1052672 62914559 61861888 29.5G Linux filesystem
 /dev/sda4  62914560 67108830  4194271    2G Linux swap
-
-
-Disk /dev/sdb: 4 MiB, 4194304 bytes, 8192 sectors
-Disk model: QEMU HARDDISK
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
 ```
 
 ```
