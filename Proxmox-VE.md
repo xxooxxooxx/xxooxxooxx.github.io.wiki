@@ -162,7 +162,7 @@ mount /dev/sda2 /mnt/boot/efi
 for i in /sys /proc /run /dev; do  mount --bind "$i" "/mnt$i"; done
 chroot /mnt /bin/bash
 
-grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable
+grub-install --target=x86_64-efi --efi-directory=/boot/efi
 grub-install --target=i386-pc /dev/sda
 grub-mkconfig -o /boot/grub/grub.cfg
 
