@@ -76,6 +76,8 @@ lspci -nks 00:02.0
 
 * /etc/modprobe.d/blacklist.conf 
 ```
+echo "blacklist snd_hda_intel" >> /etc/modprobe.d/blacklist.conf
+echo "blacklist snd_hda_codec_hdmi" >> /etc/modprobe.d/blacklist.conf
 echo "blacklist i915" >> /etc/modprobe.d/blacklist.conf
 ```
 
