@@ -1,4 +1,4 @@
-+ image & convert
++ image & convert  
 https://github.com/kholia/OSX-KVM
 ```
 wget https://raw.githubusercontent.com/kholia/OSX-KVM/master/fetch-macOS.py
@@ -19,7 +19,7 @@ BaseSystem.vmdk: VMware4 disk image
 ```
 sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstallmedia --volume /Volumes/Untitled --applicationpath /Applications/Install\ macOS\ High\ Sierra.app --nointeraction
 
-sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia  --volume /Volumes/install_build
+sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia  --volume /Volumes/Untitled
 ```
 + iso boot
 ```
