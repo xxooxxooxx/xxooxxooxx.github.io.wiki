@@ -23,13 +23,14 @@ sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallme
 ```
 + iso boot
 ```
-hdiutil create -o /tmp/HighSierra.cdr -size 8000m -layout SPUD -fs HFS+J
-hdiutil attach /tmp/HighSierra.cdr.dmg -noverify -mountpoint /Volumes/install_build
-sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstallmedia  --volume /Volumes/install_build --applicationpath /Applications/Install\ macOS\ High\ Sierra.app --nointeraction
-hdiutil detach "/Volumes/Install macOS High Sierra"
-hdiutil convert /tmp/HighSierra.cdr.dmg -format UDTO -o /tmp/HighSierra.iso
-mv /tmp/HighSierra.iso.cdr ~/Desktop/HighSierra.iso
-rm /tmp/HighSierra.cdr.dmg
+hdiutil create -o /tmp/Mojave.cdr -size 6000m -layout SPUD -fs HFS+J
+hdiutil attach /tmp/Mojave.cdr.dmg -noverify -mountpoint /Volumes/install_build
+sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia  --volume /Volumes/install_build
+hdiutil detach "/Volumes/Install\ macOS\ Mojave/"
+hdiutil convert /tmp/Mojave.cdr.dmg -format UDTO -o /tmp/Mojave.iso
+mv /tmp/Mojave.iso.cdr ~/Desktop/Mojave.iso
+rm /tmp/Mojave.cdr.dmg
+
 ```
 
 + [Clover Bootloader](https://sourceforge.net/projects/cloverefiboot/)  
