@@ -1,10 +1,25 @@
-+ dmg image
++ image & convert
+https://github.com/kholia/OSX-KVM
 ```
-https://github.com/munki/macadmin-scripts
+wget https://raw.githubusercontent.com/kholia/OSX-KVM/master/fetch-macOS.py
+python fetch-macOS.py
+
+apt-get install qemu-utils dmg2img
+
+dmg2img BaseSystem.dmg BaseSystem.img
+qemu-img convert BaseSystem.img -O vmdk BaseSystem.vmdk
+
+root@test:~# file BaseSystem.*
+BaseSystem.dmg:  zlib compressed data
+BaseSystem.img:  DOS/MBR boot sector; partition 1 : ID=0xee, start-CHS (0x3ff,254,63), end-CHS (0x3ff,254,63), startsector 1, 4193799 sectors, extended partition table (last)
+BaseSystem.vmdk: VMware4 disk image
+
 ```
 + Terminal command to create boot USB
 ```
 sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstallmedia --volume /Volumes/Untitled --applicationpath /Applications/Install\ macOS\ High\ Sierra.app --nointeraction
+
+sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia  --volume /Volumes/install_build
 ```
 + iso boot
 ```
