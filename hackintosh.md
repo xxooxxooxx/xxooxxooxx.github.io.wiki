@@ -30,7 +30,6 @@ hdiutil detach "/Volumes/Install\ macOS\ Mojave/"
 hdiutil convert /tmp/Mojave.cdr.dmg -format UDTO -o /tmp/Mojave.iso
 mv /tmp/Mojave.iso.cdr ~/Desktop/Mojave.iso
 rm /tmp/Mojave.cdr.dmg
-
 ```
 
 + [Clover Bootloader](https://sourceforge.net/projects/cloverefiboot/)  
