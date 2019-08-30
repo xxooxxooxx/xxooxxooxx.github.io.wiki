@@ -16,7 +16,14 @@ BaseSystem.dmg:  zlib compressed data
 BaseSystem.raw:  DOS/MBR boot sector; partition 1 : ID=0xee, start-CHS (0x3ff,254,63), end-CHS (0x3ff,254,63), startsector 1, 4193799 sectors, extended partition table (last)
 BaseSystem.vmdk: VMware4 disk image
 ```
-+ Terminal command to create boot USB
++ VMware Workstation macOS  
+[unlocker](https://github.com/DrDonk/unlocker)  
+install VMware Tools  
+```
+sudo spctl --master-disable
+```
+
++ Terminal command to create boot USB  
 ```
 sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia  --volume /Volumes/Untitled
 ```
