@@ -8,10 +8,11 @@ apt-get install qemu-utils
 
 qemu-img convert -f dmg BaseSystem.dmg -O raw BaseSystem.raw
 qemu-img convert -f dmg BaseSystem.dmg -O vmdk BaseSystem.vmdk
-qemu-img convert -f raw BaseSystem.raw -O vmdk BaseSystem.vmdk
+qemu-img convert -f raw BaseSystem.raw -O vmdk BaseSystem2.vmdk
 
 
 root@test:~# file BaseSystem.*
+BaseSystem2.vmdk：VMware4 disk image
 BaseSystem.dmg:  zlib compressed data
 BaseSystem.raw:  DOS/MBR boot sector; partition 1 : ID=0xee, start-CHS (0x3ff,254,63), end-CHS (0x3ff,254,63), startsector 1, 4193799 sectors, extended partition table (last)
 BaseSystem.vmdk: VMware4 disk image
