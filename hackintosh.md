@@ -4,10 +4,12 @@ https://github.com/kholia/OSX-KVM
 wget https://raw.githubusercontent.com/kholia/OSX-KVM/master/fetch-macOS.py
 python fetch-macOS.py
 
-apt-get install qemu-utils dmg2img
+apt-get install qemu-utils
 
-dmg2img BaseSystem.dmg BaseSystem.img
-qemu-img convert BaseSystem.img -O vmdk BaseSystem.vmdk
+qemu-img convert -f dmg BaseSystem.dmg -O raw BaseSystem.raw
+qemu-img convert -f dmg BaseSystem.dmg -O vmdk BaseSystem.vmdk
+qemu-img convert -f raw aseSystem.raw -O vmdk BaseSystem.vmdk
+
 
 root@test:~# file BaseSystem.*
 BaseSystem.dmg:  zlib compressed data
