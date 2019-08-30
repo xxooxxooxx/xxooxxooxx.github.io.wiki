@@ -16,8 +16,6 @@ BaseSystem.vmdk: VMware4 disk image
 ```
 + Terminal command to create boot USB
 ```
-sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstallmedia --volume /Volumes/Untitled --applicationpath /Applications/Install\ macOS\ High\ Sierra.app --nointeraction
-
 sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia  --volume /Volumes/Untitled
 ```
 + iso boot
