@@ -82,7 +82,7 @@ echo "blacklist i915" >> /etc/modprobe.d/blacklist.conf
 ```
 
 ```
-update-initramfs -u
+update-initramfs -k all -u
 ```
 
 * /etc/modprobe.d/vfio.conf 
