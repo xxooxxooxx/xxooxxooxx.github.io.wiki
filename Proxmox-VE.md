@@ -62,9 +62,18 @@ echo vfio_pci >> /etc/modules
 echo vfio_virqfd >> /etc/modules
 ```
 ```
-lspci |grep VGA
-00:02.0 VGA compatible controller: Intel Corporation Device 3e91
 lspci -nnk
+.
+00:02.0 VGA compatible controller [0300]: Intel Corporation 8th Gen Core Processor Gaussian Mixture Model [8086:3e91]
+        Subsystem: ASRock Incorporation 8th Gen Core Processor Gaussian Mixture Model [1849:3e91]
+        Kernel driver in use: vfio-pci
+        Kernel modules: i915
+.
+00:1f.3 Audio device [0403]: Intel Corporation Cannon Lake PCH cAVS [8086:a348] (rev 10)
+        Subsystem: ASRock Incorporation Cannon Lake PCH cAVS [1849:288a]
+        Kernel driver in use: vfio-pci
+        Kernel modules: snd_hda_intel, snd_soc_skl
+.
 ```
 
 ```
@@ -73,10 +82,12 @@ lspci -nks 00:02.0
         Subsystem: 1849:3e91
         Kernel driver in use: vfio-pci
         Kernel modules: i915
+
 ```
 
 * /etc/modprobe.d/blacklist.conf 
 ```
+echo "blacklist snd_soc_skl" >> /etc/modprobe.d/blacklist.conf
 echo "blacklist snd_hda_intel" >> /etc/modprobe.d/blacklist.conf
 echo "blacklist snd_hda_codec_hdmi" >> /etc/modprobe.d/blacklist.conf
 echo "blacklist i915" >> /etc/modprobe.d/blacklist.conf
@@ -88,7 +99,7 @@ update-initramfs -k all -u
 
 * /etc/modprobe.d/vfio.conf 
 ```
-echo "options vfio-pci ids=8086:3e91 disable_vga=1" > /etc/modprobe.d/vfio.conf
+echo "options vfio-pci ids=8086:3e91,8086:a348 disable_vga=1" > /etc/modprobe.d/vfio.conf
 ```
 
 * /etc/pve/qemu-server/104.conf 
