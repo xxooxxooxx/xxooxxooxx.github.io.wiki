@@ -64,6 +64,7 @@ echo vfio_virqfd >> /etc/modules
 ```
 lspci |grep VGA
 00:02.0 VGA compatible controller: Intel Corporation Device 3e91
+lspci -nnk
 ```
 
 ```
