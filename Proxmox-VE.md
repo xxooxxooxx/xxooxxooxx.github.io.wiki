@@ -106,6 +106,8 @@ echo "options vfio-pci ids=8086:3e91,8086:a348 disable_vga=1" > /etc/modprobe.d/
 ```
 echo machine: q35 >> /etc/pve/qemu-server/104.conf
 echo hostpci0: 00:02,x-vga=1,pcie=1 >> /etc/pve/qemu-server/104.conf
+#or
+echo hostpci0: 00:02,x-vga=1>> /etc/pve/qemu-server/104.conf
 ```
 ### Clone  ###
 * source
