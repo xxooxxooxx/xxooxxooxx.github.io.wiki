@@ -46,9 +46,9 @@ sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-wi
 GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 ```
 ```
-GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=pt video=efifb:off"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=pt video=efifb:off,vesafb:off"
 or
-GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on video=efifb:off"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on video=efifb:off,vesafb:off"
 ```
 ```
 update-grub
@@ -102,15 +102,18 @@ update-initramfs -k all -u
 echo "options vfio-pci ids=8086:3e91,8086:a348 disable_vga=1" > /etc/modprobe.d/vfio.conf
 ```
 
-* /etc/pve/qemu-server/104.conf 
+* /etc/pve/qemu-server/104.conf (UPT mode)
 ```
-echo machine: q35 >> /etc/pve/qemu-server/104.conf
-echo hostpci0: 00:02.0,x-vga=1,pcie=1 >> /etc/pve/qemu-server/104.conf
-echo hostpci1: 00:1f.3 >> /etc/pve/qemu-server/104.conf
-#or
-echo hostpci0: 00:02.0,x-vga=1 >> /etc/pve/qemu-server/104.conf
-echo hostpci1: 00:1f.3 >> /etc/pve/qemu-server/104.conf
+.
+args: -device vfio-pci,host=00:02.0,x-igd-opregion=on
+vga: std
+hostpci0: 00:1f.3
+.
 ```
+[https://pve.proxmox.com/wiki/Pci_passthrough](https://pve.proxmox.com/wiki/Pci_passthrough)   
+[https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt](https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt)  
+[https://vfio.blogspot.com/2014/08/does-my-graphics-card-rom-support-efi.html](https://vfio.blogspot.com/2014/08/does-my-graphics-card-rom-support-efi.html)  
+[https://github.com/awilliam/rom-parser](https://github.com/awilliam/rom-parser)  
 ### Clone  ###
 * source
 ```
