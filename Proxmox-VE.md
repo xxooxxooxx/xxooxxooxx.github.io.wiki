@@ -115,8 +115,8 @@ hostpci0: 00:1f.3
 [https://vfio.blogspot.com/2014/08/does-my-graphics-card-rom-support-efi.html](https://vfio.blogspot.com/2014/08/does-my-graphics-card-rom-support-efi.html)  
 [https://github.com/awilliam/rom-parser](https://github.com/awilliam/rom-parser)  
 
-* /etc/pve/qemu-server/101.conf (Legacy mode)
-qm start 101
+* /etc/pve/qemu-server/101.conf (Legacy mode)  
+qm start 101  
 ```
 .
 args: -device vfio-pci,host=00:02.0,addr=0x18,romfile=image.bin
