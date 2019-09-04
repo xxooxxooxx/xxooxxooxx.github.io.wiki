@@ -4,9 +4,9 @@
 [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
 
 ```
-qemu-img convert -f raw -O qcow2 openwrt-18.06.1-x86-64-combined-ext4.img vm-102-disk-1.qcow2
-qemu-img check vm-102-disk-1.qcow2
-qm importdisk 102 vm-102-disk-1.qcow2 local-lvm
+qemu-img convert -f raw openwrt-18.06.1-x86-64-combined-ext4.img -O qcow2 vm-102-disk.qcow2
+qemu-img check vm-102-disk.qcow2
+qm importdisk 102 vm-102-disk.qcow2 local-lvm
 ```
 
 * 扩展磁盘  
