@@ -13,11 +13,12 @@ test 1 的执行结果返回为 0，而 0 为 true。 正确的写法应该使�
 while true   
 while false
 ```
-当然也可以使用[ ]，来返回假
+当然也可以使用[ ]，或者(())来返回假
 ```
 while [  ]
 while [ "" ]
 while test
+while ((1))
 ```
 验证一下
 ```
@@ -37,6 +38,9 @@ root@debian:~# test
 root@debian:~# echo $?
 1
 root@debian:~# test 0
+root@debian:~# echo $?
+0
+root@debian:~# ((1))
 root@debian:~# echo $?
 0
 ```
