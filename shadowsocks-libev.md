@@ -96,8 +96,8 @@ vi /etc/fail2ban/jail.local
 enabled = true
 port    = 8080
 logpath  = /var/log/syslog
-maxretry = 10
-bantime = 360
+maxretry = 3
+bantime = -1
 findtime = 360
 ```
 systemctl restart fail2ban
