@@ -98,7 +98,7 @@ port    = 8080
 logpath  = /var/log/syslog
 maxretry = 3
 bantime = -1
-findtime = 360
+findtime = 5
 ```
 systemctl restart fail2ban
 
