@@ -48,6 +48,16 @@ cd ..
 git clone https://github.com/xxooxxooxx/ip /usr/share/xt_geoip
 ```
 
+3.x  
+```
+mkdir -p /usr/share/xt_geoip
+cd xtables-addons-3.5
+cd geoip
+./xt_geoip_dl
+cd GeoLite2-Country-CSV_xxxxxxxx
+../xt_geoip_build -D /usr/share/xt_geoip *.csv
+```
+
 + Using
 
 [two-letter ISO3166 code ](https://en.wikipedia.org/wiki/ISO_3166-1)
