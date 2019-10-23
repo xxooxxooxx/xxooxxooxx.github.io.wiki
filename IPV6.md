@@ -140,7 +140,7 @@ iface ens3 inet manual
 auto br0
     iface br0 inet dhcp
     bridge_ports ens3 vpn
-    bridge_maxwait 1
+    bridge_stp off
     bridge_fd 0
     up ip addr add 10.0.8.1/24 dev br0
     down ip addr del 10.0.8.1/24 dev br0
