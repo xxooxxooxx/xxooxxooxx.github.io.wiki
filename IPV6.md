@@ -141,6 +141,7 @@ auto br0
     iface br0 inet dhcp
     bridge_ports ens3 vpn
     bridge_stp off
+    bridge_maxwait 1
     bridge_fd 0
     up ip addr add 10.0.8.1/24 dev br0
     down ip addr del 10.0.8.1/24 dev br0
@@ -163,8 +164,9 @@ auto br0
     dns-nameserver 8.8.8.8
     dns-nameserver 8.8.4.4
     bridge_ports ens3 vpn
+    bridge_stp off
     bridge_maxwait 1
-    bridge_fd 2.5
+    bridge_fd 0
     up ip addr add 10.0.8.1/24 dev br0
     down ip addr del 10.0.8.1/24 dev br0
 
@@ -189,8 +191,9 @@ auto br0
     address 10.0.8.1
     netmask 255.255.255.0
     bridge_ports vpn
+    bridge_stp off
     bridge_maxwait 1
-    bridge_fd 2.5
+    bridge_fd 0
     up ip addr add 2001:19f0:6001:40e3::10/80 dev br0
     down ip addr del 2001:19f0:6001:40e3::10/80 dev br0
 ```
