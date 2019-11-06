@@ -4,6 +4,8 @@ https://github.com/kholia/OSX-KVM
 wget https://raw.githubusercontent.com/kholia/OSX-KVM/master/fetch-macOS.py
 python fetch-macOS.py
 
+https://github.com/foxlet/macOS-Simple-KVM
+
 apt-get install qemu-utils
 
 qemu-img convert -f dmg BaseSystem.dmg -O raw BaseSystem.raw
