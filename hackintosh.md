@@ -1,10 +1,9 @@
 + image & convert  
 https://github.com/kholia/OSX-KVM
 ```
-wget https://raw.githubusercontent.com/kholia/OSX-KVM/master/fetch-macOS.py
-python fetch-macOS.py
-
+~~wget https://raw.githubusercontent.com/kholia/OSX-KVM/master/fetch-macOS.py~~
 https://github.com/foxlet/macOS-Simple-KVM
+python fetch-macOS.py
 
 apt-get install qemu-utils
 
