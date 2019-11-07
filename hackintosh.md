@@ -33,7 +33,7 @@ sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallme
 ```
 + iso boot
 ```
-hdiutil create -o /tmp/Mojave.cdr -size 6000m -layout SPUD -fs HFS+J
+hdiutil create -o /tmp/Mojave.cdr -size 6000m -layout SPUD -fs HFS+J　//catalina 8000m
 hdiutil attach /tmp/Mojave.cdr.dmg -noverify -mountpoint /Volumes/install_build
 sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia  --volume /Volumes/install_build
 hdiutil detach "/Volumes/Install\ macOS\ Mojave/"
