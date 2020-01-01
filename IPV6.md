@@ -134,7 +134,7 @@ apt-get install bridge-utils ebtables
 auto lo
 iface lo inet loopback
 
-allow-hotplug ens3
+auto ens3
 iface ens3 inet manual
 
 auto br0
