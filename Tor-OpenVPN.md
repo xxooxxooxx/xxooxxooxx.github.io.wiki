@@ -4,7 +4,7 @@ client---->OpenVpn(tor)---->Internet
 # server
 vlan(10.8.0.0/20)  
 
-**/etc/openver/server/server.conf**
++ **/etc/openver/server/server.conf**
 ```
 local <server ip>
 port <port>
@@ -41,7 +41,7 @@ crl-verify crl.pem
 explicit-exit-notify
 ```
 
-**/etc/tor/torrc**
++ **/etc/tor/torrc**
 
 ```
 VirtualAddrNetwork 10.192.0.0/10
@@ -59,7 +59,7 @@ ExcludeExitNodes {cn},{hk},{mo},{sg},{th},{pk},{by},{ru},{ir},{vn},{ph},{my},{cu
 #EntryNodes {us}
 #ExitNodes {us}
 ```
-**iptables**
++ **iptables**
 
 ```
 iptables -t nat -A PREROUTING -i tun0 -p udp --dport 53 -j REDIRECT --to-ports 9053
