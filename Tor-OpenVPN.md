@@ -48,7 +48,7 @@ VirtualAddrNetwork 10.192.0.0/10
 AutomapHostsOnResolve 1
 TransPort 10.8.0.1:9040
 DNSPort 10.8.0.1:9053
-SocksPort 10.8.0.1:9050
+SocksPort 0
 
 GeoIPFile /usr/share/tor/geoip
 GeoIPv6File /usr/share/tor/geoip6
