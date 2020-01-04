@@ -20,7 +20,7 @@ dh dh.pem
 auth SHA512
 tls-crypt tc.key
 topology subnet
-server 10.8.0.0 255.255.255.0
+server 10.8.0.0 255.255.240.0
 ;server-bridge 10.8.0.1 255.255.240.0 10.8.0.100 10.8.0.200
 ifconfig-pool-persist ipp.txt
 ;server-bridge
