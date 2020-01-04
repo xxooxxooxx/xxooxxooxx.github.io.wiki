@@ -62,8 +62,7 @@ ExcludeExitNodes {cn},{hk},{mo},{sg},{th},{pk},{by},{ru},{ir},{vn},{ph},{my},{cu
 + **iptables**
 
 ```
-iptables -I FORWARD -s 10.8.0.0/20 -j DROP
-
 iptables -t nat -A PREROUTING -i tun0 -p udp --dport 53 -j REDIRECT --to-ports 9053
 iptables -t nat -A PREROUTING -i tun0 -p tcp --syn -j REDIRECT --to-ports 9040
+iptables -I FORWARD -s 10.8.0.0/20 -j DROP
 ```
