@@ -1,4 +1,5 @@
 # trojan  
++ [https://github.com/trojan-gfw/trojan-docker](https://github.com/trojan-gfw/trojan-docker)  
 ```
 apt-get update && apt-get install curl -y&& apt-get install socat -y && curl https://get.acme.sh | sh
 exec bash -l
