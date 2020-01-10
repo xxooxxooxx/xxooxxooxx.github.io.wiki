@@ -2,7 +2,7 @@
 client---->OpenVpn(tor)---->Internet
 
 # server
-install  [https://github.com/Nyr/openvpn-install](https://github.com/Nyr/openvpn-install)  
++ [https://github.com/Nyr/openvpn-install](https://github.com/Nyr/openvpn-install)  
 vlan(10.8.0.0/20)  
 
 + **/etc/openver/server/server.conf**
