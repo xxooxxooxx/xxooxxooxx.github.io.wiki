@@ -46,5 +46,5 @@ acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --ke
 ```
 # crontab
 ```
-40 0 * * * /usr/bin/killall -s SIGUSR1 trojan
+40 0 * * * /usr/bin/killall -s 10 trojan
 ```
