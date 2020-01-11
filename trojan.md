@@ -20,7 +20,7 @@ server {
         root /var/www/html;
     }
     location / {
-        return 301 https://example.com;
+        return 301 https://$host$request_uri;
     }
 }
 
