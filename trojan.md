@@ -33,7 +33,14 @@ server {
 server {
     listen 80 default;
     listen [::]:80 default;
+    charset utf-8;
     server_name _;
-    return 403;
+    location ^~ /.well-known/acme-challenge {
+        default_type text/plain;
+        root /var/www/html;
+    }
+    location / {
+        return 403;
+    }
 }
 ```
