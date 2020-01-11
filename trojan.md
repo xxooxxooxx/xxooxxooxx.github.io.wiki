@@ -13,6 +13,7 @@ server {
 server {
     listen 80;
     listen [::]:80;
+    charset utf-8;
     server_name example.com;
     location ^~ /.well-known/acme-challenge {
         default_type text/plain;
@@ -26,7 +27,6 @@ server {
 server {
     listen 80 default;
     listen [::]:80 default;
-    charset utf-8;
     server_name _;
     location / {
         return 403;
