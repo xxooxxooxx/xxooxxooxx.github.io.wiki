@@ -41,10 +41,6 @@ apt-get update && apt-get install curl socat -y&& curl https://get.acme.sh | sh
 exec bash -l
 acme.sh  --upgrade  --auto-upgrade
 mkdir /etc/trojan/
-acme.sh --issue -w /var/www/html -d example.com -k ec-256 --log
-acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --keypath /etc/trojan/trojan.key --ecc
-```
-# crontab
-```
-40 0 * * * /usr/bin/killall -s 10 trojan
+acme.sh --issue -w /var/www/html -d example.com -k ec-256 --log --renew-hook “killall -s 10 trojan”
+acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --keypath /etc/trojan/trojan.key --ecc --reloadcmd “systemctl restart trojan.server"
 ```
