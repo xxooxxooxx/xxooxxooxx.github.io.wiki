@@ -26,11 +26,10 @@ server {
 
 server {
     listen 80 default;
+    listen 127.0.0.1:80 default;
     listen [::]:80 default;
     server_name _;
-    location / {
-        return 403;
-    }
+    return 403;
 }
 ```
 # trojan  
