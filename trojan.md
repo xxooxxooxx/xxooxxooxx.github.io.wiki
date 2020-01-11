@@ -3,7 +3,7 @@
 + [https://github.com/trojan-gfw/trojan/tree/master/examples](https://github.com/trojan-gfw/trojan/tree/master/examples)  
 + [https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert](https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert)
 ```
-apt-get update && apt-get install curl -y&& apt-get install socat -y && curl https://get.acme.sh | sh
+apt-get update && apt-get install curl socat -y&& curl https://get.acme.sh | sh
 exec bash -l
 acme.sh  --upgrade  --auto-upgrade
 mkdir /etc/trojan/
