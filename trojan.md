@@ -1,18 +1,5 @@
-# trojan  
-+ [https://github.com/trojan-gfw/trojan-docker](https://github.com/trojan-gfw/trojan-docker)  
-+ [https://github.com/trojan-gfw/trojan/tree/master/examples](https://github.com/trojan-gfw/trojan/tree/master/examples)  
-+ [https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert](https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert)
-```
-apt-get update && apt-get install curl socat -y&& curl https://get.acme.sh | sh
-exec bash -l
-acme.sh  --upgrade  --auto-upgrade
-mkdir /etc/trojan/
-acme.sh --issue --nginx -d example.com -k ec-256 --log
-acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --keypath /etc/trojan/trojan.key --ecc
-```
 # nginx  
 + /etc/nginx/conf.d/example.com.conf  
-
 ```
 server {
     listen 127.0.0.1:80;
@@ -43,4 +30,16 @@ server {
         return 403;
     }
 }
+```
+# trojan  
++ [https://github.com/trojan-gfw/trojan-docker](https://github.com/trojan-gfw/trojan-docker)  
++ [https://github.com/trojan-gfw/trojan/tree/master/examples](https://github.com/trojan-gfw/trojan/tree/master/examples)  
++ [https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert](https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert)
+```
+apt-get update && apt-get install curl socat -y&& curl https://get.acme.sh | sh
+exec bash -l
+acme.sh  --upgrade  --auto-upgrade
+mkdir /etc/trojan/
+acme.sh --issue --nginx -d example.com -k ec-256 --log
+acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --keypath /etc/trojan/trojan.key --ecc
 ```
