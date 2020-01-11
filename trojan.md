@@ -14,7 +14,13 @@ server {
     listen 80;
     listen [::]:80;
     server_name example.com;
-    return 301 https://example.com;
+    location ^~ /.well-known/acme-challenge {
+        default_type text/plain;
+        root /var/www/html;
+    }
+    location / {
+        return 301 https://example.com;
+    }
 }
 
 server {
@@ -22,10 +28,6 @@ server {
     listen [::]:80 default;
     charset utf-8;
     server_name _;
-    location ^~ /.well-known/acme-challenge {
-        default_type text/plain;
-        root /var/www/html;
-    }
     location / {
         return 403;
     }
@@ -40,7 +42,7 @@ apt-get update && apt-get install curl socat -y&& curl https://get.acme.sh | sh
 exec bash -l
 acme.sh  --upgrade  --auto-upgrade
 mkdir /etc/trojan/
-acme.sh --issue --nginx -d example.com -k ec-256 --log
+acme.sh --issue -w /var/www/html -d example.com -k ec-256 --log
 acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --keypath /etc/trojan/trojan.key --ecc
 ```
 # crontab
