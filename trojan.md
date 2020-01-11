@@ -43,3 +43,7 @@ mkdir /etc/trojan/
 acme.sh --issue --nginx -d example.com -k ec-256 --log
 acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --keypath /etc/trojan/trojan.key --ecc
 ```
+# crontab
+```
+40 0 * * * /usr/bin/killall -s SIGUSR1 trojan
+```
