@@ -2,7 +2,7 @@
 + SDK init   
 ```
 cd ~
-mkdir -p openwrt/custom
+mkdir -p openwrt/custom-feed
 cd sdk
 ./scripts/feeds update -a
 ./scripts/feeds install -a
