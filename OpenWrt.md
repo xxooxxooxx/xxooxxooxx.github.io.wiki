@@ -11,10 +11,12 @@ cd sdk
 ```
 vi feeds.conf.default
 src-link custom /home/user/openwrt/custom-feed
-./scripts/feeds list -s
 
 ./scripts/feeds update custom
 ./scripts/feeds install -a -p custom
+
+./scripts/feeds list -s
+./scripts/feeds list -r custom
 
 find ./package -name tinc
 ./scripts/feeds uninstall tinc
