@@ -92,5 +92,5 @@ make image PROFILE=Generic \
            DISABLED_SERVICES="led tinc"
 
 vi .config 
-CONFIG_TARGET_ROOTFS_PARTSIZE=500
+CONFIG_TARGET_ROOTFS_PARTSIZE=512
 ```
