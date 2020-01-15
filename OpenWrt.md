@@ -86,11 +86,11 @@ cd imagebuilder
 vi repositories.conf
 src custom file:///home/user/openwrt-sdk-19.07.0-x86-64_gcc-7.5.0_musl.Linux-x86_64/bin/packages/x86_64/custom
 
+vi .config 
+CONFIG_TARGET_ROOTFS_PARTSIZE=512
+
 make image PROFILE=Generic \
            PACKAGES="luci luci-i18n-base-zh-cn luci-theme-openwrt vlmcsd trojan tinc" \
            FILES=files/ \
            DISABLED_SERVICES="led tinc"
-
-vi .config 
-CONFIG_TARGET_ROOTFS_PARTSIZE=512
 ```
