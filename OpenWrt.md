@@ -90,4 +90,7 @@ make image PROFILE=Generic \
            PACKAGES="luci luci-i18n-base-zh-cn luci-theme-openwrt vlmcsd trojan tinc" \
            FILES=files/ \
            DISABLED_SERVICES="led tinc"
+
+vi .config 
+CONFIG_TARGET_ROOTFS_PARTSIZE=500
 ```
