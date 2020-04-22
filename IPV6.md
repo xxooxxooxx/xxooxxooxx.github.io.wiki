@@ -271,9 +271,10 @@ subnet6 2001:19f0:6001:40e3::/80 {
     range6 2001:19f0:6001:40e3::20 2001:19f0:6001:40e3::100;
 }
 ```
-特别说明 accept_ra   
-即使开着转发也接受路由通告：0不接受，1非转发时接收，2总接受  
-man interfaces->INET6 ADDRESS FAMILY  
+man interfaces->INET6 ADDRESS FAMILY
+
+accept_ra的值  
+0不接受，1非转发时接收，2即使开着转发也接受路由通告(默认)
 
 如果不使用ndppd代理应答邻居响应，也可手动配置  
 ```
