@@ -84,7 +84,6 @@ explicit-exit-notify
 ```
 #!/bin/sh
 
-br="br0"
 tap="tap0"
 for t in $tap; do
     /usr/sbin/openvpn --mktun --dev $t
