@@ -21,7 +21,7 @@ echo "net.ipv6.conf.all.forwarding = 1" >> /etc/sysctl.conf
 sysctl -p
 ```
 
-* /etc/network/intelfaces
+* /etc/network/interfaces
 ```
 .
 auto h-ipv6
@@ -88,7 +88,7 @@ ip addr add 2001:19f0:5:1eaf::2/80 dev h-ipv6
 ip route add ::/0 dev h-ipv6 //ip -6 r add default dev h-ipv6
 ```
 
-* /etc/network/intelfaces
+* /etc/network/interfaces
 ```
 auto h-ipv6
 iface h-ipv6 inet6 v4tunnel
@@ -97,7 +97,7 @@ iface h-ipv6 inet6 v4tunnel
     endpoint 104.156.226.80
     local 140.82.8.90
     ttl 255
-    gateway 2001:19f0:5:1eaf::1  //gateway ::/0
+    gateway ::/0 //gateway 2001:19f0:5:1eaf::1
 ```
 
 * ip a
