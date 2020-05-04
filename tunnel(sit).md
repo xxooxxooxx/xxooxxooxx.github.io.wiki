@@ -33,6 +33,15 @@ iface h-ipv6 inet6 v4tunnel
     local 104.156.226.80
     ttl 255
 .
+.
+//
+auto h-ipv6
+iface h-ipv6 inet6 v4tunnel
+    address 2001:19f0:5:1eaf::1
+    netmask 80
+    endpoint 140.82.8.90 
+    ttl 255
+.
 ```
 
 * /etc/ndppd.conf
