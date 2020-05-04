@@ -14,6 +14,7 @@
 apt-get install ndppd
 
 ip tunnel add h-ipv6 mode sit remote 140.82.8.90 local 104.156.226.80 ttl 255
+//ip tunnel add h-ipv6 mode sit remote 140.82.8.90 ttl 255
 ip link set h-ipv6 up
 ip addr add 2001:19f0:5:1eaf::1/80 dev h-ipv6
 ip route add 2001:19f0:5:1eaf::/80 dev h-ipv6
@@ -82,8 +83,8 @@ proxy ens3 {
 ```
 
 ```
-ip tunnel add own-ipv6 mode sit remote 104.156.226.80 local 140.82.8.90 ttl 255
-ip link set own-ipv6 up
+ip tunnel add h-ipv6 mode sit remote 104.156.226.80 local 140.82.8.90 ttl 255
+ip link set h-ipv6 up
 ip addr add 2001:19f0:5:1eaf::2/80 dev h-ipv6
 ip route add ::/0 dev h-ipv6 //ip -6 r add default dev h-ipv6
 ```
