@@ -148,3 +148,9 @@ PING 2001:19f0:5:1eaf::2(2001:19f0:5:1eaf::2) 56 data bytes
 64 bytes from 2001:19f0:5:1eaf::2: icmp_seq=3 ttl=53 time=62.6 ms
 ```
 
+* del
+```
+ip link set h-ipv6 down
+ip link del h-ipv6
+modprobe -r sit
+```
