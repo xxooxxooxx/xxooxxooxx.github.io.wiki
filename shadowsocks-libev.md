@@ -68,6 +68,9 @@ Restart=on-failure
 WantedBy=multi-user.target
 
 ```
+sbin/setcap CAP_NET_BIND_SERVICE  
+man 7 capabilities  
+
 
 systemctl daemon-reload  
 systemctl enable shadowsocks  
