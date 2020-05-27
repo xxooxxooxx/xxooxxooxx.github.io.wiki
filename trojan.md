@@ -33,7 +33,7 @@ server {
 }
 ```
 # trojan  
-+ [https://github.com/trojan-gfw/trojan-docker](https://github.com/trojan-gfw/trojan-docker)  
++ [https://github.com/trojan-gfw/trojan/blob/master/Dockerfile](https://github.com/trojan-gfw/trojan/blob/master/Dockerfile)  
 + [https://github.com/trojan-gfw/trojan/tree/master/examples](https://github.com/trojan-gfw/trojan/tree/master/examples)  
 + [https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert](https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert)
 ```
