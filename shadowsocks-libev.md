@@ -41,6 +41,7 @@ sysctl -p
 //update  
 cd shadowsocks-libev  
 git pull origin master  
+git submodule update --init --recursive  
 make clean  
 ./configure && make  
 make install  
