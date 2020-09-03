@@ -22,9 +22,12 @@ server {
     listen [::]:80;
     charset utf-8;
     server_name example.com;
-    location ^~ /.well-known/acme-challenge {
+    location ^~ /.well-known/acme-challenge/ {
         default_type text/plain;
         root /var/www/html;
+    }
+    location = /.well-known/acme-challenge/ {
+        return 404;
     }
     location / {
         return 301 https://$host$request_uri;
