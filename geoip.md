@@ -59,6 +59,14 @@ cd geoip
 cd GeoLite2-Country-CSV_xxxxxxxx
 ../xt_geoip_build -D /usr/share/xt_geoip *.csv
 ```
+>3.8
+```
+cd xtables-addons-3.8
+cd geoip
+wget -O dbip-country-lite.csv.gz "https://download.db-ip.com/free/dbip-country-lite-$(date +'%Y-%m').csv.gz"
+gunzip dbip-country-lite.csv.gz
+../xt_geoip_build -D /usr/share/xt_geoip *.csv
+```
 
 + Using
 
