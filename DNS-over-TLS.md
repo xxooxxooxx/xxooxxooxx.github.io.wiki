@@ -31,8 +31,8 @@ stream {
         ssl_prefer_server_ciphers on;
         ssl_stapling on;
         ssl_stapling_verify on;
-        ssl_session_tickets   on;
-        ssl_session_timeout   4h;
+        ssl_session_tickets on;
+        ssl_session_timeout 4h;
         ssl_handshake_timeout 30s;
     }
 }
