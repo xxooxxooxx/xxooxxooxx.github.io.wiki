@@ -25,8 +25,8 @@ stream {
         ssl_certificate_key /etc/letsencrypt/live/xxxxxx.xxx/privkey.pem;
         ssl_dhparam /etc/letsencrypt/live/xxxxxx.xxx/dhparam.pem;
 
-        ssl_protocols         TLSv1.2;
-        ssl_ciphers           ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ciphers 'TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384';
         ssl_session_tickets   on;
         ssl_session_timeout   4h;
         ssl_handshake_timeout 30s;
