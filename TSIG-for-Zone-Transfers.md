@@ -43,7 +43,7 @@ zone "xxxxxx.xxx" IN {
      masters { <master_ipaddr>; };
      masterfile-format text;
      allow-transfer { none; };
-     allow-update { none; };
+#     allow-update { none; };
  };
 server <master_ipaddr> {
      keys { master-slave; };
