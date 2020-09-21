@@ -1,4 +1,4 @@
-### postfix
+### Postfix
 ```
 telnet 192.168.0.2 25                           # Comments
 Trying 192.168.0.2...
