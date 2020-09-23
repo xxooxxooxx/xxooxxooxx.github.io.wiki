@@ -43,7 +43,7 @@ cd shadowsocks-libev
 git pull origin master  
 git submodule update --init --recursive  
 make clean  
-./configure && make  
+./autogen.sh && ./configure && make 
 make install  
 systemctl restart shadowsocks
 
