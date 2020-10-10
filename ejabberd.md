@@ -23,3 +23,19 @@ listen:
       .
 .
 ```
+### tor
++ Install
+```
+apt install tor tor-arm
+mkdir /var/lib/tor/hidden_service/
+chown -R debian-tor: /var/lib/tor/hidden_service/
+chmod 700 /var/lib/tor/hidden_service/
+```
++ /etc/tor/torrc
+```
+HiddenServiceDir /var/lib/tor/hidden_service/
+HiddenServicePort 5222 127.0.0.1:5222
+HiddenServicePort 5222 127.0.0.1:5223
+HiddenServicePort 5269 127.0.0.1:5269
+SocksPort 0
+```
