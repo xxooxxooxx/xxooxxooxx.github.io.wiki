@@ -39,3 +39,6 @@ HiddenServicePort 5222 127.0.0.1:5223
 HiddenServicePort 5269 127.0.0.1:5269
 SocksPort 0
 ```
+```
+cat /var/lib/tor/hidden_service/hostname
+```
