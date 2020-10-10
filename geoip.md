@@ -30,6 +30,8 @@ cd xtables-addons-2.14
 ./configure
 make
 make install
+
+dkms status
 ```
 + Install GeoIP Database  
 Only Debian&xtables-addons-2.14  
