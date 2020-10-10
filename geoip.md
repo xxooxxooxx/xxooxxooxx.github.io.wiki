@@ -2,12 +2,14 @@
 ```
 apt-get update 
 apt-get install linux-headers-`uname -r` iptables-dev xtables-addons-common libtext-csv-xs-perl pkg-config libnetaddr-ip-perl 
+
 #debian 10
 apt update
 apt install iptables-dev dkms pkg-config git libtext-csv-xs-perl libnetaddr-ip-perl
 wget http://ftp.us.debian.org/debian/pool/main/x/xtables-addons/xtables-addons-common_3.9-1_amd64.deb
 wget http://ftp.us.debian.org/debian/pool/main/x/xtables-addons/xtables-addons-dkms_3.9-1_all.deb
 dpkg -i *.deb
+
 ```
 + CentOS, RHEL, Fedora
 ```
@@ -84,6 +86,7 @@ iptables -A OUTPUT -m geoip --dst-cc IN -j DROP
 
 cat /proc/net/ip_tables_matches
 iptables -nvL
+
 ```
 + Allow SeLinux from loading modules (RedHat based System)
 ```
