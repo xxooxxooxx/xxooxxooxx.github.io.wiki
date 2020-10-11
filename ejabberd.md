@@ -26,7 +26,7 @@ listen:
 ### tor
 + Install
 ```
-apt install tor tor-arm
+apt install tor
 mkdir /var/lib/tor/hidden_service/
 chown -R debian-tor: /var/lib/tor/hidden_service/
 chmod 700 /var/lib/tor/hidden_service/
@@ -41,4 +41,16 @@ SocksPort 0
 ```
 ```
 cat /var/lib/tor/hidden_service/hostname
+```
+### Upgrading/Migrating
+
+```
+/opt/ejabberd-20.07/bin/ejabberdctl backup ejabberd.backup
+/opt/ejabberd-20.07/bin/ejabberdctl stop
+cp /opt/ejabberd/database/ejabberd@localhost/ejabberd.backup /opt/ejabberd-new/database/ejabberd@localhost/
+
+/opt/ejabberd-new/bin/ejabberdctl start
+/opt/ejabberd-new/bin/ejabberdctl restore ejabberd.backup
+chown -R ejabberd:ejabberd /opt/ejabberd-new/database
+/opt/ejabberd-new/bin/ejabberdctl restart
 ```
