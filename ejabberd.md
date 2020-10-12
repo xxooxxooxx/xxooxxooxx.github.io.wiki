@@ -54,3 +54,46 @@ cp /opt/ejabberd/database/ejabberd@localhost/ejabberd.backup /opt/ejabberd-new/d
 chown -R ejabberd:ejabberd /opt/ejabberd-new/database
 /opt/ejabberd-new/bin/ejabberdctl restart
 ```
+### security
+```
+apt install fail2ban
+```
++ /opt/ejabberd/conf/ejabberd.yml
+```
+.
+    port: 5555
+    ip: "::"
+    module: ejabberd_http
+    tls: true
+    request_handlers:
+      .
+      "/Anyname": ejabberd_web_admin
+     .
+.
+```
++ /etc/fail2ban/filter.d/ejabberd-admin.conf
+```
+[INCLUDES]
+
+before = common.conf
+[Definition]
+
+failregex = ^.*@ejabberd_web_admin.*::ffff:<HOST>.*failed with error.*
+
+```
++ /etc/fail2ban/jail.local
+```
+.
+[ejabberd-admin]
+enabled = true
+port = 5555
+logpath  = /opt/ejabberd/logs/ejabberd.log
+maxretry = 6
+bantime = 36000
+findtime = 360
+.
+```
++ Testing
+```
+fail2ban-regex /opt/ejabberd/logs/ejabberd.log /etc/fail2ban/filter.d/ejabberd-admin.conf --print-all-matched
+```
