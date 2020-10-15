@@ -39,3 +39,63 @@ mkdir /usr/local/libexec/opensmtpd
 sudo install -m 0555 filter-rspamd /usr/local/libexec/opensmtpd/filter-rspamd
 sudo install -m 0644 filter-rspamd.8 /usr/local/man/man8/filter-rspamd.8
 ```
+### multi domains
++ Postfix 3.4  
+
+/etc/postfix/main.cf
+```
+.
+virtual_mailbox_domains = example1.org example2.org
+.
+#smtpd_tls_cert_file=/etc/letsencrypt/live/example1.org/fullchain.pem
+#smtpd_tls_key_file=/etc/letsencrypt/live/example1.org/privkey.pem
+
+smtpd_tls_chain_files =
+ /etc/letsencrypt/live/example1.org/privkey.pem,
+ /etc/letsencrypt/live/example1.org/fullchain.pem
+.
+tls_server_sni_maps = hash:/etc/postfix/vmail_ssl.map
+.
+```
+/etc/postfix/vmail_ssl.map
+```
+example2.org /etc/letsencrypt/live/example2.org/privkey.pem /etc/letsencrypt/live/example2.org/fullchain.pem
+mail.example2.org /etc/letsencrypt/live/example2.org/privkey.pem /etc/letsencrypt/live/example2.org/fullchain.pem
+smtp.example2.org /etc/letsencrypt/live/example2.org/privkey.pem /etc/letsencrypt/live/example2.org/fullchain.pem
+```
+```
+postmap -F hash:/etc/postfix/vmail_ssl.map
+systemctl restart postfix
+```
++ Dovecot  
+
+/etc/dovecot/dovecot.conf
+```
+ssl_cert = </etc/letsencrypt/live/example1.org/fullchain.pem
+ssl_key = </etc/letsencrypt/live/example1.org/privkey.pem
+.
+local_name example2.org {
+  ssl_cert = </etc/letsencrypt/live/example2.org/fullchain.pem
+  ssl_key = </etc/letsencrypt/live/example2.org/privkey.pem
+}
+
+local_name mail.example2.org {
+  ssl_cert = </etc/letsencrypt/live/example2.org/fullchain.pem
+  ssl_key = </etc/letsencrypt/live/example2.org/privkey.pem
+}
+
+local_name imap.example2.org {
+  ssl_cert = </etc/letsencrypt/live/example2.org/fullchain.pem
+  ssl_key = </etc/letsencrypt/live/example2.org/privkey.pem
+}
+
+```
++ Testing
+```
+openssl s_client -connect localhost:25 -servername SNI_name -starttls smtp
+openssl s_client -connect localhost:587 -servername SNI_name -starttls smtp
+openssl s_client -connect localhost:465 -servername SNI_name
+
+openssl s_client -connect localhost:143 -servername SNI_name -starttls imap
+openssl s_client -connect localhost:993 -servername SNI_name
+```
