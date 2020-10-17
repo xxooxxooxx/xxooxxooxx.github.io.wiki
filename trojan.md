@@ -59,35 +59,40 @@ acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --ke
 
 ```
               +--------------------------------------+
-     80/443-----nginx------trojan(127.0.0.1:10440)   |
-              |        |--nginx_web1(127.0.0.1:10441)|
+     80/443-----nginx------trojan(127.0.0.1:447)     |
+              |        |--nginx_web(127.0.0.1:80)    |
               +--------------------------------------+
 ```
 + /etc/nginx/nginx.conf
 ```
 .
- stream {
-      map $ssl_preread_server_name $backend_name {
-      hostnames;
-      x.example.com web_servers;
-      web1.example.com web_1;
-      default web_serves;
-      }
+stream {
 
-      upstream web_servers {
-      server 127.0.0.1:10440;
-      }
+    upstream other {
+        server 127.0.0.1:446;
+    }
 
-      upstream web_1 {
-      server 127.0.0.1:10441;
-      }
-     
-      server {
-      listen 443 reuseport;
-      proxy_pass $backend_name;
-      proxy_protocol on;
-      ssl_preread on;
-      }
+    upstream web {
+        server 127.0.0.1:445;
+    }
+
+    map $ssl_preread_server_name $backend_name {
+        www.example.com unix:/run/nginx-trojan-stream.sock;
+        xxx.example.com other;
+        default web;
+    }
+
+    server {
+        listen unix:/run/nginx-trojan-stream.sock proxy_protocol;
+        proxy_pass 127.0.0.1:447;
+    }
+
+    server {
+        listen 443 reuseport;
+        proxy_pass $backend_name;
+        proxy_protocol on;
+        ssl_preread on;
+    }
 }
 .
 ```  
@@ -96,7 +101,7 @@ acme.sh --installcert -d example.com --fullchainpath /etc/trojan/trojan.crt --ke
 {
     "run_type": "server",
     "local_addr": "127.0.0.1",
-    "local_port": 10440,
+    "local_port": 447,
     "remote_addr": "127.0.0.1",
     "remote_port": 80,
 ```
