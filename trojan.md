@@ -35,9 +35,9 @@ server {
 }
 
 server {
-    listen 80 default;
-    listen 127.0.0.1:80 default;
-    listen [::]:80 default;
+    listen 80 default_server;
+    listen 127.0.0.1:80 default_server;
+    listen [::]:80 default_server;
     server_name _;
     return 403;
 }
