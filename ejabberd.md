@@ -68,7 +68,7 @@ apt install fail2ban
     request_handlers:
       .
       "/Anyname": ejabberd_web_admin
-     .
+      .
 .
 ```
 + /etc/fail2ban/filter.d/ejabberd-admin.conf
