@@ -39,7 +39,7 @@ server {
     listen 127.0.0.1:80 default_server;
     listen [::]:80 default_server;
     server_name _;
-    return 403;
+    return 444;
 }
 ```
 # trojan  
