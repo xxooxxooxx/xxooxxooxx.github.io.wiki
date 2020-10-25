@@ -30,8 +30,8 @@ ECC
 ```
 mkdir -p /etc/letsencrypt/live/example.com/ecc
 cd /etc/letsencrypt/live/example.com/ecc
-openssl ecparam -genkey -name secp384r1 >e_privkey.pem
-openssl req -new -sha384 -key e_privkey.pem -subj "/CN=*.example.com" -reqexts SAN -config <(cat /etc/ssl/openssl.cnf <(printf "[SAN]\nsubjectAltName=DNS:example.com,DNS:*.example.com")) -outform der -out ec-der.csr
+openssl ecparam -genkey -name secp384r1 | openssl ec -out e_privkey.pem
+openssl req -new -sha256 -key e_privkey.pem -subj "/CN=*.example.com" -reqexts SAN -config <(cat /etc/ssl/openssl.cnf <(printf "[SAN]\nsubjectAltName=DNS:example.com,DNS:*.example.com")) -outform der -out ec-der.csr
 certbot -d example.com -d *.example.com --manual --preferred-challenges dns-01 --server https://acme-v02.api.letsencrypt.org/directory certonly --csr ec-der.csr
 ```
 
