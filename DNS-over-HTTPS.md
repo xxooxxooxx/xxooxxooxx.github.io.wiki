@@ -1,0 +1,55 @@
+# Server  
+[Install dnsdist](https://repo.powerdns.com/)  
+[Using dnsdist for DoT and DoH](https://dnsprivacy.org/wiki/display/DP/Using+dnsdist+for+DoT+and+DoH)  
++ Confige
+```
+addDOHLocal("127.0.0.1:7777", "/etc/letsencrypt/live/example.com/fullchain.pem", "/etc/letsencrypt/live/example.com/privkey.pem", nil, { reusePort=true })
+```
++ NGINX Reverse Proxy
+```
+stream {
+
+    upstream web {
+        server 127.0.0.1:443;
+
+    }
+    upstream doh {
+        server 127.0.0.1:8111;
+    }
+
+    map $ssl_preread_server_name $name {
+ #       doh.example.com unix:/run/nginx-doh-stream.sock;
+        doh.example.com doh;
+        default web;
+       }
+
+    server {
+ #      listen unix:/run/nginx-doh-stream.sock  proxy_protocol;
+        listen 127.0.0.1:8111 proxy_protocol;
+        proxy_pass 127.0.0.1:7777;
+    }
+
+    server {
+        listen 443 reuseport;
+        proxy_pass $name;
+        proxy_protocol on;
+        ssl_preread on;
+        access_log /var/log/nginx/stream_443.log stream_routing;
+    }
+}
+```
++ Testing
+```
+apt-get purge curl
+wget https://github.com/curl/curl/releases/download/curl-7_73_0/curl-7.73.0.tar.gz
+
+./configure --disable-shared --with-ca-fallback
+make && make install
+
+exec bash -l
+curl -v --doh-url https://doh.example.com/dns-query https://www.google.com
+```
+or  
+[https://github.com/curl/doh](https://github.com/curl/doh)
+# Client  
+[Firefox DNS-over-HTTPS](https://support.mozilla.org/en-US/kb/firefox-dns-over-https)
