@@ -63,7 +63,7 @@ wget https://github.com/curl/curl/releases/download/curl-7_73_0/curl-7.73.0.tar.
 make && make install
 
 exec bash -l
-curl -v --doh-url https://doh.example.com/dns-query https://www.google.com
+curl -v --doh-url https://doh.example.com/dns-query https://www.google.com -o /dev/null
 ```
 or  
 [https://github.com/curl/doh](https://github.com/curl/doh)
