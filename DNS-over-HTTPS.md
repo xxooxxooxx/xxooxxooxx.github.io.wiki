@@ -4,6 +4,9 @@
 + Confige
 ```
 addDOHLocal("127.0.0.1:7777", "/etc/letsencrypt/live/example.com/fullchain.pem", "/etc/letsencrypt/live/example.com/privkey.pem", nil, { reusePort=true })
+
+or
+addDOHLocal("127.0.0.1:7777", nil, nil, nil, { reusePort=true, trustForwardedForHeader=true })
 ```
 + NGINX Reverse Proxy
 ```
@@ -38,6 +41,18 @@ stream {
     }
 }
 ```
+
++ NGINX Server  
+```
+    location = /dns-query {
+        proxy_set_header X-Forwarded-For $proxy_protocol_addr;
+        proxy_pass http://127.0.0.1:7777;
+        limit_except  POST {
+            deny all;
+        }
+    }
+```
+
 + Testing
 ```
 apt-get purge curl
