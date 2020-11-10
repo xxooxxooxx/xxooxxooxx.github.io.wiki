@@ -47,8 +47,8 @@ stream {
     location = /dns-query {
         proxy_set_header X-Forwarded-For $proxy_protocol_addr;
         proxy_pass http://127.0.0.1:7777;
-        limit_except  POST {
-            deny all;
+        if ($request_method !~ POST) {
+            return 404;
         }
     }
 ```
