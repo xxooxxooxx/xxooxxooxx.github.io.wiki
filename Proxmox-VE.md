@@ -114,6 +114,7 @@ hostpci0: 00:1f.3
 [https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt](https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt)  
 [https://vfio.blogspot.com/2014/08/does-my-graphics-card-rom-support-efi.html](https://vfio.blogspot.com/2014/08/does-my-graphics-card-rom-support-efi.html)  
 [https://github.com/awilliam/rom-parser](https://github.com/awilliam/rom-parser)  
+[https://wiki.archlinux.org/index.php/PCI_passthrough_via_OVMF_(%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)](https://wiki.archlinux.org/index.php/PCI_passthrough_via_OVMF_(%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87))  
 
 * /etc/pve/qemu-server/101.conf (Legacy mode)  
 qm start 101  
