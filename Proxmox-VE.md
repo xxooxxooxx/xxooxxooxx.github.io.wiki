@@ -125,6 +125,12 @@ vga: none
 hostpci0: 00:1f.3
 .
 ```
+* nvidia code 43 fix  
+qm set <VM_ID> -machine pc-q35-3.1  
+/etc/pve/qemu-server/<VM_ID>.conf  
+hostpci0: 01:00,pcie=1  
+cpu: host,hidden=1,flags=+pcid,hv-vendor-id=proxmox  
+
 ### Clone  ###
 * source
 ```
