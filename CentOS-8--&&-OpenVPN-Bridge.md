@@ -3,6 +3,7 @@
 10.1.96.3/20
 140.82.45.183/23
 ```
+[nmcli](https://access.redhat.com/documentation/zh-cn/red_hat_enterprise_linux/7/html/networking_guide/sec-using_the_networkmanager_command_line_tool_nmcli)
 
 *setup
 ```
