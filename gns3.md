@@ -3,6 +3,7 @@
 add-apt-repository ppa:gns3/ppa
 apt update
 apt install gns3-server gns3-gui
+apt install konsole
 
 #IOU Support
 dpkg --add-architecture i386
@@ -18,3 +19,4 @@ for i in ubridge libvirt kvm wireshark docker; do
   sudo usermod -aG $i $(whoami)
 done
 ```
+
