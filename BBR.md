@@ -61,7 +61,6 @@ events {
     multi_accept on;
     use epoll;
 }
-
 ```
 ```
 ps aux |grep nginx
