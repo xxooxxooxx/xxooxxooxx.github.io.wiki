@@ -51,4 +51,47 @@ net.ipv4.tcp_wmem = 10240 87380 12582912
 #开启 SYN Cookies，当出现 SYN 等待队列溢出时，启用 cookies 来处理。  
 #应用中 listen 函数的 backlog 默认会给我们内核参数的 net.core.somaxconn 限制到128(默认)  
 
++ nginx
+
+```
+worker_processes auto;
+worker_rlimit_nofile 1048576;
+events {
+    worker_connections 65535;
+    multi_accept on;
+    use epoll;
+}
+
+```
+```
+ps aux |grep nginx
+```
+```
+root      3201  0.0  0.0  21532   968 ?        Ss   04:31   0:00 nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     3202  0.0  0.3  48996 30480 ?        S    04:31   0:00 nginx: worker process
+nginx     3203  0.0  0.3  48996 30480 ?        S    04:31   0:00 nginx: worker process
+nginx     3204  0.0  0.0  21860  3728 ?        S    04:31   0:00 nginx: cache manager process
+```
+```
+cat /proc/3202/limits
+```
+```
+Limit                     Soft Limit           Hard Limit           Units
+Max cpu time              unlimited            unlimited            seconds
+Max file size             unlimited            unlimited            bytes
+Max data size             unlimited            unlimited            bytes
+Max stack size            8388608              unlimited            bytes
+Max core file size        0                    unlimited            bytes
+Max resident set          unlimited            unlimited            bytes
+Max processes             31398                31398                processes
+Max open files            1048576              1048576              files
+Max locked memory         65536                65536                bytes
+Max address space         unlimited            unlimited            bytes
+Max file locks            unlimited            unlimited            locks
+Max pending signals       31398                31398                signals
+Max msgqueue size         819200               819200               bytes
+Max nice priority         0                    0
+Max realtime priority     0                    0
+Max realtime timeout      unlimited            unlimited            us
+```
 
