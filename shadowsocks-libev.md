@@ -64,6 +64,7 @@ AmbientCapabilities=CAP_NET_BIND_SERVICE
 #ExecStartPre=+/sbin/setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/ss-server
 ExecStart=/usr/local/bin/ss-server -c /etc/shadowsocks/config.json
 #ExecStopPost=+/sbin/setcap -r /usr/local/bin/ss-server
+LimitNOFILE=1048576
 Restart=on-failure
 
 [Install]
