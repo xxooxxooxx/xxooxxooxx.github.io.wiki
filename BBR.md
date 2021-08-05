@@ -37,7 +37,7 @@ echo 'root hard nofile 1048576' >> /etc/security/limits.conf
 #echo "net.ipv4.tcp_tw_reuse = 1" >>/etc/sysctl.conf
 #echo "net.ipv4.tcp_syncookies = 1" >>/etc/sysctl.conf
 
-net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
 net.core.somaxconn = 2048
 kernel.msgmnb = 65536
 kernel.msgmax = 65536
