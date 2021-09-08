@@ -26,16 +26,16 @@ chmod +x vpn/tinc-*
 
 tincd -n vpn -K 4096
 ```
-//复制服务端公钥master到本机  
-//复制本客户端公钥xx2到服务端 
-
-//client 
+//复制服务端公钥master到本机,并在客户机上的服务端公钥中添加
 ```
 sed -i '1 i Address = public_IP' /etc/tinc/vpn/hosts/master
+```
+//复制客户端公钥xx2到服务端，并在服务端中的客户端公钥添加
+```
 sed -i '1 i Subnet = 10.0.7.10/32' /etc/tinc/vpn/hosts/xx2
 ```
 
-//server 
+//服务端公钥添加
 ```
 sed -i '1 i Subnet = 0.0.0.0/0' /etc/tinc/vpn/hosts/master
 ```
