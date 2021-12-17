@@ -1,5 +1,3 @@
-### UDP Ping
-
 + s (10.10.10.10)
 ```
 apt install socat
