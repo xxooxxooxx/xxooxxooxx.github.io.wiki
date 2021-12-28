@@ -45,7 +45,7 @@ qemu qemu-kvm qemu-utils libvirt-clients libvirt-daemon-system virtinst
 apt install dynamips
 pip3 install gns3-server
 curl -sSLf https://get.docker.com | sh
-useradd -m gns3
+useradd -s /usr/sbin/nologin -m gns3
 usermod -aG libvirt gns3
 usermod -aG kvm gns3
 usermod -aG docker gns3
