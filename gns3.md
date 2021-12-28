@@ -44,7 +44,11 @@ qemu qemu-kvm qemu-utils libvirt-clients libvirt-daemon-system virtinst
 
 apt install dynamips
 pip3 install gns3-server
+curl -sSLf https://get.docker.com | sh
 useradd -m gns3
+usermod -aG libvirt gns3
+usermod -aG kvm gns3
+usermod -aG docker gns3
 ```
 + ubridge
 ```
@@ -58,6 +62,13 @@ make install
 chmod 754 /usr/local/bin/ubridge
 chown root:ubridge /usr/local/bin/ubridge
 setcap cap_net_admin,cap_net_raw=ep /usr/local/bin/ubridge
+```
++ vpsc
+```
+git clone https://github.com/GNS3/vpcs
+cd vpcs/src
+./mk.sh
+mv vpsc /usr/local/bin/
 ```
 + /lib/systemd/system/gns3.service
 ```
@@ -165,4 +176,9 @@ require_kvm = True
 enable_hardware_acceleration = True
 ; Require hardware acceleration in order to start VMs (all platforms)
 require_hardware_acceleration = False
+```
+```
+systemctl enable gns3.service
+systemctl start gns3.service
+systemctl status gns3.service
 ```
