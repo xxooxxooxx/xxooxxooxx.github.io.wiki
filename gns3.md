@@ -33,6 +33,6 @@ GRUB_TERMINAL="console serial"
 GRUB_SERIAL_COMMAND="serial --speed=115200"
 ```
 ```
-apt install wget curl net-tools hping3 iperf3 tcpdump socat dnsutils bridge-utils
+apt install wget curl net-tools hping3 iperf3 tcpdump socat dnsutils bridge-utils ethtool
 ```
 
