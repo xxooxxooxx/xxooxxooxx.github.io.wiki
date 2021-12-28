@@ -40,7 +40,7 @@ apt install wget curl net-tools hping3 iperf3 tcpdump socat dnsutils bridge-util
 apt update
 
 apt install -y python3-pip apt-transport-https ca-certificates curl gnupg2 \
-qemu qemu-kvm qemu-utils libvirt-clients libvirt-daemon-system virtinst
+qemu qemu-kvm qemu-utils libvirt-clients libvirt-daemon-system virtinst libguestfs-tools bridge-utils
 
 apt install dynamips
 pip3 install gns3-server
