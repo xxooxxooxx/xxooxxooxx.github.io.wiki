@@ -38,6 +38,8 @@ apt install wget curl net-tools hping3 iperf3 tcpdump socat dnsutils bridge-util
 ### Remote Server (Debian10)
 ```
 apt update
+apt install locales
+dpkg-reconfigure locales
 
 apt install -y python3-pip apt-transport-https ca-certificates curl gnupg2 \
 qemu qemu-kvm qemu-utils libvirt-clients libvirt-daemon-system virtinst libguestfs-tools bridge-utils
