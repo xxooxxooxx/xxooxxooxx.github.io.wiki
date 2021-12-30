@@ -59,6 +59,11 @@ apt update
 apt install gcc-8-base:i386 lib32z1 libc6:i386 libc6-i386 libgcc1:i386 libidn2-0:i386 libssl1.1:i386 libunistring2:i386
 ln -s /lib/i386-linux-gnu/libcrypto.so.1.1 /usr/lib/libcrypto.so.4
 ```
++ CiscoIOUKeygen3f.py
+```
+-- md5input=iouPad1 + iouPad2 + struct.pack('!i', ioukey) + iouPad1
+
+```
 + ubridge
 ```
 groupadd -r ubridge
