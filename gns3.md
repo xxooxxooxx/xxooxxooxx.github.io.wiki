@@ -52,6 +52,13 @@ usermod -aG libvirt gns3
 usermod -aG kvm gns3
 usermod -aG docker gns3
 ```
++ IOU Support
+```
+dpkg --add-architecture i386
+apt update
+apt install gcc-8-base:i386 lib32z1 libc6:i386 libc6-i386 libgcc1:i386 libidn2-0:i386 libssl1.1:i386 libunistring2:i386
+ln -s /lib/i386-linux-gnu/libcrypto.so.1.1 /usr/lib/libcrypto.so.4
+```
 + ubridge
 ```
 groupadd -r ubridge
