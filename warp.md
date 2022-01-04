@@ -75,3 +75,62 @@ AllowedIPs = 208.0.0.0/4
 systemctl enable wg-quick@warp.service
 systemctl start wg-quick@warp.service
 ```
++ Xray install
+```
+bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
+```
++ /usr/local/etc/xray/config.json
+```
+{
+    "dns": {
+        "tag": "dns_in",
+        "hosts": {
+            "static.doubleclick.net": "127.0.0.1"
+        },
+        "servers": [
+            { "address": "8.8.8.8", "port": 53, "domains": [ "geosite:geolocation-!cn" ] },
+            { "address": "114.114.114.114", "port": 53, "domains": [ "geosite:cn" ], "expectIPs": ["geoip:cn"] }
+        ]
+    },
+    "inbounds": [
+        {
+            "port": 5555,
+            "protocol": "shadowsocks",
+            "settings": {
+                "clients": [
+                    {
+                        "password": "password",
+                        "method": "chacha20-poly1305"
+                    }
+                ],
+                "network": "tcp,udp"
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "protocol": "freedom",
+            "streamSettings": {
+                "sockopt": {
+                    "mark": 51820,
+                    "domainStrategy": "UseIP"
+                }
+            }
+        },
+        {
+            "tag": "block",
+            "protocol": "blackhole"
+        }
+    ],
+    "routing": {
+        "domainStrategy": "AsIs",
+        "rules": [
+            {
+                "type": "field",
+                "domain": ["geosite:category-ads-all"],
+                "outboundTag": "block"
+            }
+        ]
+    }
+}
+```
