@@ -12,9 +12,9 @@ wget https://github.com/ViRb3/wgcf/releases/download/v2.2.11/wgcf_2.2.11_linux_a
 chmod +x wgcf_2.2.11_linux_amd64
 ./wgcf_2.2.11_linux_amd64 register
 ./wgcf_2.2.11_linux_amd64 generate
-cp wgcf-profile.conf /etc/wireguard/warp.conf
+cp wgcf-profile.conf /etc/wireguard/wgcf.conf
 ```
-+ warp.conf (fwmark)
++ wgcf.conf (fwmark)
 ```
 [Interface]
 PrivateKey = --------------------------------------------
@@ -70,7 +70,7 @@ AllowedIPs = 196.0.0.0/6
 AllowedIPs = 200.0.0.0/5
 AllowedIPs = 208.0.0.0/4
 ```
-+ warp.conf (table)
++ wgcf.conf (table)
 ```
 PrivateKey = --------------------------------------------
 Address = 172.16.0.2/32
