@@ -187,3 +187,70 @@ bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release
     }
 }
 ```
++ /usr/local/etc/xray/config.json (table)
+```
+{
+    "dns": {
+        "tag": "dns_in",
+        "hosts": {
+            "static.doubleclick.net": "127.0.0.1"
+        },
+        "servers": [
+            { "address": "8.8.8.8", "port": 53, "domains": [ "geosite:geolocation-!cn" ] },
+            { "address": "114.114.114.114", "port": 53, "domains": [ "geosite:cn" ], "expectIPs": ["geoip:cn"] }
+        ]
+    },
+    "inbounds": [
+        {
+            "port": 5555,
+            "protocol": "shadowsocks",
+            "settings": {
+                "clients": [
+                    {
+                        "password": "password",
+                        "method": "chacha20-poly1305"
+                    }
+                ],
+                "network": "tcp,udp"
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "protocol": "freedom",
+            "sendThrough": "::",
+            "settings": {
+                "domainStrategy": "UseIPv6"
+            },
+            "tag": "ipv6"
+        },
+        {
+            "protocol": "freedom",
+            "sendThrough": "172.16.0.2",
+            "settings": {
+                "domainStrategy": "UseIPv4"
+            },
+            "tag": "ipv4"
+        },
+        {
+            "tag": "block",
+            "protocol": "blackhole"
+        }
+    ],
+    "routing": {
+        "domainStrategy": "IPIfNonMatch",
+        "rules": [
+            {
+                "type": "field",
+                "domain": ["geosite:category-ads-all"],
+                "outboundTag": "block"
+            },
+            {
+                "type": "field",
+                "ip": ["0.0.0.0/0"],
+                "outboundTag": "ipv4"
+            }
+        ]
+    }
+}
+```
