@@ -14,7 +14,7 @@ chmod +x wgcf_2.2.11_linux_amd64
 ./wgcf_2.2.11_linux_amd64 generate
 cp wgcf-profile.conf /etc/wireguard/warp.conf
 ```
-+ warp.conf
++ warp.conf (fwmark)
 ```
 [Interface]
 PrivateKey = --------------------------------------------
@@ -69,8 +69,61 @@ AllowedIPs = 194.0.0.0/7
 AllowedIPs = 196.0.0.0/6
 AllowedIPs = 200.0.0.0/5
 AllowedIPs = 208.0.0.0/4
-
 ```
++ warp.conf (table)
+```
+PrivateKey = --------------------------------------------
+Address = 172.16.0.2/32
+Address = fd01:5ca1:ab1e:87ec:61dd:e557:bee:252d/128
+DNS = 1.1.1.1
+MTU = 1280
+Table = off
+PostUP = ip -4 rule add from 172.16.0.2/32 lookup 51820
+PostUP = ip -4 route add default dev wgcf table 51820
+PostUP = ip -4 rule add table main suppress_prefixlength 0
+PostUP = ip -6 rule add not fwmark 51820 table 51820
+PostUP = ip -6 route add ::/0 dev wgcf table 51820
+PostUP = ip -6 rule add table main suppress_prefixlength 0
+PostDown = ip -4 rule delete from 172.16.0.2/32 lookup 51820
+PostDown = ip -4 rule delete table main suppress_prefixlength 0
+PostDown = ip -6 rule delete not fwmark 51820 table 51820
+PostDown = ip -6 rule delete table main suppress_prefixlength 0
+[Peer]
+PublicKey = --------------------------------------------
+AllowedIPs = ::/0
+Endpoint = engage.cloudflareclient.com:2408
+AllowedIPs = 0.0.0.0/5
+AllowedIPs = 8.0.0.0/7
+AllowedIPs = 11.0.0.0/8
+AllowedIPs = 12.0.0.0/6
+AllowedIPs = 16.0.0.0/4
+AllowedIPs = 32.0.0.0/3
+AllowedIPs = 64.0.0.0/2
+AllowedIPs = 128.0.0.0/3
+AllowedIPs = 160.0.0.0/5
+AllowedIPs = 168.0.0.0/6
+AllowedIPs = 172.0.0.0/12
+AllowedIPs = 172.32.0.0/11
+AllowedIPs = 172.64.0.0/10
+AllowedIPs = 172.128.0.0/9
+AllowedIPs = 173.0.0.0/8
+AllowedIPs = 174.0.0.0/7
+AllowedIPs = 176.0.0.0/4
+AllowedIPs = 192.0.0.0/9
+AllowedIPs = 192.128.0.0/11
+AllowedIPs = 192.160.0.0/13
+AllowedIPs = 192.169.0.0/16
+AllowedIPs = 192.170.0.0/15
+AllowedIPs = 192.172.0.0/14
+AllowedIPs = 192.176.0.0/12
+AllowedIPs = 192.192.0.0/10
+AllowedIPs = 193.0.0.0/8
+AllowedIPs = 194.0.0.0/7
+AllowedIPs = 196.0.0.0/6
+AllowedIPs = 200.0.0.0/5
+AllowedIPs = 208.0.0.0/4
+```
+
 ```
 systemctl enable wg-quick@warp.service
 systemctl start wg-quick@warp.service
@@ -79,7 +132,7 @@ systemctl start wg-quick@warp.service
 ```
 bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
 ```
-+ /usr/local/etc/xray/config.json
++ /usr/local/etc/xray/config.json (fwmark)
 ```
 {
     "dns": {
