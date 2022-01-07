@@ -4,7 +4,7 @@ apt update
 apt upgrade
 sh -c "echo 'deb http://deb.debian.org/debian buster-backports main contrib non-free' > /etc/apt/sources.list.d/buster-backports.list"
 apt update
-apt install wireguard
+apt install wireguard resolvconf
 ```
 + wgcf
 ```
