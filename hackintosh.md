@@ -46,4 +46,5 @@ rm /tmp/Mojave.cdr.dmg
 + [Clover Configurator](http://mackie100projects.altervista.org/download-clover-configurator/)  
 + [FakeSMC](https://github.com/RehabMan/OS-X-FakeSMC-kozlek)  
 + [Lilu](https://github.com/vit9696/Lilu)  
-+ [tonymacx86](https://www.tonymacx86.com/resources/categories/tonymacx86-downloads.3/)  
++ [tonymacx86](https://www.tonymacx86.com/resources/categories/tonymacx86-downloads.3/)
++ [www.nicksherlock.com](https://www.nicksherlock.com/category/macos/)  
