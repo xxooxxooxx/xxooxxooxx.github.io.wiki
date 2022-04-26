@@ -13,6 +13,7 @@ apt install gns3-iou
 
 curl -sSLf https://get.docker.com | sh
 apt install -qy python3 python3-pip
+pip3 install --upgrade pip
 pip3 install docker-compose
 ```
 ```
