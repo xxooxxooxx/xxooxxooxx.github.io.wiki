@@ -21,6 +21,7 @@ apt install iw lshw hostapd bridge-utils firmware-misc-nonfree
 apt -y install haveged
 systemctl start haveged
 systemctl enable haveged
+cat /proc/sys/kernel/random/entropy_avail
 ```
 ```
 lsusb
