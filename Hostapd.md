@@ -136,7 +136,7 @@ Before=network.target
 
 [Service]
 Type=oneshot
-ExecStartPre=/sbin/iw dev wlp0s20f3 interface add %i type managed
+ExecStartPre=/sbin/iw phy phy0 interface add %i type managed
 ExecStart=/usr/bin/macchanger -r %i
 
 [Install]
