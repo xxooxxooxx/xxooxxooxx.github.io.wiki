@@ -148,4 +148,9 @@ add to [Unit]
 
 After=NetworkManager.service
 Requires=restore-interface@wlan0_ap.service
+
+add to [Service]
+
+ExecStartPre=/bin/sleep 1
+ExecStart=...
 ```
