@@ -115,3 +115,42 @@ vi /etc/hostapd/hostapd.eap_user
 ```
 
 https://wiki.archlinux.org/title/Software_access_point_(%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)
+
++ NUC (Ubuntu&NetworkManager)
+```
+apt install macchanger
+```
+```
+ip a
+...
+3: wlp0s20f3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+...
+```
+```
+vi /etc/systemd/system/restore-interface@.service
+
+[Unit]
+Description=Restore an interface %i
+Wants=network.target
+Before=network.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/sbin/iw dev wlp0s20f3 interface add %i type managed
+ExecStart=/usr/bin/macchanger -r %i
+
+[Install]
+WantedBy=multi-user.target
+```
+```
+systemctl daemon-reload
+systemctl enable restore-interface@wlan0_ap
+systemctl start restore-interface@wlan0_ap
+systemctl status restore-interface@wlan0_ap
+```
+```
+vi /lib/systemd/system/hostapd.service
+add to [Unit]
+
+Requires=restore-interface@wlan0_ap.service
+```
