@@ -109,6 +109,7 @@ private_key=/etc/ssl/private/ssl-cert-snakeoil.key
 ```
 vi /etc/hostapd/hostapd.eap_user
 
+*  PEAP
 "user1"  MSCHAPV2  "password"  [2]
 "user2"  MSCHAPV2  "password"  [2]
 ```
