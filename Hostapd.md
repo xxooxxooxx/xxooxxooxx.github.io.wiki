@@ -152,6 +152,6 @@ systemctl status restore-interface@wlan0_ap
 vi /lib/systemd/system/hostapd.service
 add to [Unit]
 
+After=NetworkManager.service
 Requires=restore-interface@wlan0_ap.service
-Requires=NetworkManager.service
 ```
