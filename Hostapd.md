@@ -113,3 +113,5 @@ vi /etc/hostapd/hostapd.eap_user
 "user1"  MSCHAPV2  "password"  [2]
 "user2"  MSCHAPV2  "password"  [2]
 ```
+
+https://wiki.archlinux.org/title/Software_access_point_(%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)
