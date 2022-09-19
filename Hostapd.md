@@ -121,12 +121,6 @@ https://wiki.archlinux.org/title/Software_access_point_(%E7%AE%80%E4%BD%93%E4%B8
 apt install macchanger
 ```
 ```
-ip a
-...
-3: wlp0s20f3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
-...
-```
-```
 vi /etc/systemd/system/restore-interface@.service
 
 [Unit]
