@@ -153,4 +153,5 @@ vi /lib/systemd/system/hostapd.service
 add to [Unit]
 
 Requires=restore-interface@wlan0_ap.service
+Requires=NetworkManager.service
 ```
