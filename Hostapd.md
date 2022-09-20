@@ -79,6 +79,8 @@ preamble=1
 #2.4G
 #hw_mode=g
 #channel=6
+#ieee80211n=1
+#wmm_enabled=1
 
 #5G
 hw_mode=a
@@ -88,8 +90,6 @@ ieee80211ac=1
 wmm_enabled=1
 channel=36
 
-ieee80211n=1
-wmm_enabled=1
 country_code=US
 macaddr_acl=0
 ignore_broadcast_ssid=0
