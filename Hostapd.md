@@ -141,8 +141,10 @@ Before=network.target
 
 [Service]
 Type=oneshot
-ExecStartPre=/sbin/iw phy phy0 interface add %i type managed
-ExecStart=/usr/bin/macchanger -r %i
+ExecStart=/sbin/iw phy phy0 interface add %i type managed
+#ExecStartPre=/sbin/iw phy phy0 interface add %i type managed
+#ExecStart=/usr/bin/macchanger -r %i
+#ExecStartPost=/sbin/iwconfig %i power off
 
 [Install]
 WantedBy=multi-user.target
