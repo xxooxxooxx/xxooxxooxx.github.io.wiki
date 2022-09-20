@@ -75,18 +75,29 @@ driver=nl80211
 ssid=ssidname
 utf8_ssid=1
 preamble=1
-hw_mode=g
+
+#2.4G
+#hw_mode=g
+#channel=6
+
+#5G
+hw_mode=a
+ieee80211n=1
+ieee80211d=1
+ieee80211ac=1
+wmm_enabled=1
+channel=36
+
 ieee80211n=1
 wmm_enabled=1
 country_code=US
-channel=6
 macaddr_acl=0
 ignore_broadcast_ssid=0
 auth_algs=1
-wpa=3
+wpa=2
 wpa_passphrase=passwd
 wpa_key_mgmt=WPA-PSK
-wpa_pairwise=TKIP
+wpa_pairwise=CCMP
 rsn_pairwise=CCMP
 ```
 + EAP-PEAP
@@ -100,7 +111,7 @@ make-ssl-cert generate-default-snakeoil --force-overwrite
 wpa_key_mgmt=WPA-PSK WPA-EAP
 
 ieee8021x=1
-eapol_version=2
+eapol_version=1
 eap_server=1
 eap_user_file=/etc/hostapd/hostapd.eap_user
 server_cert=/etc/ssl/certs/ssl-cert-snakeoil.pem
@@ -151,6 +162,6 @@ Requires=restore-interface@wlan0_ap.service
 
 add to [Service]
 
-ExecStartPre=/bin/sleep 1
+ExecStartPre=/bin/sleep 10
 ExecStart=...
 ```
