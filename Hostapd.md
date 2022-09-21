@@ -141,6 +141,7 @@ Before=network.target
 
 [Service]
 Type=oneshot
+RemainAfterExit=yes
 ExecStart=/sbin/iw phy phy0 interface add %i type managed
 #ExecStartPre=/sbin/iw phy phy0 interface add %i type managed
 #ExecStart=/usr/bin/macchanger -r %i
@@ -164,6 +165,6 @@ Requires=restore-interface@wlan0_ap.service
 
 add to [Service]
 
-ExecStartPre=/bin/sleep 10
+ExecStartPre=/bin/sleep 5
 ExecStart=...
 ```
