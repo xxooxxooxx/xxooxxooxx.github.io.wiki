@@ -94,6 +94,7 @@ country_code=US
 macaddr_acl=0
 ignore_broadcast_ssid=0
 auth_algs=1
+disassoc_low_ack=0
 wpa=2
 wpa_passphrase=passwd
 wpa_key_mgmt=WPA-PSK
