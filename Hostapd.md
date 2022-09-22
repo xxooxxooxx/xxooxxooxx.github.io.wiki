@@ -169,3 +169,8 @@ add to [Service]
 ExecStartPre=/bin/sleep 10
 ExecStart=...
 ```
++ NAT
+```
+apt instasll udhcpd
+iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -j MASQUERADE
+```
