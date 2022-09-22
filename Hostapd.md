@@ -144,9 +144,9 @@ Before=network.target
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/sbin/iw phy phy0 interface add %i type managed
+#ExecStartPost=/sbin/ip address add 10.10.10.1/24 dev %i ###NAT###
 #ExecStartPre=/sbin/iw phy phy0 interface add %i type managed
 #ExecStart=/usr/bin/macchanger -r %i
-#ExecStartPost=/sbin/iwconfig %i power off
 
 [Install]
 WantedBy=multi-user.target
