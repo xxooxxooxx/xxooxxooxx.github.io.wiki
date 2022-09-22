@@ -166,6 +166,6 @@ Requires=restore-interface@wlan0_ap.service
 
 add to [Service]
 
-ExecStartPre=/bin/sleep 5
+ExecStartPre=/bin/sleep 10
 ExecStart=...
 ```
