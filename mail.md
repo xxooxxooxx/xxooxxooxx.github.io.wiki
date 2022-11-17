@@ -26,9 +26,10 @@ Connection closed by foreign host.
 
 ### OpenSMTPD&filter-rspamd
 ```
-wget https://golang.org/dl/go1.15.2.linux-amd64.tar.gz
-tar -C /usr/local -xzf go1.15.2.linux-amd64.tar.gz
-echo 'export PATH=$PATH:/usr/local/go/bin' > /etc/profile.d/golang.sh
+wget https://go.dev/dl/go1.19.3.linux-amd64.tar.gz
+tar -C /usr/local -xzf go1.19.3.linux-amd64.tar.gz
+echo 'export GOROOT=/usr/local/go' > /etc/profile.d/golang.sh
+echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile.d/golang.sh
 source /etc/profile.d/golang.sh
 
 git clone https://github.com/poolpOrg/filter-rspamd
