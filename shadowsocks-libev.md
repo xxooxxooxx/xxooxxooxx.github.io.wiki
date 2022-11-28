@@ -1,4 +1,6 @@
 ### Debian 8+ ###
+
+# outdate #
 [enable bbr?](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/bbr)
 
 apt-get update  
