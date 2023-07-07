@@ -27,6 +27,7 @@ chown ztncui:ztncui /opt/key-networks/ztncui/.env
 chmod 600 /opt/key-networks/ztncui/.env
 usermod -aG zerotier-one ztncui
 chmod g+r /var/lib/zerotier-one/authtoken.secret
+sh -c "echo ZT_TOKEN=`cat /var/lib/zerotier-one/authtoken.secret` > /opt/key-networks/ztncui/.env"
 sh -c "echo 'HTTPS_PORT=3443' >> /opt/key-networks/ztncui/.env"
 sh -c "echo 'NODE_ENV=production' >> /opt/key-networks/ztncui/.env"
 systemctl restart ztncui
