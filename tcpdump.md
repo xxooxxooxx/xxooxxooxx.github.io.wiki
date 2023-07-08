@@ -26,6 +26,8 @@ or or ||
 (3) EXCEPT 
 not or !
 
+expression
+man pcap-filter
 
 常用选项：
 -D :Print the list of the network interfaces available on the system and on which tcpdump can capture packets.
