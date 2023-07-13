@@ -69,3 +69,4 @@ or
 [https://github.com/curl/doh](https://github.com/curl/doh)
 # Client  
 [Firefox DNS-over-HTTPS](https://support.mozilla.org/en-US/kb/firefox-dns-over-https)
+[cloudflared](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/dns-over-https-client/)
