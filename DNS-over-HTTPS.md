@@ -102,7 +102,8 @@ proxy-dns-bootstrap:
  - 1.1.1.1
 proxy-dns-upstream:
  - https://doh.opendns.com/dns-query
- - https://dns.adguard-dns.com/dns-query
+ - https://unfiltered.adguard-dns.com/dns-query
+ - https://doh.dns.sb/dns-query
 EOF
 
 systemctl enable --now cloudflared-proxy-dns
