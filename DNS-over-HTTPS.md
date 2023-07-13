@@ -85,7 +85,7 @@ Before=nss-lookup.target
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 DynamicUser=yes
-ExecStart=/usr/local/bin/cloudflared proxy-dns --config /usr/local/etc/cloudflared/config.yml
+ExecStart=/usr/local/bin/cloudflared --config /usr/local/etc/cloudflared/config.yml
 
 [Install]
 WantedBy=multi-user.target
