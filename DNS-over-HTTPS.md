@@ -102,4 +102,7 @@ proxy-dns-upstream:
  - https://dns.google/dns-query
  - https://doh.opendns.com/dns-query
 EOF
+
+systemctl enable --now cloudflared-proxy-dns
+systemctl status cloudflared-proxy-dns
 ```
