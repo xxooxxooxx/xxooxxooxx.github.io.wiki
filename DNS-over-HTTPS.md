@@ -97,12 +97,15 @@ proxy-dns-address: 127.0.0.1
 proxy-dns-port: 5553
 proxy-dns-bootstrap:
  - 8.8.8.8
+ - 8.8.4.4
+ - 9.9.9.9
  - 1.1.1.1
 proxy-dns-upstream:
- - https://dns.google/dns-query
  - https://doh.opendns.com/dns-query
+ - https://dns.adguard-dns.com/dns-query
 EOF
 
 systemctl enable --now cloudflared-proxy-dns
+systemctl restart cloudflared-proxy-dns
 systemctl status cloudflared-proxy-dns
 ```
