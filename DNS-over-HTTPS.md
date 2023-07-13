@@ -90,7 +90,7 @@ ExecStart=/usr/local/bin/cloudflared proxy-dns --config /usr/local/etc/cloudflar
 WantedBy=multi-user.target
 EOF
 
-tee /usr/local/etc/cloudflared/config.yml >dev/null <<EOF
+tee /usr/local/etc/cloudflared/config.yml >/dev/null <<EOF
 proxy-dns: true
 proxy-dns-port:
  - 5553
