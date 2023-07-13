@@ -101,8 +101,12 @@ proxy-dns-bootstrap:
  - 9.9.9.9
  - 1.1.1.1
 proxy-dns-upstream:
+ - https://1.1.1.1/dns-query
  - https://doh.opendns.com/dns-query
  - https://chewbacca.meganerd.nl/dns-query
+ - https://public.dns.iij.jp/dns-query
+ - https://dns.rubyfish.cn/dns-query
+ - https://doh.ibr.cs.tu-bs.de/dns-query
 EOF
 
 systemctl enable --now cloudflared-proxy-dns
