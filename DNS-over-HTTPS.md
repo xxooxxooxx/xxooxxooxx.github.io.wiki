@@ -94,6 +94,8 @@ EOF
 tee /usr/local/etc/cloudflared/config.yml >/dev/null <<EOF
 proxy-dns: true
 proxy-dns-port: 5553
+proxy-dns-bootstrap:
+ - 8.8.8.8
 proxy-dns-upstream:
  - https://dns.google/dns-query
 EOF
