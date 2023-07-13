@@ -69,4 +69,32 @@ or
 [https://github.com/curl/doh](https://github.com/curl/doh)
 # Client  
 [Firefox DNS-over-HTTPS](https://support.mozilla.org/en-US/kb/firefox-dns-over-https)  
-[cloudflared](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/dns-over-https-client/)
+## cloudflared  
+[cloudflared](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/dns-over-https-client/)  
+```
+mkdir -p /usr/local/etc/cloudflared
+
+tee /etc/systemd/system/cloudflared-proxy-dns.service >/dev/null <<EOF
+[Unit]
+Description=DNS over HTTPS (DoH) proxy client
+Wants=network-online.target nss-lookup.target
+Before=nss-lookup.target
+
+[Service]
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+DynamicUser=yes
+ExecStart=/usr/local/bin/cloudflared proxy-dns --config /usr/local/etc/cloudflared/config.yml
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+tee /usr/local/etc/cloudflared/config.yml >dev/null <<EOF
+proxy-dns: true
+proxy-dns-port:
+ - 5553
+proxy-dns-upstream:
+ - https://dns.google/dns-query
+EOF
+```
