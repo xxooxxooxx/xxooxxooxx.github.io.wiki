@@ -71,6 +71,7 @@ or
 [Firefox DNS-over-HTTPS](https://support.mozilla.org/en-US/kb/firefox-dns-over-https)  
 ## cloudflared  
 [cloudflared](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/dns-over-https-client/)  
+[wiki.arch](https://wiki.archlinux.org/title/Cloudflared)
 ```
 mkdir -p /usr/local/etc/cloudflared
 
@@ -92,8 +93,7 @@ EOF
 
 tee /usr/local/etc/cloudflared/config.yml >/dev/null <<EOF
 proxy-dns: true
-proxy-dns-port:
- - 5553
+proxy-dns-port: 5553
 proxy-dns-upstream:
  - https://dns.google/dns-query
 EOF
