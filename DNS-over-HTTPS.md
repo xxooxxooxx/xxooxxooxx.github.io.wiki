@@ -109,4 +109,6 @@ EOF
 systemctl enable --now cloudflared-proxy-dns
 systemctl restart cloudflared-proxy-dns
 systemctl status cloudflared-proxy-dns
+
+dig +short @127.0.0.1 -p5553 twitter.com A
 ```
