@@ -73,6 +73,11 @@ or
 [cloudflared](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/dns-over-https-client/)  
 [wiki.arch](https://wiki.archlinux.org/title/Cloudflared)
 ```
+curl -L https://pkg.cloudflare.com/cloudflare-main.gpg | tee /usr/share/keyrings/cloudflare-archive-keyring.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/cloudflare-archive-keyring.gpg] https://pkg.cloudflare.com/cloudflared $(lsb_release -cs) main" | tee  /etc/apt/sources.list.d/cloudflared.list
+
+apt update &&apt install cloudflared
+
 mkdir -p /usr/local/etc/cloudflared
 
 tee /etc/systemd/system/cloudflared-proxy-dns.service >/dev/null <<EOF
