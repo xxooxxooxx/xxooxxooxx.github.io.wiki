@@ -33,6 +33,8 @@ virt-install --virt-type kvm --name openbsd \
 --graphics vnc,port=6333
 ```
 ```
+Connecting a physical monitor and keyboard to the board, opening a terminal and running echo $DISPLAY. (in the keyboard/monitor session, not the SSH session). Then set that on your remote session as export DISPLAY=:X (where X is what was printed before).
+
 ssh -L 6333:127.0.0.1:6333 root@ip
 ```
 ```
