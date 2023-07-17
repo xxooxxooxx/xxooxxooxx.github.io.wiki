@@ -61,7 +61,22 @@ net.ipv4.tcp_wmem = 10240 87380 12582912
 #应用中 listen 函数的 backlog 默认会给我们内核参数的 net.core.somaxconn 限制到128(默认)  
 
 + nginx
+```
+apt install curl gnupg2 ca-certificates lsb-release debian-archive-keyring
 
+curl https://nginx.org/keys/nginx_signing.key | gpg --dearmor \
+    | tee /usr/share/keyrings/nginx-archive-keyring.gpg >/dev/null
+
+echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] \
+http://nginx.org/packages/debian `lsb_release -cs` nginx" \
+    |  tee /etc/apt/sources.list.d/nginx.list
+
+echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n" \
+    |  tee /etc/apt/preferences.d/99nginx
+
+apt update && apt install nginx
+```
++ /etc/nginx/nginx.conf
 ```
 worker_processes auto;
 worker_rlimit_nofile 1048576;
