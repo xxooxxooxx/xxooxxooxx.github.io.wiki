@@ -1,3 +1,12 @@
+## auto-upgrades  
+```
+apt -y update
+apt -y install unattended-upgrades
+systemctl enable --now unattended-upgrades
+dpkg-reconfigure -plow unattended-upgrades
+unattended-upgrade --dry-run
+```
+
 执行 lsmod | grep bbr，如果结果中没有 tcp_bbr 的话就先执行
 ```
 modprobe tcp_bbr
