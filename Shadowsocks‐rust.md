@@ -17,6 +17,7 @@ make install TARGET=release
 
 export PASSWD=`openssl rand -base64 32`
 mkdir -p /etc/shadowsocks
+
 tee /etc/shadowsocks/config.json2 >/dev/null <<EOF
 {
     "server":"0.0.0.0",
