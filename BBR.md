@@ -117,4 +117,26 @@ Max nice priority         0                    0
 Max realtime priority     0                    0
 Max realtime timeout      unlimited            unlimited            us
 ```
++ example1
+```
+stream {
+
+      server {
+      listen 192.151.192.90:80;
+      set $backend1 gw-elb-166687928.ap-southeast-1.elb.amazonaws.com:80;
+      resolver 8.8.8.8 valid=10s ipv6=off;
+      resolver_timeout 10s;
+      proxy_pass $backend1;
+      }
+
+      server {
+      listen 192.151.192.90:443;
+      set $backend2 gw-elb-166687928.ap-southeast-1.elb.amazonaws.com:443;
+      resolver 8.8.8.8 valid=10s ipv6=off;
+      resolver_timeout 10s;
+      proxy_pass $backend2;
+      }
+
+}
+```
 
