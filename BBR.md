@@ -24,8 +24,10 @@ sysctl net.ipv4.tcp_congestion_control
 
 如果结果都有 bbr, 则证明你的内核已开启 bbr
 
-执行 lsmod | grep bbr, 看到有 tcp_bbr 模块即说明 bbr 已启动
-
+执行 lsmod | grep bbr, 看到有 tcp_bbr 模块即说明 bbr 已启动  
+```
+iptables -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS  --clamp-mss-to-pmtu
+```
 
 ulimit -n 1048576 #用户单进程的最大文件数 当前会话生效  
 ```
