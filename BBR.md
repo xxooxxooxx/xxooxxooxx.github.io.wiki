@@ -8,6 +8,15 @@ echo "tcp_bbr" >> /etc/modules-load.d/modules.conf
 ```
 echo "net.core.default_qdisc=fq" >> /etc/sysctl.conf
 echo "net.ipv4.tcp_congestion_control=bbr" >> /etc/sysctl.conf
+echo "net.ipv4.ip_forward = 1" >> /etc/sysctl.conf
+echo "net.core.somaxconn = 2048" >> /etc/sysctl.conf
+echo "kernel.msgmnb = 65536" >> /etc/sysctl.conf
+echo "kernel.msgmax = 65536" >> /etc/sysctl.conf
+echo "net.core.wmem_max = 12582912" >> /etc/sysctl.conf
+echo "net.core.rmem_max = 12582912" >> /etc/sysctl.conf
+echo "net.ipv4.tcp_rmem = 10240 87380 12582912" >> /etc/sysctl.conf
+echo "net.ipv4.tcp_wmem = 10240 87380 12582912" >> /etc/sysctl.conf
+iptables -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS  --clamp-mss-to-pmtu
 ```
 保存生效
 
@@ -25,9 +34,6 @@ sysctl net.ipv4.tcp_congestion_control
 如果结果都有 bbr, 则证明你的内核已开启 bbr
 
 执行 lsmod | grep bbr, 看到有 tcp_bbr 模块即说明 bbr 已启动  
-```
-iptables -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS  --clamp-mss-to-pmtu
-```
 
 ulimit -n 1048576 #用户单进程的最大文件数 当前会话生效  
 ```
