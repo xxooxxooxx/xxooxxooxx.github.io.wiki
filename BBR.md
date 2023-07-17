@@ -137,6 +137,33 @@ stream {
       proxy_pass $backend2;
       }
 
+
+      upstream test {
+      server 180.215.228.11:500;
+      }
+
+      upstream test2 {
+      server 180.215.228.11:4500;
+      }
+
+      upstream test3 {
+      server 133.88.75.228:1701;
+      }
+
+      server {
+      listen 500 udp;
+      proxy_pass test;
+      }
+
+      server {
+      listen 4500 udp;
+      proxy_pass test2;
+      }
+
+      server {
+      listen 1701 udp;
+      proxy_pass test3;
+      }
 }
 ```
 
