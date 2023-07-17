@@ -254,3 +254,18 @@ bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release
     }
 }
 ```
+```
+    "inbounds": [
+        {
+            "port": 5555,
+            "protocol": "shadowsocks",
+            "settings": {
+                "password": "00000000000000000000000000000000000",
+                "method": "2022-blake3-chacha20-poly1305",
+                "network": "tcp,udp",
+                "level": 0
+            }
+        }
+    ],
+
+```
