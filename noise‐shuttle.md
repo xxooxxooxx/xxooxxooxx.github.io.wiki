@@ -2,6 +2,7 @@
 
 ```
 curl -L https://github.com/Gowee/noisy-shuttle/releases/download/v0.2.1/noisy-shuttle-x86_64-unknown-linux-gnu -o /usr/local/bin/noisy-shuttle
+chmod +x /usr/local/bin/noisy-shuttle
 
 tee /etc/systemd/system/noisy-shuttle.service >/dev/null <<EOF
 [Unit]
