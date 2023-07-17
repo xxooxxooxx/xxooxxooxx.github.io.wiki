@@ -125,6 +125,6 @@ systemctl restart fail2ban
 "plugin_opts":"obfs=http;t=60;fast-open;obfs-host=www.cloudflare.com"
 ```
 
-过时且不安全,推荐下面的工具
+过时且不安全,推荐下面的工具  
 [noisy-shuttle](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/noise%E2%80%90shuttle)  
 [trojan](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/trojan)
