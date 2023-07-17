@@ -126,4 +126,4 @@ systemctl restart fail2ban
 ```
 
 过时且不安全  
-使用[noisy-shuttle]（https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/noise%E2%80%90shuttle）
+使用[noisy-shuttle](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/noise%E2%80%90shuttle)
