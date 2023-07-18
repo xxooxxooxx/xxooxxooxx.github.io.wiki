@@ -13,7 +13,6 @@ cat << _EOF_ >wg0.conf
 Address = 192.168.40.1/24
 ListenPort = 51194
 PrivateKey = `cat privatekey`
-Table = off
 PostUp = iptables -t nat -A POSTROUTING -s 192.168.40.0/24 -j MASQUERADE
 PostDown = iptables -t nat -D POSTROUTING -s 192.168.40.0/24  -j MASQUERADE
 
@@ -21,7 +20,7 @@ PostDown = iptables -t nat -D POSTROUTING -s 192.168.40.0/24  -j MASQUERADE
 [Peer]
 PersistentKeepalive = 25
 PublicKey = avm9Z/O4CqE0XK6BXB4/7z0/rNL0TT2KBC7cmaMNxwk=
-AllowedIPs = 192.168.40.10/32,0.0.0.0/0
+AllowedIPs = 192.168.40.10/32
 _EOF_
 ```
 + wgcf
