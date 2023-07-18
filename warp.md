@@ -54,6 +54,7 @@ PostDown = ip -6 rule delete not fwmark 51820 table 51820
 PostDown = ip -6 rule delete table main suppress_prefixlength 0
 [Peer]
 PublicKey = --------------------------------------------
+PersistentKeepalive = 25
 AllowedIPs = ::/0
 Endpoint = engage.cloudflareclient.com:2408
 AllowedIPs = 0.0.0.0/5
@@ -107,6 +108,7 @@ PostDown = ip -6 rule delete not fwmark 51820 table 51820
 PostDown = ip -6 rule delete table main suppress_prefixlength 0
 [Peer]
 PublicKey = --------------------------------------------
+PersistentKeepalive = 25
 AllowedIPs = ::/0
 Endpoint = engage.cloudflareclient.com:2408
 AllowedIPs = 0.0.0.0/5
