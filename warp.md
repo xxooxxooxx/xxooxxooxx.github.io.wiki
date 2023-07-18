@@ -22,6 +22,9 @@ PersistentKeepalive = 25
 PublicKey = avm9Z/O4CqE0XK6BXB4/7z0/rNL0TT2KBC7cmaMNxwk=
 AllowedIPs = 192.168.40.10/32
 _EOF_
+
+/ip firewall mangle add action=change-mss chain=forward new-mss=clamp-to-pmtu passthrough=yes protocol=tcp tcp-flags=syn
+
 ```
 + wgcf
 ```
