@@ -3,7 +3,11 @@
 apt -y update
 apt -y install unattended-upgrades
 systemctl enable --now unattended-upgrades
+vi /etc/apt/apt.conf.d/50unattended-upgrades
+
 dpkg-reconfigure -plow unattended-upgrades
+vi /etc/apt/apt.conf.d/20auto-upgrades
+
 unattended-upgrade --dry-run
 ```
 
