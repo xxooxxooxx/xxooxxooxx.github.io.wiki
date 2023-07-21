@@ -17,7 +17,6 @@ DynamicUser=yes
 ```
 vi release/local/install.sh
 go install -v -trimpath -ldflags "-s -w -buildid=" -tags with_quic,with_wireguard,with_acme,with_ech,with_gvisor,with_utls ./cmd/sing-box
-
 ```
 
 ```
