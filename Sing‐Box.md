@@ -6,7 +6,8 @@ echo 'export GOROOT=/usr/local/go' > /etc/profile.d/golang.sh
 echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile.d/golang.sh
 source /etc/profile.d/golang.sh
 
-go install -v -trimpath -ldflags "-s -w -buildid=" -tags with_quic,with_wireguard,with_acme,with_ech,with_gvisor,with_utls \
+go install -v -trimpath -ldflags "-s -w -buildid=" \
+-tags with_quic,with_wireguard,with_acme,with_ech,with_gvisor,with_utls \
 github.com/sagernet/sing-box/cmd/sing-box@latest
 
 cp ~/go/bin/sing-box /usr/local/bin/
