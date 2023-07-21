@@ -6,20 +6,36 @@ echo 'export GOROOT=/usr/local/go' > /etc/profile.d/golang.sh
 echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile.d/golang.sh
 source /etc/profile.d/golang.sh
 
-git clone -b main https://github.com/SagerNet/sing-box
-cd sing-box
+go install -v -trimpath -ldflags "-s -w -buildid=" -tags with_quic,with_wireguard,with_acme,with_ech,with_gvisor,with_utls \
+github.com/sagernet/sing-box/cmd/sing-box@latest
+
+cp ~/go/bin/sing-box /usr/local/bin/
 ```
 ```
-vi release/config/sing-box@.service
+tee /etc/systemd/system/sing-box.service >/dev/null <<EOF
+[Unit]
+Description=sing-box service
+Documentation=https://sing-box.sagernet.org
+After=network.target nss-lookup.target
+
+[Service]
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+ExecStart=/usr/local/bin/sing-box -D /var/lib/sing-box -C /usr/local/etc/sing-box run
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
 DynamicUser=yes
+RestartSec=10s
+LimitNOFILE=infinity
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
 ```
 
 ```
-vi release/local/install.sh
-go install -v -trimpath -ldflags "-s -w -buildid=" -tags with_quic,with_wireguard,with_acme,with_ech,with_gvisor,with_utls ./cmd/sing-box
-```
-
-```
+mkdir /usr/local/etc/sing-box -p
 export P1=`openssl rand -base64 32`
 export P2=`openssl rand -base64 32`
 
