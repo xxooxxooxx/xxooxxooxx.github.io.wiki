@@ -43,6 +43,7 @@ export P2=`openssl rand -base64 32`
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
         "log": {
+                "disabled": true,
                 "level": "trace"
         },
         "inbounds": [{
@@ -70,6 +71,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 }
 EOF
 
+/usr/local/bin/sing-box run -c /usr/local/etc/sing-box/config.json
 systemctl enable --now sing-box
 ```
 
