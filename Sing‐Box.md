@@ -69,4 +69,6 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
         }]
 }
 EOF
+
+systemctl enable --now sing-box
 ```
