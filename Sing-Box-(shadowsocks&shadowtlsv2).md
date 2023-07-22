@@ -46,6 +46,24 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
                 "disabled": true,
                 "level": "trace"
         },
+        "dns": {
+                "servers": [
+                                {
+                                        "address": "8.8.8.8"
+                                },
+                                {
+                                        "tag": "block",
+                                        "address": "rcode://success"
+                                }
+                        ],
+                        "rules": [
+                                {
+                                        "geosite": "category-ads-all",
+                                        "server": "block",
+                                        "disable_cache": true
+                                }
+                        ]
+        },
         "inbounds": [{
                 "type": "shadowtls",
                 "listen": "::",
@@ -67,7 +85,25 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
         "outbounds": [{
                 "type": "direct",
                 "tag": "direct"
-        }]
+        },
+        {
+                "type": "block",
+                "tag": "block"
+        }
+        ]
+        "route": {
+                        "geosite": {
+                                "download_url": "https://github.com/SagerNet/sing-geosite/releases/latest/download/geosite.db",
+                                "download_detour": "direct"
+                        },
+                        "rules": [
+                                {
+                                        "geosite": "category-ads-all",
+                                        "outbound": "block"
+                                }
+                        ]
+                }
+
 }
 EOF
 
