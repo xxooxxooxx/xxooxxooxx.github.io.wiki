@@ -90,7 +90,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
                 "type": "block",
                 "tag": "block"
         }
-        ]
+        ],
         "route": {
                         "geosite": {
                                 "download_url": "https://github.com/SagerNet/sing-geosite/releases/latest/download/geosite.db",
