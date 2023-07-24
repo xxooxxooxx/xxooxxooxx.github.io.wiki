@@ -41,68 +41,79 @@ export P2=`openssl rand -base64 32`
 
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
-        "log": {
-                "disabled": true,
-                "level": "trace"
-        },
-        "dns": {
-                "servers": [
-                                {
-                                        "address": "8.8.8.8"
-                                },
-                                {
-                                        "tag": "block",
-                                        "address": "rcode://success"
-                                }
-                        ],
-                        "rules": [
-                                {
-                                        "geosite": "category-ads-all",
-                                        "server": "block",
-                                        "disable_cache": true
-                                }
-                        ]
-        },
-        "inbounds": [{
-                "type": "shadowtls",
-                "listen": "::",
-                "listen_port": 4443,
-                "version": 2,
-                "password": "$P1",
-                "handshake": {
-                        "server": "www.apple.com",
-                        "server_port": 443
-                },
-                "detour": "shadowsocks-in"
-        }, {
-                "type": "shadowsocks",
-                "tag": "shadowsocks-in",
-                "listen": "127.0.0.1",
-                "method": "2022-blake3-chacha20-poly1305",
-                "password": "$P2"
-        }],
-        "outbounds": [{
-                "type": "direct",
-                "tag": "direct"
-        },
-        {
-                "type": "block",
-                "tag": "block"
-        }
-        ],
-        "route": {
-                        "geosite": {
-                                "download_url": "https://github.com/SagerNet/sing-geosite/releases/latest/download/geosite.db",
-                                "download_detour": "direct"
-                        },
-                        "rules": [
-                                {
-                                        "geosite": "category-ads-all",
-                                        "outbound": "block"
-                                }
-                        ]
-                }
-
+  "log": {
+    "level": "trace",
+    "disabled": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "address": "8.8.8.8"
+      },
+      {
+        "tag": "block",
+        "address": "rcode://success"
+      }
+    ],
+    "rules": [
+      {
+        "geosite": "category-ads-all",
+        "server": "block",
+        "disable_cache": true
+      }
+    ]
+  },
+  "inbounds": [
+    {
+      "type": "shadowtls",
+      "listen": "::",
+      "listen_port": 4443,
+      "version": 2,
+      "password": "$P1",
+      "handshake": {
+        "server": "www.apple.com",
+        "server_port": 443
+      },
+      "detour": "shadowsocks-in"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "shadowsocks-in",
+      "listen": "127.0.0.1",
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "$P2"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "type": "dns",
+      "tag": "dns-out"
+    }
+  ],
+  "route": {
+    "geosite": {
+      "download_url": "https://github.com/SagerNet/sing-geosite/releases/latest/download/geosite.db",
+      "download_detour": "direct"
+    },
+    "rules": [
+      {
+        "protocol": "dns",
+        "outbound": "dns-out"
+      },
+      {
+        "geosite": "category-ads-all",
+        "outbound": "block"
+      }
+    ]
+  }
 }
 EOF
 
