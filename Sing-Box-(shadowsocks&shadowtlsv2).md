@@ -15,8 +15,8 @@ cp ~/go/bin/sing-box /usr/local/bin/
 tee /etc/systemd/system/sing-box.service >/dev/null <<EOF
 [Unit]
 Description=sing-box service
-Documentation=https://sing-box.sagernet.org
-After=network.target nss-lookup.target
+Wants=network-online.target nss-lookup.target
+Before=nss-lookup.target
 
 [Service]
 CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
