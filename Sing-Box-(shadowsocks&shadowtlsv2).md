@@ -36,8 +36,8 @@ EOF
 
 ```
 mkdir /usr/local/etc/sing-box -p
-export P1=`openssl rand -base64 32`
-export P2=`openssl rand -base64 32`
+P1=`openssl rand -base64 32`
+P2=`openssl rand -base64 32`
 
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
