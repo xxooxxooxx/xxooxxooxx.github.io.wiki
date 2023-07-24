@@ -108,6 +108,11 @@ EOF
 
 /usr/local/bin/sing-box run -c /usr/local/etc/sing-box/config.json
 systemctl enable --now sing-box
+systemctl restart sing-box
+
+apt install jq
+cp /usr/local/etc/sing-box/config.json /usr/local/etc/sing-box/config.json.q
+cat /usr/local/etc/sing-box/config.json.q | jq .>/usr/local/etc/sing-box/config.json
 ```
 
 ```
