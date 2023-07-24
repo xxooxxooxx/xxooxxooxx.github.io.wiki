@@ -24,7 +24,8 @@ AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_RE
 ExecStart=/usr/local/bin/sing-box -D /var/lib/sing-box -C /usr/local/etc/sing-box run
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
-DynamicUser=yes
+User=proxy
+Group=proxy
 RestartSec=10s
 LimitNOFILE=infinity
 
