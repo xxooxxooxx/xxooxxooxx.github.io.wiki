@@ -1,6 +1,7 @@
 # Server  
 [Install dnsdist](https://repo.powerdns.com/)  
 [Using dnsdist for DoT and DoH](https://dnsprivacy.org/wiki/display/DP/Using+dnsdist+for+DoT+and+DoH)  
+https://developers.google.com/speed/public-dns/docs/doh?hl=zh-cn
 + Confige
 ```
 addDOHLocal("127.0.0.1:7777", "/etc/letsencrypt/live/example.com/fullchain.pem", "/etc/letsencrypt/live/example.com/privkey.pem", nil, { reusePort=true })
