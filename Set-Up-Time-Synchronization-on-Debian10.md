@@ -8,4 +8,8 @@ apt install systemd-timesyncd
 systemctl start systemd-timesyncd
 systemctl status systemd-timesyncd
 timedatectl
+
+#disabling network time synchronization
+# NTP service: inactive
+timedatectl set-ntp no
 ```
