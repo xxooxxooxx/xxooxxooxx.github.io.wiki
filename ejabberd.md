@@ -9,7 +9,7 @@ apt install gsfonts imagemagick --no-install-recommends
 .
 hosts:
   - "example.com"
-captcha_cmd: "/opt/ejabberd-20.07/lib/ejabberd-20.07/priv/bin/captcha.sh"
+captcha_cmd: "/opt/ejabberd-23.04/lib/captcha.sh"
 .
 listen:
   -
