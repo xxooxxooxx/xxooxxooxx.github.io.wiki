@@ -50,3 +50,5 @@ systemctl enable shadowsocks
 systemctl status shadowsocks
 
 ```
+过时，并且不安全，请看
+https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/Sing-Box-(shadowsocks&shadowtlsv2)
