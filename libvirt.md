@@ -2,6 +2,9 @@
 ```
 apt -y install qemu-kvm libvirt-daemon-system virtinst libguestfs-tools bridge-utils
 systemctl status libvirtd
+
+apt install virt-manager
+
 ```
 ### check
 ```
