@@ -77,18 +77,20 @@ utf8_ssid=1
 preamble=1
 
 #2.4G
-#hw_mode=g
-#channel=6
-#ieee80211n=1
-#wmm_enabled=1
+hw_mode=g
+channel=6
+ieee80211n=1
+wmm_enabled=1
+
+ht_capab=[HT40+][SHORT-GI-40][TX-STBC][RX-STBC1][DSSS_CCK-40]
 
 #5G
-hw_mode=a
-ieee80211n=1
-ieee80211d=1
-ieee80211ac=1
-wmm_enabled=1
-channel=36
+#hw_mode=a
+#ieee80211n=1
+#ieee80211d=1
+#ieee80211ac=1
+#wmm_enabled=1
+#channel=36
 
 country_code=US
 macaddr_acl=0
@@ -175,3 +177,14 @@ ExecStart=...
 apt instasll udhcpd
 iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -j MASQUERADE
 ```
++ con show  
+```
+sudo iw dev wlan0_ap station dump
+```
++ 5G  
+```
+36, 44, 52, 60, 100, 108, 116, 124, 132, 140,149, 157, 184, 192
+"no IR" ("No Initial Radiation") means the card can't work as AP on this channel.
+```
+https://wireless.wiki.kernel.org/en/users/documentation/iw#getting_station_statistics
+
