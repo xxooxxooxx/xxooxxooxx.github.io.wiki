@@ -69,7 +69,7 @@ iface br0 inet static
 vi /etc/hostapd/hostapd.conf
 ```
 ```
-interface=wlan0
+interface=wlan0_ap
 bridge=br0
 driver=nl80211
 ssid=ssidname
