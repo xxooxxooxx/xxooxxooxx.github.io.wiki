@@ -4,7 +4,8 @@
 add-apt-repository ppa:gns3/ppa
 apt update
 apt install gns3-server gns3-gui
-apt install konsole
+apt install tigervnc-viewer
+apt install konsole 
 
 #IOU Support
 dpkg --add-architecture i386
