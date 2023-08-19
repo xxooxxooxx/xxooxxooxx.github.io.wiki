@@ -113,6 +113,12 @@ proxy-dns-upstream:
  - https://public.dns.iij.jp/dns-query
  - https://dns.rubyfish.cn/dns-query
  - https://doh.ibr.cs.tu-bs.de/dns-query
+#tunnel: <UUID>
+#credentials-file: /root/.cloudflared/<UUID>.json
+#ingress:
+#  - hostname: example.com
+#    service: ssh://localhost:22
+#  - service: http_status:404
 EOF
 
 systemctl enable --now cloudflared-proxy-dns
