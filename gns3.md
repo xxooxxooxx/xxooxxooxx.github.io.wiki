@@ -21,6 +21,9 @@ pip3 install docker-compose
 for i in ubridge libvirt kvm wireshark docker; do
   sudo usermod -aG $i $(whoami)
 done
+
+#check
+virt-host-validate
 ```
 
 ### template  
