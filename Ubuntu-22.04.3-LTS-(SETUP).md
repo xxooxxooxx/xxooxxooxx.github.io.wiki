@@ -24,9 +24,9 @@ EOF
 sudo bash -c "cat >/etc/polkit-1/localauthority/50-local.d/47-allow-networkd.pkla" <<EOF
 [Allow Network Control all Users]
 Identity=unix-user:*
-Action=org.freedesktop.NetworkManager.network-control
-ResultAny=no
-ResultInactive=no
+Action=org.freedesktop.NetworkManager.wifi.scan;org.freedesktop.NetworkManager.enable-disable-wifi;org.freedesktop.NetworkManager.settings.modify.own;org.freedesktop.NetworkManager.settings.modify.system;org.freedesktop.NetworkManager.network-control
+ResultAny=yes
+ResultInactive=yes
 ResultActive=yes
 EOF
 
