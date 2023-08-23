@@ -21,8 +21,6 @@ ResultAny=no
 ResultInactive=no
 ResultActive=yes
 EOF
-
-sudo apt install build-essential dpkg-dev libpulse-dev git autoconf libtool
 ```
 https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/Build-on-Debian-or-Ubuntu
 ```
