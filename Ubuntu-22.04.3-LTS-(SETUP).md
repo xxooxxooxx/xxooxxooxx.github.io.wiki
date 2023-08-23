@@ -23,8 +23,9 @@ ResultActive=yes
 EOF
 
 sudo apt install build-essential dpkg-dev libpulse-dev git autoconf libtool
+```
 https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/Build-on-Debian-or-Ubuntu
-
+```
 #vpn
 sudo apt install network-manager-openconnect-gnome network-manager-openvpn-gnome network-manager-vpnc-gnome network-manager-iodine-gnome
 sudo apt install network-manager-strongswan libcharon-extra-plugins strongswan-libcharon
