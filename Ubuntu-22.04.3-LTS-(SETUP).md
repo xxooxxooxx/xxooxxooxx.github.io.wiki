@@ -34,7 +34,8 @@ EOF
 https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/Build-on-Debian-or-Ubuntu
 ```
 #vpn
-sudo apt install network-manager-openconnect-gnome network-manager-openvpn-gnome network-manager-vpnc-gnome network-manager-iodine-gnome
+sudo apt install network-manager-openconnect-gnome network-manager-openvpn-gnome network-manager-vpnc-gnome network-manager-iodine-gnome \
+                 network-manager-sstp-gnome network-manager-ssh-gnome network-manager-l2tp-gnome network-manager-fortisslvpn-gnome
 sudo apt install network-manager-strongswan libcharon-extra-plugins strongswan-libcharon
 
 #multimedia codecs
