@@ -33,7 +33,7 @@ EOF
 ```
 https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/Build-on-Debian-or-Ubuntu
 ```
-sudo apt-mark hold pulseaudio
+sudo apt-mark hold pulseaudio pulseaudio-utils pulseaudio-module-bluetooth
 ```
 ```
 #vpn
