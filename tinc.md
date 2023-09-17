@@ -243,3 +243,25 @@ config tinc-host openwrt
 ```
 iptables -A OUTPUT -p udp -d <server_ip> --dport 655 -j DROP
 ```
+
+
+### 一种远程访问PVE内部虚拟机的方法 ###  
++ 基本结构  
+Client(Windows)<---->SEVER<---->PVE  
++ Tinc配置  
+需要使用Mode = switch，即基于二层  
+在tinc-up/tinc-down,把tinc虚拟网卡，添加到vmbr0桥  
+```
+#!/bin/sh
+ip link set $INTERFACE up
+ip addr add  10.10.32.12/24 dev vmbr0
+ip route add 10.10.32.0/24 dev vmbr0
+brctl addif vmbr0 $INTERFACE
+```
+```
+#!/bin/sh
+ip link set $INTERFACE down
+brctl delif vmbr0 $INTERFACE
+```
+
+
