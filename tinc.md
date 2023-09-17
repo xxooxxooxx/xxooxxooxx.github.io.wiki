@@ -238,7 +238,8 @@ config tinc-host openwrt
 
 ### Only TCP ###
 
-**client**
+**client**  
+不推荐，TCP再次封装会导致性能非常差
 ```
 iptables -A OUTPUT -p udp -d <server_ip> --dport 655 -j DROP
 ```
