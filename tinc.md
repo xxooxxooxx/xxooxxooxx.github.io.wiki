@@ -263,5 +263,5 @@ brctl addif vmbr0 $INTERFACE
 ip link set $INTERFACE down
 brctl delif vmbr0 $INTERFACE
 ```
-
-
+然后在虚拟机器内部网卡添加相同网段IP，比如10.10.32.100/24  
+这时在Client(Windows)上就能直接访问10.10.32.100/24  
