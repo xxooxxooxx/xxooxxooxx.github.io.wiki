@@ -1,3 +1,41 @@
+## debian11 to debian 12
+```
+apt update
+apt list --upgradable
+apt dist-upgrade
+
+apt-mark showhold
+apt-mark unhold
+
+reboot
+apt --purge autoremove
+cat /etc/debian_version
+```
++ /etc/apt/sources.list
+```
+deb https://ftp.debian.org/debian/ bookworm contrib main non-free non-free-firmware
+# deb-src https://ftp.debian.org/debian/ bookworm contrib main non-free non-free-firmware
+
+deb https://ftp.debian.org/debian/ bookworm-updates contrib main non-free non-free-firmware
+# deb-src https://ftp.debian.org/debian/ bookworm-updates contrib main non-free non-free-firmware
+
+deb https://ftp.debian.org/debian/ bookworm-proposed-updates contrib main non-free non-free-firmware
+# deb-src https://ftp.debian.org/debian/ bookworm-proposed-updates contrib main non-free non-free-firmware
+
+deb https://ftp.debian.org/debian/ bookworm-backports contrib main non-free non-free-firmware
+# deb-src https://ftp.debian.org/debian/ bookworm-backports contrib main non-free non-free-firmware
+
+deb https://security.debian.org/debian-security/ bookworm-security contrib main non-free non-free-firmware
+# deb-src https://security.debian.org/debian-security/ bookworm-security contrib main non-free non-free-firmware
+```
+```
+apt update
+apt upgrade --without-new-pkgs
+apt dist-upgrade
+
+reboot
+apt --purge autoremove
+```
 ## auto-upgrades  
 ```
 apt -y update
