@@ -111,6 +111,7 @@ CF="/etc/letsencrypt/live/$DN/fullchain.pem"
 S=`tlsa --create --selector 1 --certificate $CF $DN 2>/dev/null | grep -o '\b[[:alnum:]]\{64\}$'`
 [ $? -eq 0 ] && sed -i "/.*\bTLSA\b.*/{s/\b[[:alnum:]]\{64\}$/$S/}" $FP ||  (echo error!;exit 99)
 ```
+https://learn.microsoft.com/en-us/purview/how-smtp-dane-works  
 + 匹配一个合法的 IPv4 地址  
 A: 1-127  
 B: 128-191  
