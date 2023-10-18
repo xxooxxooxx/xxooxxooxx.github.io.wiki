@@ -19,7 +19,7 @@ unit s
 print free
 resizepart 2 End
 quit
-e2fsck -f /dev/sdXX
+e2fsck -f /dev/sdXX -y
 resize2fs /dev/sdXX
 ```
 
