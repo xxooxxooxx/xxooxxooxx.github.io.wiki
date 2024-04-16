@@ -25,6 +25,7 @@ ExecStart=/usr/local/bin/sing-box -D /var/lib/sing-box -C /usr/local/etc/sing-bo
 ExecReload=/bin/kill -HUP \$MAINPID
 Restart=on-failure
 RestartSec=10s
+DynamicUser=yes
 LimitNOFILE=infinity
 
 [Install]
