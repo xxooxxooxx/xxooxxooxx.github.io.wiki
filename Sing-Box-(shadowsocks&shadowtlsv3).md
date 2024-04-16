@@ -79,13 +79,17 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
   ]
 }
 EOF
+
+/usr/local/bin/sing-box run -c /usr/local/etc/sing-box/config.json
+systemctl enable --now sing-box
+systemctl restart sing-box
+
+apt install jq
+cp /usr/local/etc/sing-box/config.json /usr/local/etc/sing-box/config.json.q
+cat /usr/local/etc/sing-box/config.json.q | jq .>/usr/local/etc/sing-box/config.json
 ```
 
 ```
-mkdir /usr/local/etc/sing-box -p
-P1=`openssl rand -base64 32`
-P2=`openssl rand -base64 32`
-
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
   "log": {
@@ -164,13 +168,6 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 }
 EOF
 
-/usr/local/bin/sing-box run -c /usr/local/etc/sing-box/config.json
-systemctl enable --now sing-box
-systemctl restart sing-box
-
-apt install jq
-cp /usr/local/etc/sing-box/config.json /usr/local/etc/sing-box/config.json.q
-cat /usr/local/etc/sing-box/config.json.q | jq .>/usr/local/etc/sing-box/config.json
 ```
 
 ```
