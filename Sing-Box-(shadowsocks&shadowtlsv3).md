@@ -26,6 +26,7 @@ ExecReload=/bin/kill -HUP \$MAINPID
 Restart=on-failure
 RestartSec=10s
 DynamicUser=yes
+StateDirectory=sing-box
 LimitNOFILE=infinity
 
 [Install]
