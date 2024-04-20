@@ -120,7 +120,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "shadowtls",
       "listen": "::",
-      "listen_port": 4443,
+      "listen_port": 5553,
       "version": 3,
       "users": [
         {
