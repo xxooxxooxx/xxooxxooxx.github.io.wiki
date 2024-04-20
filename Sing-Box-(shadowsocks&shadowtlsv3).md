@@ -121,8 +121,13 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
       "type": "shadowtls",
       "listen": "::",
       "listen_port": 4443,
-      "version": 2,
-      "password": "$P1",
+      "version": 3,
+      "users": [
+        {
+          "name": "user",
+          "password": "$P1"
+        }
+      ],
       "handshake": {
         "server": "www.apple.com",
         "server_port": 443
