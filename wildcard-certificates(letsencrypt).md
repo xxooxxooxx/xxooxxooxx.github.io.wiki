@@ -37,6 +37,7 @@ openssl req -new -sha256 -key e_privkey.pem -subj "/CN=*.example.com" -reqexts S
 
 certbot -d example.com -d *.example.com --manual --preferred-challenges dns-01 --server https://acme-v02.api.letsencrypt.org/directory certonly --csr ec-der.csr
 certbot certonly --webroot -w /var/www/letsencrypt/ --csr ec-der.csr
+certbot -d example.com -d *.example.com --key-type ecdsa certonly --manual --preferred-challenges dns
 ```
 
 ```
