@@ -1,6 +1,6 @@
 # Install
 ```
-wget https://go.dev/dl/go1.21.11.linux-amd64.tar.gz -O  - | tar -C /usr/local -xz
+wget https://go.dev/dl/go1.22.4.linux-amd64.tar.gz -O  - | tar -C /usr/local -xz
 echo 'export GOROOT=/usr/local/go' > /etc/profile.d/golang.sh
 echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile.d/golang.sh
 source /etc/profile.d/golang.sh
