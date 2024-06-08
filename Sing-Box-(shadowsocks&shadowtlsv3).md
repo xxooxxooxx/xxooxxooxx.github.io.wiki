@@ -55,7 +55,6 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
       "version": 3,
       "users": [
         {
-          "name": "user",
           "password": "$P1"
         }
       ],
@@ -63,6 +62,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
         "server": "www.apple.com",
         "server_port": 443
       },
+      "strict_mode": true,
       "detour": "shadowsocks-in"
     },
     {
@@ -70,7 +70,10 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
       "tag": "shadowsocks-in",
       "listen": "127.0.0.1",
       "method": "2022-blake3-chacha20-poly1305",
-      "password": "$P2"
+      "password": "$P2",
+      "multiplex": {
+        "enabled": true
+      }
     }
   ],
   "outbounds": [
