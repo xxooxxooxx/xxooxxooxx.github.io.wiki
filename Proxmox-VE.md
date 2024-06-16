@@ -208,3 +208,5 @@ poweroff
 [Nested_Virtualization](https://pve.proxmox.com/wiki/Nested_Virtualization)  
 ### Upgrade ###  
 [Upgrade](https://pve.proxmox.com/wiki/Category:Upgrade)
+
+[中文文档](https://pve-doc-cn.readthedocs.io/zh-cn/latest/)
