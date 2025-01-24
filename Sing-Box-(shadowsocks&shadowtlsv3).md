@@ -273,5 +273,111 @@ EOF
   }
 }
 ```
++ Client->VPS(sing-box)->WARP
++ WARP see https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/warp
+```
+{
+  "log": {
+    "level": "trace",
+    "disabled": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "google",
+        "address": "tls://8.8.8.8",
+        "strategy": "prefer_ipv4"
+      }
+    ]
+  },
+  "inbounds": [
+    {
+      "type": "shadowtls",
+      "listen": "::",
+      "listen_port": 555,
+      "version": 3,
+      "users": [
+        {
+          "name": "user",
+          "password": "<hidden>"
+        }
+      ],
+      "handshake": {
+        "server": "www.apple.com",
+        "server_port": 443
+      },
+      "detour": "shadowsocks-in"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "shadowsocks-in",
+      "listen": "127.0.0.1",
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "<hidden>"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "dns",
+      "tag": "dns-out"
+    },
+    {
+      "type": "direct",
+      "tag": "wireguard-out",
+      "bind_interface": "wg3",
+      "domain_strategy": "prefer_ipv4"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "protocol": "dns",
+        "outbound": "dns-out"
+      },
+      {
+        "rule_set": [
+          "geoip-cn",
+          "geosite-cn",
+          "openai"
+        ],
+        "outbound": "wireguard-out"
+      }
+    ],
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "geoip-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs"
+        "download_detour": "direct",
+        "update_interval": "7d"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs"
+        "download_detour": "direct",
+        "update_interval": "7d"
+      },
+      {
+        "type": "remote",
+        "tag": "openai",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-openai.srs"
+        "download_detour": "direct",
+        "update_interval": "7d"
+      },
+    ],
+    "final": "direct",
+    "auto_detect_interface": true
+  }
+}
+
+```
 
 + 注意，不要使用v2版本(缺陷+BUG)
