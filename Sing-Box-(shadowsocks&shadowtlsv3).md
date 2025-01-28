@@ -274,7 +274,6 @@ EOF
 }
 ```
 + Client->VPS(sing-box)->WARP
-+ WARP see https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/warp
 ```
 {
   "log": {
@@ -285,16 +284,30 @@ EOF
     "servers": [
       {
         "tag": "google",
-        "address": "tls://8.8.8.8",
+        "address": "tls://dns.google",
+        "address_resolver": "resolver",
         "strategy": "prefer_ipv4"
+      },
+      {
+        "tag": "resolver",
+        "address": "1.1.1.1",
+        "strategy": "prefer_ipv4",
+        "detour": "direct"
       }
-    ]
+    ],
+    "rules": [
+      {
+        "outbound": "any",
+        "server": "google"
+      }
+    ],
+    "final": "google"
   },
   "inbounds": [
     {
       "type": "shadowtls",
       "listen": "::",
-      "listen_port": 555,
+      "listen_port": 5555,
       "version": 3,
       "users": [
         {
@@ -326,11 +339,26 @@ EOF
       "tag": "dns-out"
     },
     {
-      "type": "direct",
+      "type": "wireguard",
       "tag": "wireguard-out",
-      "bind_interface": "wg3",
-      "domain_strategy": "prefer_ipv4"
+      "server": "engage.cloudflareclient.com",
+      "server_port": 2408,
+      "system_interface": false,
+#      "interface_name": "wg4",
+      "local_address": [
+        "172.16.0.2/32",
+        "2606:4700:110:8174:73e7:c908:dcc5:85da/128"
+      ],
+      "private_key": "<hidden>",
+      "peer_public_key": "<hidden>",
+#      "mtu": 1280
     }
+#    {
+#      "type": "direct",
+#      "tag": "wireguard-out",
+#      "bind_interface": "wg3",
+#      "domain_strategy": "prefer_ipv6"
+#    }
   ],
   "route": {
     "rules": [
@@ -342,42 +370,44 @@ EOF
         "rule_set": [
           "geoip-cn",
           "geosite-cn",
-          "openai"
+          "openai",
+          "custom"
         ],
         "outbound": "wireguard-out"
       }
     ],
     "rule_set": [
+      #https://sing-box.sagernet.org/configuration/rule-set/
+      #https://sing-box.sagernet.org/configuration/rule-set/source-format/
+      #https://sing-box.sagernet.org/configuration/rule-set/headless-rule/
+      {
+        "type": "local",
+        "tag": "custom",
+        "format": "source",
+        "path": "./custom.json"
+      },
       {
         "type": "remote",
         "tag": "geoip-cn",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
-        "download_detour": "direct",
-        "update_interval": "7d"
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs"
       },
       {
         "type": "remote",
         "tag": "geosite-cn",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
-        "download_detour": "direct",
-        "update_interval": "7d"
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs"
       },
       {
         "type": "remote",
         "tag": "openai",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-openai.srs",
-        "download_detour": "direct",
-        "update_interval": "7d"
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-openai.srs"
       },
     ],
     "final": "direct",
-    "auto_detect_interface": true
+#    "auto_detect_interface": true
   }
 }
-
 ```
-
 + 注意，不要使用v2版本(缺陷+BUG)
