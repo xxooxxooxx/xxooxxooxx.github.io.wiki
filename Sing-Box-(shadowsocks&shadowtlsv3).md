@@ -410,4 +410,23 @@ EOF
   }
 }
 ```
+```
+tee /var/lib/sing-box/custom.json >/dev/null <<EOF
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "0--skitch--0.tt.omtrdc.net",
+        "ipx.ac"
+      ],
+      "ip_cidr": [
+        "59.153.40.0/24",
+        "35.247.0.0/16"
+      ]
+    }
+  ]
+}
+EOF
+```
 + 注意，不要使用v2版本(缺陷+BUG)
