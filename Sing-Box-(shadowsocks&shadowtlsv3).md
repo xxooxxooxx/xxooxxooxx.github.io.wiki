@@ -47,6 +47,29 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     "output": "box.log",
     "timestamp": true
   },
+  "dns": {
+    "servers": [
+      {
+        "tag": "google",
+        "address": "tls://dns.google",
+        "address_resolver": "resolver",
+        "strategy": "prefer_ipv4"
+      },
+      {
+        "tag": "resolver",
+        "address": "1.1.1.1",
+        "strategy": "prefer_ipv4",
+        "detour": "direct"
+      }
+    ],
+    "rules": [
+      {
+        "outbound": "any",
+        "server": "google"
+      }
+    ],
+    "final": "google"
+  }, 
   "inbounds": [
     {
       "type": "shadowtls",
@@ -81,7 +104,16 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
       "type": "direct",
       "tag": "direct"
     }
-  ]
+  ],
+  "route": {
+    "rules": [
+      {
+        "protocol": "dns",
+        "outbound": "dns-out"
+      }
+    ],
+    "final": "direct"
+  }
 }
 EOF
 
