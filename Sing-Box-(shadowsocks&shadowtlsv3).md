@@ -85,7 +85,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 }
 EOF
 
-/usr/local/bin/sing-box run -c /usr/local/etc/sing-box/config.json
+/usr/local/bin/sing-box check -c /usr/local/etc/sing-box/config.json
 systemctl enable --now sing-box
 systemctl restart sing-box
 
