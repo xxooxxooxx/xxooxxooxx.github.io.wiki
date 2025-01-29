@@ -375,15 +375,14 @@ EOF
       "tag": "wireguard-out",
       "server": "engage.cloudflareclient.com",
       "server_port": 2408,
-      "system_interface": false,
+#      "system_interface": false,
 #      "interface_name": "wg4",
       "local_address": [
         "172.16.0.2/32",
         "2606:4700:110:8174:73e7:c908:dcc5:85da/128"
       ],
       "private_key": "<hidden>",
-      "peer_public_key": "<hidden>",
-#      "mtu": 1280
+      "peer_public_key": "<hidden>"
     }
 #    {
 #      "type": "direct",
@@ -449,8 +448,12 @@ tee /var/lib/sing-box/custom.json >/dev/null <<EOF
   "rules": [
     {
       "domain": [
-        "0--skitch--0.tt.omtrdc.net",
-        "ipx.ac"
+        "ipx.ac"，
+         “test-ipv6.com”
+      ],
+      "domain_suffix": [
+        "ipx.ac",
+        "test-ipv6.com"
       ],
       "ip_cidr": [
         "59.153.40.0/24",
