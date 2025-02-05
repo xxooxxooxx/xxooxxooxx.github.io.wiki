@@ -103,6 +103,10 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "direct",
       "tag": "direct"
+    },
+    {
+      "type": "dns",
+      "tag": "dns-out"
     }
   ],
   "route": {
