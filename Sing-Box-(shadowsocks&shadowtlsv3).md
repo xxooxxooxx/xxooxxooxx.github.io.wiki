@@ -12,6 +12,9 @@ github.com/sagernet/sing-box/cmd/sing-box@latest
 cp ~/go/bin/sing-box /usr/local/bin/
 ```
 ```
+wget https://github.com/SagerNet/sing-box/releases/download/v1.11.3/sing-box-1.11.3-linux-amd64.tar.gz
+```
+```
 tee /etc/systemd/system/sing-box.service >/dev/null <<EOF
 [Unit]
 Description=sing-box service
@@ -70,6 +73,13 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     ],
     "final": "google"
   }, 
+  "ntp": {
+    "enabled": true,
+    "server": "time.apple.com",
+    "server_port": 123,
+    "interval": "10m",
+    "detour": "direct"
+  },
   "inbounds": [
     {
       "type": "shadowtls",
