@@ -84,7 +84,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "shadowtls",
       "listen": "::",
-      "listen_port": 5553,
+      "listen_port": “$RANDOM”,
       "version": 3,
       "users": [
         {
@@ -113,19 +113,18 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "direct",
       "tag": "direct"
-    },
-    {
-      "type": "dns",
-      "tag": "dns-out"
     }
   ],
   "route": {
-    "rules": [
-      {
-        "protocol": "dns",
-        "outbound": "dns-out"
-      }
-    ],
+     "rules": [
+       {
+         "action": "sniff"
+       },
+       {
+         "protocol": "dns",
+         "action": "hijack-dns"
+       }
+     ],
     "final": "direct"
   }
 }
