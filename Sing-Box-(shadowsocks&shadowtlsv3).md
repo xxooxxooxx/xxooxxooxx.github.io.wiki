@@ -85,7 +85,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "shadowtls",
       "listen": "::",
-      "listen_port": “$RANDOM”,
+      "listen_port": "$RANDOM",
       "version": 3,
       "users": [
         {
