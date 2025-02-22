@@ -5,11 +5,19 @@ echo 'export GOROOT=/usr/local/go' > /etc/profile.d/golang.sh
 echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile.d/golang.sh
 source /etc/profile.d/golang.sh
 
+apt install build-essential make
+git clone -b v1.11.3 https://github.com/SagerNet/sing-box/
+cd sing-box && make
+cp sing-box /usr/local/bin/
+chmod +x /usr/local/bin/sing-box
+
+
 go install -v -trimpath -ldflags "-s -w -buildid=" \
 -tags with_quic,with_grpc,with_wireguard,with_acme,with_ech,with_gvisor,with_utls,with_reality_server \
 github.com/sagernet/sing-box/cmd/sing-box@latest
 
 cp ~/go/bin/sing-box /usr/local/bin/
+chmod +x /usr/local/bin/sing-box
 ```
 ```
 wget https://github.com/SagerNet/sing-box/releases/download/v1.11.3/sing-box-1.11.3-linux-amd64.tar.gz
