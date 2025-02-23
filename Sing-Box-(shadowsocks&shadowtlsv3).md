@@ -462,8 +462,8 @@ tee /var/lib/sing-box/custom.json >/dev/null <<EOF
   "rules": [
     {
       "domain": [
-        "ipx.ac"，
-         “test-ipv6.com”
+        "ipx.ac",
+        "test-ipv6.com"
       ],
       "domain_suffix": [
         "ipx.ac",
