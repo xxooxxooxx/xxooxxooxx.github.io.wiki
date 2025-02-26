@@ -13,7 +13,7 @@ cp ~/go/bin/sing-box /usr/local/bin/
 chmod +x /usr/local/bin/sing-box
 ```
 ```
-wget https://github.com/SagerNet/sing-box/releases/download/v1.11.3/sing-box-1.11.3-linux-amd64.tar.gz
+wget https://github.com/SagerNet/sing-box/releases/download/v1.10.7/sing-box-1.10.7-linux-amd64.tar.gz
 ```
 ```
 tee /etc/systemd/system/sing-box.service >/dev/null <<EOF
