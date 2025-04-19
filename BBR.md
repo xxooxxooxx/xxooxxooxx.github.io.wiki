@@ -159,6 +159,12 @@ events {
 }
 ```
 ```
+vi /etc/systemd/system/multi-user.target.wants/nginx.service
+
+[Service]
+LimitNOFILE=infinity
+```
+```
 ps aux |grep nginx
 ```
 ```
