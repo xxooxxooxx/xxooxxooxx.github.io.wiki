@@ -73,11 +73,23 @@ git clone --depth=1 https://github.com/amix/vimrc.git ~/.vim_runtime
 sh ~/.vim_runtime/install_basic_vimrc.sh
 ```
 ## Debian13
-/etc/sysctl.conf 不在生效，debian13下默认也没有这个文件，取代它是/etc/sysctl.d/目录下各conf文件（需要自己建立）
+/etc/sysctl.conf不在生效，debian13下默认也没有这个文件，不过也可以自己建立，取代它是/etc/sysctl.d/目录下各conf文件（需要自己建立）
 ```
-vi /etc/sysctl.d/net.conf
+tee /etc/sysctl.d/net.conf >/dev/null <<EOF
+net.core.default_qdisc=fq
+net.ipv4.tcp_congestion_control=bbr
 net.ipv4.ip_forward=1
+vm.swappiness=10
+net.core.somaxconn=2048
+kernel.msgmnb=65536
+kernel.msgmax=65536
+net.core.wmem_max=12582912
+net.core.rmem_max=12582912
+net.ipv4.tcp_rmem=10240 87380 12582912
+net.ipv4.tcp_wmem=10240 87380 12582912
+EOF
 ```
+把上面这些内容放到/etc/sysctl.conf也是可以的。
 最后执行下列命令生效
 sudo sysctl --system
 
