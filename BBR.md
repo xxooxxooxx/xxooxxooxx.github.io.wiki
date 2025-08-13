@@ -72,6 +72,14 @@ apt install bash-completion lsb-release net-tools netfilter-persistent iptables-
 git clone --depth=1 https://github.com/amix/vimrc.git ~/.vim_runtime
 sh ~/.vim_runtime/install_basic_vimrc.sh
 ```
+## Debian13
+/etc/sysctl.conf 不在生效，debian13下默认也没有这个文件，取代它是/etc/sysctl.d/目录下各conf文件（需要自己建立）
+```
+vi /etc/sysctl.d/net.conf
+net.ipv4.ip_forward=1
+```
+最后执行下列命令生效
+sudo sysctl --system
 
 ```
 iptables -P INPUT ACCEPT
