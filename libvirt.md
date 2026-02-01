@@ -97,9 +97,9 @@ virsh net-autostart default
 ### guest  
 + debian
 ```
-virt-install --virt-type kvm --name buster-amd64 \
---location http://deb.debian.org/debian/dists/buster/main/installer-amd64/ \
---os-variant debian10 \
+virt-install --virt-type kvm --name bookworm-amd64 \
+--location http://deb.debian.org/debian/dists/bookworm/main/installer-amd64/ \
+--os-variant debiantesting \
 --disk size=10 --memory 1000 \
 --graphics none \
 --console pty,target_type=serial \
