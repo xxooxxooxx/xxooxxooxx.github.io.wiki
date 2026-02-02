@@ -126,5 +126,5 @@ virsh domifaddr openbsd
 + Stopping and removing
 ```
 virsh destroy openbsd
-virsh undefine openbsd
+virsh undefine openbsd --remove-all-storage
 ```
