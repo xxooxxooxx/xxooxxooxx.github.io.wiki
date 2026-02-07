@@ -61,6 +61,7 @@ echo "net.core.default_qdisc=fq" >> /etc/sysctl.conf
 echo "net.ipv4.tcp_congestion_control=bbr" >> /etc/sysctl.conf
 echo "net.ipv4.ip_forward = 1" >> /etc/sysctl.conf
 echo "net.core.somaxconn = 2048" >> /etc/sysctl.conf
+echo "fs.file-max = 65535" >> /etc/sysctl.conf
 echo "kernel.msgmnb = 65536" >> /etc/sysctl.conf
 echo "kernel.msgmax = 65536" >> /etc/sysctl.conf
 echo "net.core.wmem_max = 12582912" >> /etc/sysctl.conf
