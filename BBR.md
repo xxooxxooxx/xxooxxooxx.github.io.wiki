@@ -67,6 +67,8 @@ echo "net.core.wmem_max = 12582912" >> /etc/sysctl.conf
 echo "net.core.rmem_max = 12582912" >> /etc/sysctl.conf
 echo "net.ipv4.tcp_rmem = 10240 87380 12582912" >> /etc/sysctl.conf
 echo "net.ipv4.tcp_wmem = 10240 87380 12582912" >> /etc/sysctl.conf
+echo "net.ipv4.udp_rmem_min = 16384" >> /etc/sysctl.conf
+echo "net.ipv4.udp_wmem_min = 16384" >> /etc/sysctl.conf
 iptables -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS  --clamp-mss-to-pmtu
 apt install bash-completion lsb-release net-tools netfilter-persistent iptables-persistent git
 git clone --depth=1 https://github.com/amix/vimrc.git ~/.vim_runtime
