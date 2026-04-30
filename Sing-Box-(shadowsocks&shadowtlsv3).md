@@ -212,6 +212,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 }
 EOF
 
+mkdir -p /var/lib/sing-box
 tee /var/lib/sing-box/custom.json >/dev/null <<EOF
 {
   "version": 2,
