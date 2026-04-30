@@ -46,11 +46,12 @@ EOF
 mkdir /usr/local/etc/sing-box -p
 P1=`openssl rand -base64 32`
 P2=`openssl rand -base64 32`
+P3=`openssl rand -base64 32`
 
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
   "log": {
-    "level": "error",
+    "level": "debug",
     "disabled": true,
     "output": "box.log",
     "timestamp": true
@@ -58,49 +59,66 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
   "dns": {
     "servers": [
       {
-        "tag": "google",
-        "address": "tls://dns.google",
-        "address_resolver": "resolver",
-        "strategy": "prefer_ipv4"
-      },
-      {
-        "tag": "resolver",
-        "address": "1.1.1.1",
-        "strategy": "prefer_ipv4",
-        "detour": "direct"
+        "type": "local",
+        "tag": "local"
       }
-    ],
-    "rules": [
-      {
-        "outbound": "any",
-        "server": "google"
-      }
-    ],
-    "final": "google"
-  }, 
+    ]
+  },
   "ntp": {
     "enabled": true,
     "server": "time.apple.com",
     "server_port": 123,
-    "interval": "10m",
-    "detour": "direct"
+    "interval": "10m"
   },
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-out",
+      "mtu": 1408,
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:85e9:9f38:b740:9dda:52cc/128"
+      ],
+      "private_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+      "peers": [
+        {
+          "address": "engage.cloudflareclient.com",
+          "port": 2408,
+          "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
+          "persistent_keepalive_interval": 30,
+          "reserved": [
+            35,
+            190,
+            31
+          ]
+        }
+      ]
+    }
+  ],
   "inbounds": [
     {
       "type": "shadowtls",
       "listen": "::",
-      "listen_port": $RANDOM,
+      "listen_port": 5551,
       "version": 3,
       "users": [
         {
+          "name": "user",
           "password": "$P1"
+        },
+        {
+          "name": "utor",
+          "password": "$P2"
         }
       ],
       "handshake": {
-        "server": "www.apple.com",
+        "server": "www.163.com",
         "server_port": 443
       },
-      "strict_mode": true,
       "detour": "shadowsocks-in"
     },
     {
@@ -108,7 +126,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
       "tag": "shadowsocks-in",
       "listen": "127.0.0.1",
       "method": "2022-blake3-chacha20-poly1305",
-      "password": "$P2",
+      "password": "$P3",
       "multiplex": {
         "enabled": true
       }
@@ -118,20 +136,101 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "direct",
       "tag": "direct"
+    },
+    {
+      "type": "socks",
+      "tag": "tor-out",
+      "server": "127.0.0.1",
+      "server_port": 9050,
+      "version": "5"
     }
   ],
   "route": {
-     "rules": [
-       {
-         "action": "sniff"
-       },
-       {
-         "protocol": "dns",
-         "action": "hijack-dns"
-       }
-     ],
+    "default_domain_resolver": {
+      "server": "local",
+      "rewrite_tll": 60
+    },
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "auth_user": [
+          "utor"
+        ],
+        "outbound": "tor-out"
+      },
+      {
+        "rule_set": [
+          "openai"
+        ],
+        "domain": [
+          "x.com",
+          "twitter.com",
+          "t.co",
+          "twimg.com",
+          "ipx.ac"
+        ], 
+#      "domain_suffix": [
+#        "x.com"
+#      ],
+        "outbound": "wg-out"
+      },
+      {
+        "domain_suffix": [
+          ".onion"
+        ],
+        "outbound": "tor-out"
+      }, 
+      {
+        "rule_set": [
+          "custom"
+        ],
+        "outbound": "tor-out"
+      } 
+    ],
+    "rule_set": [
+      {
+        "type": "local",
+        "tag": "custom",
+        "format": "source",
+        "path": "./custom.json"
+      },
+      {
+        "type": "remote",
+        "tag": "openai",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-openai.srs"
+      }
+    ],
     "final": "direct"
   }
+}
+EOF
+
+tee /var/lib/sing-box/custom.json >/dev/null <<EOF
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "ipx.ac",
+        "test-ipv6.com"
+      ],
+      "domain_suffix": [
+        "ipx.ac",
+        "test-ipv6.com"
+      ],
+      "ip_cidr": [
+        "59.153.40.0/24",
+        "35.247.0.0/16"
+      ]
+    }
+  ]
 }
 EOF
 
@@ -142,8 +241,14 @@ systemctl restart sing-box
 apt install jq
 cp /usr/local/etc/sing-box/config.json /usr/local/etc/sing-box/config.json.q
 cat /usr/local/etc/sing-box/config.json.q | jq .>/usr/local/etc/sing-box/config.json
-```
 
+wireguard配置
+使用Cloudflare api获得，注意现在只能注册普通账号，Zero Trust账号无法连接
+https://gitlab.com/fscarmen/warp
+```
+```
+下面是过时的配置，只供参考
+```
 ```
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
@@ -459,27 +564,3 @@ EOF
   }
 }
 ```
-```
-tee /var/lib/sing-box/custom.json >/dev/null <<EOF
-{
-  "version": 2,
-  "rules": [
-    {
-      "domain": [
-        "ipx.ac",
-        "test-ipv6.com"
-      ],
-      "domain_suffix": [
-        "ipx.ac",
-        "test-ipv6.com"
-      ],
-      "ip_cidr": [
-        "59.153.40.0/24",
-        "35.247.0.0/16"
-      ]
-    }
-  ]
-}
-EOF
-```
-+ 注意，不要使用v2版本(缺陷+BUG)
