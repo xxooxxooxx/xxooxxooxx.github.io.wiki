@@ -48,6 +48,7 @@ mkdir /usr/local/etc/sing-box -p
 P1=`openssl rand -base64 32`
 P2=`openssl rand -base64 32`
 P3=`openssl rand -base64 32`
+PORT=$(( RANDOM % 5001 + 5000 ))
 
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
@@ -104,7 +105,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "shadowtls",
       "listen": "::",
-      "listen_port": $RANDOM,
+      "listen_port": $PORT,
       "version": 3,
       "users": [
         {
