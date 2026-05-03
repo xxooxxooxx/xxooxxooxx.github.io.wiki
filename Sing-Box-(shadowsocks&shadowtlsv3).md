@@ -170,16 +170,14 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
         "rule_set": [
           "openai"
         ],
-        "domain": [
+      "domain_suffix": [
           "x.com",
           "twitter.com",
           "t.co",
           "twimg.com",
-          "ipx.ac"
-        ], 
-#      "domain_suffix": [
-#        "x.com"
-#      ],
+          "ipx.ac",
+          "ipleak.net"
+      ],
         "outbound": "wg-out"
       },
       {
