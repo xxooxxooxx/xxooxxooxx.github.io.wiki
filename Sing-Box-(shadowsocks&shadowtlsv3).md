@@ -83,7 +83,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "wireguard",
       "tag": "wg-out",
-      "mtu": 1408,
+      "mtu": 1280,
       "address": [
         "172.16.0.2/32",
         "2606:4700:110:85e9:9f38:b740:9dda:51cc/128"
