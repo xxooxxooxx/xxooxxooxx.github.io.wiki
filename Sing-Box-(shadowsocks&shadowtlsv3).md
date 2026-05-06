@@ -14,10 +14,11 @@ cp ~/go/bin/sing-box /usr/local/bin/
 chmod +x /usr/local/bin/sing-box
 ```
 ```
-wget https://github.com/SagerNet/sing-box/releases/download/v1.13.11/sing-box-1.13.11-linux-amd64.tar.gz
+export VER=1.13.11
+wget https://github.com/SagerNet/sing-box/releases/download/v$VER/sing-box-$VER-linux-amd64.tar.gz
 mkdir /usr/local/etc/sing-box -p
-tar zxvf sing-box-1.13.11-linux-amd64.tar.gz
-mv sing-box-1.13.11-linux-amd64/sing-box /usr/local/bin/sing-box
+tar zxvf sing-box-$VER-linux-amd64.tar.gz
+mv sing-box-$VER-linux-amd64/sing-box /usr/local/bin/sing-box
 chmod +x  /usr/local/bin/sing-box
 ```
 ```
