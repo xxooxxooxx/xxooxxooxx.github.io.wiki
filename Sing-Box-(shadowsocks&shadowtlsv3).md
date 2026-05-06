@@ -46,10 +46,16 @@ EOF
 ```
 ```
 mkdir /usr/local/etc/sing-box -p
-P1=`openssl rand -base64 32`
-P2=`openssl rand -base64 32`
-P3=`openssl rand -base64 32`
-PORT=$(( RANDOM % 5001 + 5000 ))
+P1=`sing-box generate rand 32 --base64`
+P2=`sing-box generate rand 32 --base64`
+P3=`sing-box generate rand 32 --base64`
+PORT1=$(( RANDOM % 5001 + 5000 ))
+KEYS=($(sing-box generate reality-keypair | awk '{print $NF}'))
+PRIVATE_KEY=${KEYS[0]}
+PUBLIC_KEY=${KEYS[1]}
+SHORT_ID=$(sing-box generate rand 8 --hex)
+UUID=$(sing-box generate uuid)
+PORT2=$(( RANDOM % 5001 + 5000 ))
 
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
@@ -80,7 +86,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
       "mtu": 1408,
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:85e9:9f38:b740:9dda:52cc/128"
+        "2606:4700:110:85e9:9f38:b740:9dda:51cc/128"
       ],
       "private_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
       "peers": [
@@ -106,7 +112,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
     {
       "type": "shadowtls",
       "listen": "::",
-      "listen_port": $PORT,
+      "listen_port": $PORT1,
       "version": 3,
       "users": [
         {
@@ -119,7 +125,7 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
         }
       ],
       "handshake": {
-        "server": "www.163.com",
+        "server": "www.apple.com",
         "server_port": 443
       },
       "detour": "shadowsocks-in"
@@ -132,6 +138,38 @@ tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
       "password": "$P3",
       "multiplex": {
         "enabled": true
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "vless-in",
+      "listen": "::",
+      "listen_port": PORT2,
+      "users": [
+        {
+          "name": "user2",
+          "uuid": "$UUID",
+          "flow": "xtls-rprx-vision"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "reality": {
+          "enabled": true,
+          "handshake": {
+            "server": "www.apple.com",
+            "server_port": 443
+          },
+          "private_key": "$PRIVATE_KEY",
+          "short_id": [
+            "SHORT_ID"
+          ]
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "padding": true
       }
     }
   ],
