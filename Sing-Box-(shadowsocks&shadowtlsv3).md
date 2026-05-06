@@ -45,17 +45,17 @@ EOF
 
 ```
 ```
-mkdir /usr/local/etc/sing-box -p
+mkdir /usr/local/etc/sing-box -p;
 P1=$(sing-box generate rand 32 --base64);
 P2=$(sing-box generate rand 32 --base64);
 P3=$(sing-box generate rand 32 --base64);
-PORT1=$(( RANDOM % 5001 + 5000 ))
+PORT1=$(( RANDOM % 5001 + 5000 ));
 TEMP_KEYS=$(sing-box generate reality-keypair);
 PRIVATE_KEY=$(echo "$TEMP_KEYS" | grep "PrivateKey" | awk '{print $NF}');
 PUBLIC_KEY=$(echo "$TEMP_KEYS" | grep "PublicKey" | awk '{print $NF}');
-SHORT_ID=$(sing-box generate rand 8 --hex)
-UUID=$(sing-box generate uuid)
-PORT2=$(( RANDOM % 5001 + 5000 ))
+SHORT_ID=$(sing-box generate rand 8 --hex);
+UUID=$(sing-box generate uuid);
+PORT2=$(( RANDOM % 5001 + 5000 ));
 
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
