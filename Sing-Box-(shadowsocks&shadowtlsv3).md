@@ -56,8 +56,8 @@ PUBLIC_KEY=$(echo "$TEMP_KEYS" | grep "PublicKey" | awk '{print $NF}');
 SHORT_ID=$(sing-box generate rand 8 --hex);
 UUID=$(sing-box generate uuid);
 PORT2=$(( RANDOM % 5001 + 5000 ));
-p4=$(openssl rand -base64 12 | cut -c1-16)
-p5=$(openssl rand -base64 12 | cut -c1-16)
+p4=$(openssl rand -base64 12 | cut -c1-16);
+p5=$(openssl rand -base64 12 | cut -c1-16);
 
 tee /usr/local/etc/sing-box/config.json >/dev/null <<EOF
 {
