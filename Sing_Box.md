@@ -1,5 +1,3 @@
-# Install
-+ 如果你想自己编译
 ```
 wget https://go.dev/dl/go1.24.0.linux-amd64.tar.gz -O  - | tar -C /usr/local -xz
 echo 'export GOROOT=/usr/local/go' > /etc/profile.d/golang.sh
