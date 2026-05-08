@@ -309,7 +309,7 @@ iptables -I INPUT -p udp --dport 5555 -j ACCEPT
 iptables -I INPUT -p udp --dport 20000:50000 -j ACCEPT
 iptables -t nat -A PREROUTING -p udp --dport 20000:50000 -j REDIRECT --to-ports 5555
 
-/usr/local/bin/sing-box check -c /usr/local/etc/sing-box/config.json
+/usr/local/bin/sing-box check -c /usr/local/etc/sing-box/config.json -D /var/lib/sing-box
 systemctl enable --now sing-box
 systemctl restart sing-box
 
