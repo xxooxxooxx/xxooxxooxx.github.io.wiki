@@ -51,4 +51,4 @@ systemctl status shadowsocks
 
 ```
 过时，并且不安全，请看
-https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/Sing-Box-(shadowsocks&shadowtlsv3)
+[Sing_Box](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/Sing_Box)
