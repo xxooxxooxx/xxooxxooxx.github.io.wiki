@@ -126,5 +126,4 @@ systemctl restart fail2ban
 ```
 
 过时且不安全,推荐下面的工具  
-[noisy-shuttle](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/noise%E2%80%90shuttle)  
-[trojan](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/trojan)
+[Sing_Box](https://github.com/xxooxxooxx/xxooxxooxx.github.io/wiki/Sing_Box)
