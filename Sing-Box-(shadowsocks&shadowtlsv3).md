@@ -303,6 +303,12 @@ tee /var/lib/sing-box/custom.json >/dev/null <<EOF
 }
 EOF
 
+openssl req -x509 -newkey ed25519 -nodes -sha256 -keyout private.key -out fullchain.cer -days 3650 -subj "/CN=$(curl -4 -s ifconfig.me)"
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -sha256 -keyout private.key -out fullchain.cer -days 3650 -subj "/CN=$(curl -4 -s ifconfig.me)"
+iptables -I INPUT -p udp --dport 5555 -j ACCEPT
+iptables -I INPUT -p udp --dport 20000:50000 -j ACCEPT
+iptables -t nat -A PREROUTING -p udp --dport 20000:50000 -j REDIRECT --to-ports 5555
+
 /usr/local/bin/sing-box check -c /usr/local/etc/sing-box/config.json
 systemctl enable --now sing-box
 systemctl restart sing-box
