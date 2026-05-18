@@ -20,7 +20,7 @@ mv sing-box-$VER-linux-amd64/sing-box /usr/local/bin/sing-box
 chmod +x  /usr/local/bin/sing-box
 ```
 ```
-tee /etc/systemd/system/sing-box.service >/dev/null <<EOF
+tee /etc/systemd/system/sing-box.service >/dev/null <<'EOF'
 [Unit]
 Description=sing-box service
 Wants=network-online.target nss-lookup.target
