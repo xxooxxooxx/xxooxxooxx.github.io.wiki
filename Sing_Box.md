@@ -319,3 +319,57 @@ wireguard配置
 使用Cloudflare api获得，注意现在只能注册普通账号，Zero Trust账号无法连接
 https://gitlab.com/fscarmen/warp
 ```
++ 申请IP证书
+```
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    charset utf-8;
+    server_name _;
+    default_type text/html;
+    location ^~ /.well-known/(acme-challenge|pki-validation)/ {
+        default_type text/plain;
+        root /usr/share/nginx/letsencrypt;
+    }
+#    location / {
+#        return 301 https://$host$request_uri;
+#    }
+    location / {
+        return 418;
+    }
+}
+
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    charset utf-8;
+    server_name _;
+    location ^~ /.well-known/(acme-challenge|pki-validation)/ {
+        default_type text/plain;
+        root /usr/share/nginx/letsencrypt;
+    }
+#    location / {
+#        return 301 https://$host$request_uri;
+#    }
+    location / {
+        return 418;
+    }
+}
+    
+curl https://get.acme.sh | sh -s email=my@example.com    
+source ~/.bashrc   
+
+acme.sh --issue --server letsencrypt -d xx.xx.xx.xx -d xxxx:xxxx:xxxx:xxxx::xxxx   -w /usr/share/nginx/letsencrypt   --certificate-profile shortlived   --days 3
+    
+export DEPLOY_SSH_USER="root"
+export DEPLOY_SSH_CMD="ssh -p 27170"
+export DEPLOY_SSH_SERVER="xx.xx.xx.xx"
+export DEPLOY_SSH_KEYFILE="/opt/keys/private.key"
+export DEPLOY_SSH_FULLCHAIN="/opt/keys/fullchain.cer"
+export DEPLOY_SSH_REMOTE_CMD="chmod +r /opt/keys/private.key"
+export DEPLOY_SSH_BACKUP=no
+
+acme.sh --deploy -d xx.xx.xx.xx --deploy-hook ssh
+acme.sh --info -d xx.xx.xx.xx
+```
