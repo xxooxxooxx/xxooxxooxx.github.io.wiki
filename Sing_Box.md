@@ -326,25 +326,6 @@ server {
     listen [::]:80 default_server;
     charset utf-8;
     server_name _;
-    default_type text/html;
-    location ^~ /.well-known/(acme-challenge|pki-validation)/ {
-        default_type text/plain;
-        root /usr/share/nginx/letsencrypt;
-    }
-#    location / {
-#        return 301 https://$host$request_uri;
-#    }
-    location / {
-        return 418;
-    }
-}
-
-
-server {
-    listen 80 default_server;
-    listen [::]:80 default_server;
-    charset utf-8;
-    server_name _;
     location ^~ /.well-known/(acme-challenge|pki-validation)/ {
         default_type text/plain;
         root /usr/share/nginx/letsencrypt;
@@ -357,8 +338,8 @@ server {
     }
 }
     
-curl https://get.acme.sh | sh -s email=my@example.com    
-source ~/.bashrc   
+curl https://get.acme.sh | sh -s email=my@example.com
+source ~/.bashrc
 
 acme.sh --issue --server letsencrypt -d xx.xx.xx.xx -d xxxx:xxxx:xxxx:xxxx::xxxx   -w /usr/share/nginx/letsencrypt   --certificate-profile shortlived   --days 3
     
