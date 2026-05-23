@@ -319,7 +319,7 @@ wireguard配置
 使用Cloudflare api获得，注意现在只能注册普通账号，Zero Trust账号无法连接
 https://gitlab.com/fscarmen/warp
 ```
-+ 申请IP证书
++ 申请IP证书(慎用，大概率会导致IP被封，推荐合法域名证书或者自签证书)
 ```
 server {
     listen 80 default_server;
