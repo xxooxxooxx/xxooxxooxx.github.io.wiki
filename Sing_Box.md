@@ -326,7 +326,7 @@ server {
     listen [::]:80 default_server;
     charset utf-8;
     server_name _;
-    location ^~ /.well-known/(acme-challenge|pki-validation)/ {
+    location ~ ^/.well-known/(acme-challenge|pki-validation)/ {
         default_type text/plain;
         root /usr/share/nginx/letsencrypt;
     }
