@@ -12,7 +12,7 @@ cp ~/go/bin/sing-box /usr/local/bin/
 chmod +x /usr/local/bin/sing-box
 ```
 ```
-export VER=1.13.12
+export VER=1.13.13
 wget https://github.com/SagerNet/sing-box/releases/download/v$VER/sing-box-$VER-linux-amd64.tar.gz
 mkdir /usr/local/etc/sing-box -p
 tar zxvf sing-box-$VER-linux-amd64.tar.gz
