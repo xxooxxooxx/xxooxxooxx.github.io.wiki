@@ -55,7 +55,8 @@ smtpd_tls_chain_files =
  /etc/letsencrypt/live/example1.org/privkey.pem,
  /etc/letsencrypt/live/example1.org/fullchain.pem
 .
-tls_server_sni_maps = hash:/etc/postfix/vmail_ssl.map
+#tls_server_sni_maps = hash:/etc/postfix/vmail_ssl.map
+tls_server_sni_maps = texthash:/etc/postfix/vmail_ssl.map
 .
 ```
 /etc/postfix/vmail_ssl.map
@@ -65,29 +66,29 @@ mail.example2.org /etc/letsencrypt/live/example2.org/privkey.pem /etc/letsencryp
 smtp.example2.org /etc/letsencrypt/live/example2.org/privkey.pem /etc/letsencrypt/live/example2.org/fullchain.pem
 ```
 ```
-postmap -F hash:/etc/postfix/vmail_ssl.map
+#postmap -F hash:/etc/postfix/vmail_ssl.map
 systemctl restart postfix
 ```
 + Dovecot  
 
 /etc/dovecot/dovecot.conf
 ```
-ssl_cert = </etc/letsencrypt/live/example1.org/fullchain.pem
-ssl_key = </etc/letsencrypt/live/example1.org/privkey.pem
+ssl_server_cert_file = /etc/letsencrypt/live/example1.org/fullchain.pem
+ssl_server_key_file = /etc/letsencrypt/live/example1.org/privkey.pem
+ssl_server_dh_file = /etc/mail_ssl/dh.pem
 .
 local_name example2.org {
-  ssl_cert = </etc/letsencrypt/live/example2.org/fullchain.pem
-  ssl_key = </etc/letsencrypt/live/example2.org/privkey.pem
+  ssl_server_cert_file = /etc/letsencrypt/live/example2.org/fullchain.pem
+  ssl_server_key_file = /etc/letsencrypt/live/example2.org/privkey.pem
+  ssl_server_alt_cert_file = /etc/letsencrypt/live/example2.org/ecc/0001_chain.pem
+  ssl_server_alt_key_file = /etc/letsencrypt/live/example2.org/ecc/e_privkey.pem
 }
 
-local_name mail.example2.org {
-  ssl_cert = </etc/letsencrypt/live/example2.org/fullchain.pem
-  ssl_key = </etc/letsencrypt/live/example2.org/privkey.pem
-}
-
-local_name imap.example2.org {
-  ssl_cert = </etc/letsencrypt/live/example2.org/fullchain.pem
-  ssl_key = </etc/letsencrypt/live/example2.org/privkey.pem
+local_name *.example2.org {
+  ssl_server_cert_file = /etc/letsencrypt/live/example2.org/fullchain.pem
+  ssl_server_key_file = /etc/letsencrypt/live/example2.org/privkey.pem
+  ssl_server_alt_cert_file = /etc/letsencrypt/live/example2.org/ecc/0001_chain.pem
+  ssl_server_alt_key_file = /etc/letsencrypt/live/example2.org/ecc/e_privkey.pem
 }
 
 ```
