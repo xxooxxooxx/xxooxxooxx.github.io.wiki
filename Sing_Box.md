@@ -354,3 +354,20 @@ export DEPLOY_SSH_BACKUP=no
 acme.sh --deploy -d xx.xx.xx.xx --deploy-hook ssh
 acme.sh --info -d xx.xx.xx.xx
 ```
++ 限制 CPU (hysteria2最好配置上)  
+
+进入编辑模式
+```
+systemctl edit sing-box
+```
+写入
+```
+[Service]
+CPUQuota=50%
+CPUAccounting=true
+```
+重载生效
+```
+systemctl daemon-reload
+systemctl restart sing-box
+```
